@@ -1,0 +1,269 @@
+---
+layout: base.njk
+title: ICS Design System
+pageCss: ics
+permalink: /zh/ics/
+altHref: /ics/
+prevTitle: "Hangie"
+prevHref: "/zh/hangie/"
+prevImg: "/images/hangie/hero.webp"
+nextTitle: "ACCUPASS"
+nextHref: "/accupass/"
+nextImg: "/images/accupass/hero.webp"
+---
+
+<!-- ═══ Hero Title ═══ -->
+<div class="hero-title">
+    <h1>打造可擴充的多品牌設計系統</h1>
+</div>
+
+<!-- ═══ Hero Image ═══ -->
+<div class="hero-image-wrapper" style="margin-top: 40px;">
+    <div class="ics-hero">
+        <img src="/images/ics/hero.webp" alt="ICS Design System" class="ics-hero-img">
+    </div>
+</div>
+
+<!-- ═══ Metabar ═══ -->
+<div class="metabar">
+    <div class="meta-left">
+        <div class="meta-block">
+            <h3>角色</h3>
+            <p class="body-text">資深 UI/UX 設計師</p>
+        </div>
+        <div class="meta-block">
+            <h3>挑戰</h3>
+            <p class="body-text">產品線橫跨 B2C 與 B2B，視覺風格差異極大，卻缺乏任何系統化規範，每啟動一個新專案，團隊就重新造一次輪子。</p>
+        </div>
+        <div class="meta-block">
+            <h3>成果</h3>
+            <ul class="impact-list">
+                <li>建立雙層架構 Design System，涵蓋多條產品線與三端平台（PC / Mobile Web / Native App）</li>
+                <li>新專案啟動時省略 1–2 週基礎樣式設定</li>
+                <li>透過 Design Token Pipeline 實現設計與開發的單一真實來源</li>
+            </ul>
+        </div>
+    </div>
+    <div class="meta-right">
+        <p>主動發起並主導了公司第一套 Design System：從零建立雙層架構（Foundation Layer + Creative Layer），透過 Design Token 打通設計與開發語言。</p>
+    </div>
+</div>
+
+<!-- ═══ Page Nav ═══ -->
+<nav class="page-nav" id="page-nav">
+    <div class="page-nav-header">本頁內容</div>
+    <ul class="page-nav-list">
+        <li><a href="#" class="page-nav-item" data-target="overview">總覽</a></li>
+        <li><a href="#" class="page-nav-item" data-target="context">背景</a></li>
+        <li><a href="#" class="page-nav-item" data-target="twin-layer">雙層架構</a></li>
+        <li><a href="#" class="page-nav-item" data-target="core-challenges">核心設計挑戰</a></li>
+        <li><a href="#" class="page-nav-item" data-target="impact">成果與效益</a></li>
+        <li><a href="#" class="page-nav-item" data-target="reflection">如果重來</a></li>
+    </ul>
+</nav>
+
+<!-- ═══ Context ═══ -->
+<div class="section" id="context" style="margin-top: 64px;">
+    <div class="text-block">
+        <h2>背景</h2>
+        <p class="body-text">ICS 的產品包含 B2C 遊戲入口、B2B 代理商後台、體育賽事後台，且必須同時支援 PC、Mobile Web (H5) 與 Native App 三端。在缺乏系統化規範前，團隊面臨「營運債 (Operational Debt)」：</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">碎片化開發</h4>
+        <p class="body-text">每次啟動新產品線，團隊都要重新定義文字 H1–H6、間距與色票，導致大量時間花在重複的基礎建設。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">跨平台不一致</h4>
+        <p class="body-text">相同的品牌在 App 與 Web 上的圓角、灰階不統一，影響產品的專業度。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">溝通高成本</h4>
+        <p class="body-text">前端工程師憑感覺「目測」間距（出現 9px, 13px 等奇數），導致 QA 階段充滿了不必要的像素修正（Pixel-pushing）。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">My Role</h4>
+        <p class="body-text">主導規範定義、架構設計、Token Pipeline 建置到推動跨部門採用。</p>
+    </div>
+</div>
+
+<!-- ═══ Twin-Layer Architecture ═══ -->
+<div class="section" id="twin-layer">
+    <div class="text-block">
+        <h2>雙層架構</h2>
+        <p class="body-text">核心矛盾是：Design System 要求統一，但 B2C 遊戲入口（高飽和度、活潑）與 B2B 代理商後台（深色系、尊貴感）在視覺上天差地遠。如果只做一套死板的規範，產品會全部長得一樣；如果完全不統一，則無法解決重複造輪子的問題。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">我的解法是「理性基礎 + 感性創意」的雙層分離策略：</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Foundation Layer — Write Once, Use Everywhere</h4>
+        <p class="body-text">這一層是所有產品共用的「物理定律」，確保跨平台一致性：</p>
+    </div>
+
+    <!-- Foundation Cards Grid -->
+    <div class="image-block">
+        <div class="foundation-cards-grid">
+            <!-- Row 1: Base-4 Scale, Typography, Grayscale -->
+            <div class="foundation-cards-row">
+                <div class="foundation-card-wrapper">
+                    <img src="/images/ics/foundation_layer_base.webp" alt="Base-4 Size Scale" class="foundation-card-img">
+                    <p class="foundation-card-info">以 4 為基數定義一組基礎尺寸 Token，作為字級、間距與元件尺寸的共同來源。</p>
+                </div>
+                <div class="foundation-card-wrapper">
+                    <img src="/images/ics/foundation_layer_typography.webp" alt="Typography" class="foundation-card-img">
+                    <p class="foundation-card-info">統一定義全站共用的 H1–H6 階層，無論哪個產品線，骨架皆通用。</p>
+                </div>
+                <div class="foundation-card-wrapper">
+                    <img src="/images/ics/foundation_layer_grayscale.webp" alt="Grayscale" class="foundation-card-img">
+                    <p class="foundation-card-info">灰階在所有 UI 的文字、邊框、背景中高頻出現且階段固定，因此統一定義灰階色階作為全產品共用的基礎色彩。</p>
+                </div>
+            </div>
+
+            <!-- Row 2: Spacing, Branding Color -->
+            <div class="foundation-cards-row">
+                <div class="foundation-card-wrapper">
+                    <img src="/images/ics/foundation_layer_spacing.webp" alt="Spacing" class="foundation-card-img">
+                    <p class="foundation-card-info">嚴格執行 8px 網格（並允許 4px 微調），杜絕 13px、7px 等無效數值，讓工程師能透過數學邏輯推算佈局，而非死記硬背。</p>
+                </div>
+                <div class="foundation-card-wrapper">
+                    <img src="/images/ics/foundation_layer_branding_color.webp" alt="Branding Color" class="foundation-card-img">
+                    <p class="foundation-card-info">為了讓品牌識別能貫穿所有產品線，我們將最核心的 Branding Color 系列保留在 Foundation Layer，確保無論套用哪一層 Theme，品牌的主色調始終一致。</p>
+                </div>
+                <!-- Empty cell keeps 3-column alignment -->
+                <div class="foundation-card-wrapper"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Creative Layer — Theming Strategy</h4>
+        <p class="body-text">在共用基礎之上，針對不同 Target Audience 進行主題客製化。這個分層讓團隊在啟動新產品時，只需要決定「套用哪一層 Theme」，而非從頭開始定義所有基礎樣式。</p>
+    </div>
+
+    <!-- Game Portal (B2C) -->
+    <div class="image-block">
+        <div class="theme-showcase">
+            <div class="theme-info-panel">
+                <div class="theme-info-card theme-info-card--main">
+                    <div class="theme-card-title">Game Portal (B2C)</div>
+                    <p class="theme-card-desc">鎖定一般玩家，定義高飽和度的主色調與活潑的圓角風格。</p>
+                </div>
+                <div class="theme-info-card">
+                    <div class="theme-card-label">Font-family</div>
+                    <div class="theme-font-sample-name">Kiwi-Maru</div>
+                    <div class="theme-font-sample-text">快棕狐跳過懶狗</div>
+                </div>
+                <div class="theme-info-card">
+                    <div class="theme-card-label">Color</div>
+                    <div class="theme-colors-row">
+                        <div class="theme-color-chip" style="background:linear-gradient(135deg,#ff2c78,#ff3d49);"></div>
+                        <div class="theme-color-chip" style="background:#ff2c78;"></div>
+                        <div class="theme-color-chip" style="background:#ff3d49;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="theme-display theme-display--b2c">
+                <img src="/images/ics/creative_layer_game_portal.webp" alt="Game Portal" style="width:100%;height:100%;object-fit:cover;top:0;left:0;border-radius:0;">
+            </div>
+        </div>
+    </div>
+
+    <!-- Agent App -->
+    <div class="image-block">
+        <div class="theme-showcase">
+            <div class="theme-info-panel">
+                <div class="theme-info-card theme-info-card--main">
+                    <div class="theme-card-title">Agent App</div>
+                    <p class="theme-card-desc">鎖定代理商，採用象徵「財富」與「尊貴」的金色/深色系，強調信任感與資產價值。</p>
+                </div>
+                <div class="theme-info-card">
+                    <div class="theme-card-label">Font-family</div>
+                    <img src="/images/ics/agent_app_font_family.webp" alt="Font-family Yeseva One" class="theme-info-img">
+                </div>
+                <div class="theme-info-card">
+                    <div class="theme-card-label">Custom Icon</div>
+                    <div class="theme-icons-row">
+                        <img src="/images/ics/agent_app_icon_home.webp" alt="home icon">
+                        <img src="/images/ics/agent_app_icon_share.webp" alt="share icon">
+                        <img src="/images/ics/agent_app_icon_record.webp" alt="record icon">
+                        <img src="/images/ics/agent_app_icon_more.webp" alt="more icon">
+                        <img src="/images/ics/agent_app_icon_member.webp" alt="member icon">
+                    </div>
+                </div>
+            </div>
+            <div class="theme-display theme-display--agent">
+                <img src="/images/ics/creative_layer_agent_app.webp" alt="Agent App" style="width:100%;height:100%;object-fit:cover;top:0;left:0;border-radius:0;">
+            </div>
+        </div>
+    </div>
+
+    <!-- War Room Dashboard -->
+    <div class="image-block">
+        <div class="theme-showcase">
+            <div class="theme-info-panel">
+                <div class="theme-info-card theme-info-card--main">
+                    <div class="theme-card-title">World Cup War Room Dashboard</div>
+                    <p class="theme-card-desc">為世界盃期間的內部營運團隊打造即時戰情儀表板，採用深紅色暗色系搭配高對比數據呈現，讓營運人員在高壓的賽事直播期間，能一眼掌握即時在線人數、投注總額與賽事排名等關鍵指標。</p>
+                </div>
+                <div class="theme-info-card">
+                    <div class="theme-card-label">Font-family</div>
+                    <img src="/images/ics/war_room_font_family.webp" alt="Font-family Rajdhani" class="theme-info-img">
+                </div>
+            </div>
+            <div class="theme-display theme-display--warroom">
+                <img src="/images/ics/creative_layer_war_room.webp" alt="War Room Dashboard" style="width:100%;height:100%;object-fit:cover;top:0;left:0;border-radius:0;">
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Core Design Challenges ═══ -->
+<div class="section" id="core-challenges">
+    <div class="text-block">
+        <h2>核心設計挑戰</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">打通設計與開發的語言：Design Token Pipeline</h4>
+        <p class="body-text">雙層架構解決了設計端的規範問題，但如果交付方式仍然是「截圖 + 標注」，工程師端的執行落差依然存在。這個專案中我最核心的貢獻，是打通設計到程式碼的自動化管線：</p>
+    </div>
+    <div class="image-block">
+        <div class="token-pipeline">
+            <img src="/images/ics/design_token.webp" alt="Design Token Pipeline" style="width:100%;height:100%;object-fit:cover;top:0;left:0;border-radius:0;">
+        </div>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Design Tokens Pipeline</h4>
+        <p class="body-text">在 Figma 中建立變數系統，並透過外掛直接產出 JSON 格式的 Style Dictionary 給前端團隊。每個 Token 都有明確的命名層級（如 color.primary.500、spacing.lg），讓設計意圖能直接被程式碼使用。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Single Source of Truth</h4>
+        <p class="body-text">當設計端調整一個顏色數值，前端只需更新 JSON 檔即可全站同步，無需手動修改 CSS。這消除了「設計稿改了但工程師沒跟上」的經典痛點。</p>
+    </div>
+</div>
+
+<!-- ═══ Impact & Learnings ═══ -->
+<div class="section" id="impact">
+    <div class="text-block">
+        <h2>成果與效益</h2>
+    </div>
+    <div class="text-block">
+        <h3>Zero-Setup for New Projects</h3>
+        <p class="body-text">新專案啟動時，前端與設計師直接沿用 Foundation Library，省略了前 1–2 週的基礎樣式設定時間，可以立即投入業務邏輯的設計。</p>
+    </div>
+    <div class="text-block">
+        <h3>Focus on Creativity</h3>
+        <p class="body-text">設計師不再陷入「反覆定義按鈕樣式」的瑣事，將精力集中在 B2B/B2C 的差異化視覺表現與使用者體驗上。</p>
+    </div>
+    <div class="text-block">
+        <h3>Design-to-Code Accuracy</h3>
+        <p class="body-text">透過 Token Pipeline 與 8pt Grid 的約束，開發產出的 UI 更貼近設計稿，QA 階段的像素修正（Design Bug）變少。</p>
+    </div>
+</div>
+
+<!-- ═══ Reflection ═══ -->
+<div class="section" id="reflection">
+    <div class="text-block">
+        <h2>如果重來，我會怎麼做不同</h2>
+        <p class="body-text">更早拉工程師參與。這套 Design System 在前期主要由我從設計端獨立建構，先定義好完整規範後，再交付給前端團隊。如果重來，我會在架構設計階段就讓前端工程師參與，共同定義 Token 的命名規則與資料結構。工程師能在早期就提出技術限制，避免設計端定義出「理論上完美但實作上尷尬」的規範，同時也能讓工程師對系統產生 ownership。</p>
+    </div>
+</div>

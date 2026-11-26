@@ -1,0 +1,129 @@
+/* ── Language toggle + Traditional Chinese typography ──
+   Loaded on every page (see _includes/lang-head.njk).
+   Chinese rules are scoped to html[lang="zh-Hant"], so English pages are unaffected. */
+
+/* The 「中文」 label shown on English pages */
+.nav-links a[data-lang="zh"] {
+    font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+    font-weight: 700;
+}
+
+/* ── Chinese pages: font stacks ──
+   Latin keeps the site's own faces; Chinese glyphs fall through to Noto TC. */
+html[lang="zh-Hant"] body,
+html[lang="zh-Hant"] .caption {
+    font-family: 'Noto Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+html[lang="zh-Hant"] h1,
+html[lang="zh-Hant"] h2,
+html[lang="zh-Hant"] h3,
+html[lang="zh-Hant"] h4,
+html[lang="zh-Hant"] .meta-right p,
+html[lang="zh-Hant"] .project-nav-label,
+html[lang="zh-Hant"] .project-nav-title,
+html[lang="zh-Hant"] .theme-card-title {
+    font-family: 'Old Standard TT', 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+    letter-spacing: 0;
+}
+html[lang="zh-Hant"] .body-text,
+html[lang="zh-Hant"] .impact-list li,
+html[lang="zh-Hant"] .page-nav-header,
+html[lang="zh-Hant"] .page-nav-item,
+html[lang="zh-Hant"] .foundation-card-info,
+html[lang="zh-Hant"] .theme-card-desc,
+html[lang="zh-Hant"] .nav-links a {
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+html[lang="zh-Hant"] .persona-info,
+html[lang="zh-Hant"] .persona-section {
+    font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+
+/* ── Chinese pages: sizes and leading ──
+   Chinese characters fill the whole em box, so headings sized for Latin read too large and too tight. */
+html[lang="zh-Hant"] h1 { font-size: 52px; line-height: 1.3; }
+html[lang="zh-Hant"] h2 { font-size: 34px; line-height: 1.35; }
+html[lang="zh-Hant"] h3,
+html[lang="zh-Hant"] h4 { font-size: 22px; }
+html[lang="zh-Hant"] .body-text { line-height: 1.9; }
+html[lang="zh-Hant"] .meta-right p { font-size: 22px; line-height: 1.7; }
+html[lang="zh-Hant"] .impact-list li { line-height: 1.6; }
+html[lang="zh-Hant"] .persona-section ul { line-height: 1.7; }
+
+/* Teko has no Chinese glyphs and is much narrower than a Chinese face, so the sub-heading switches face entirely. */
+html[lang="zh-Hant"] h4.phase-label {
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    line-height: 1.5;
+    letter-spacing: 0;
+}
+
+/* ── Chinese homepage ── */
+html[lang="zh-Hant"] .work-item .subtitle {
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-size: max(12px, 0.85vw);
+}
+
+/* Homepage intro under the name */
+html[lang="zh-Hant"] .hero-intro p {
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+html[lang="zh-Hant"] .hero-text .hero-intro-lead { line-height: 1.5; }
+html[lang="zh-Hant"] .hero-text .hero-intro-more { line-height: 1.7; }
+
+/* Showcase cards: Chinese falls through to Noto TC, with a little more leading. */
+html[lang="zh-Hant"] .card-title {
+    font-family: 'Old Standard TT', 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+    font-weight: 700;
+    line-height: 1.3;
+}
+html[lang="zh-Hant"] .slide.is-active .card-title { font-size: clamp(18px, 1.46vw, 28px); }
+html[lang="zh-Hant"] .summary-text,
+html[lang="zh-Hant"] .skill-tag {
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+}
+html[lang="zh-Hant"] .summary-text {
+    font-size: clamp(14px, 0.94vw, 18px);
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    html[lang="zh-Hant"] h1 { font-size: 32px; }
+    html[lang="zh-Hant"] h2 { font-size: 26px; }
+    html[lang="zh-Hant"] h3,
+    html[lang="zh-Hant"] h4 { font-size: 19px; }
+    html[lang="zh-Hant"] h4.phase-label { font-size: 18px; }
+    html[lang="zh-Hant"] .meta-right p { font-size: 18px; }
+}
+
+/* ── Homepage language switch (top-right corner) ── */
+.lang-switch {
+    position: fixed;
+    top: clamp(40px, 12vh, 156px);
+    right: clamp(40px, 8vw, 156px);
+    z-index: 10;
+}
+.lang-switch .work-item { padding: 0.4vw 0.9vw; }
+.lang-switch .work-item .title {
+    font-size: max(16px, 1.4vw);
+    letter-spacing: 0.5px;
+}
+.lang-switch .work-item[data-lang="zh"] .title {
+    font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+    letter-spacing: 2px;
+}
+
+/* ── Inner-page nav: one more link now, keep it on one line on phones ── */
+@media (max-width: 768px) {
+    .nav-logo { white-space: nowrap; }
+    .nav-links { gap: 4px; }
+    .nav-links a { white-space: nowrap; padding: 6px 8px; }
+
+    /* Same size as the English subtitle, so the list keeps its height above the links below it. */
+    html[lang="zh-Hant"] .work-item .subtitle { font-size: 11px; }
+
+    .lang-switch { top: 40px; right: 24px; }
+    .lang-switch .work-item { padding: 6px 10px; }
+    .lang-switch .work-item .title { font-size: 15px; }
+}

@@ -1,0 +1,35 @@
+{#- Language plumbing shared by base.njk and home.njk.
+    `lang` comes from src/pages/zh/zh.json ("zh") and is unset on English pages.
+    `altHref` is the same page in the other language; pages without one get no toggle and no redirect. -#}
+{%- set isZh = (lang == 'zh') -%}
+{%- if altHref %}
+    <link rel="alternate" hreflang="{% if isZh %}zh-Hant{% else %}en{% endif %}" href="https://choonie.me{{ page.url }}">
+    <link rel="alternate" hreflang="{% if isZh %}en{% else %}zh-Hant{% endif %}" href="https://choonie.me{{ altHref }}">
+{%- endif %}
+{%- if isZh %}
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap" rel="stylesheet">
+{%- else %}
+    {#- English pages only need the two glyphs of the 「中文」 toggle label. -#}
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=%E4%B8%AD%E6%96%87&display=swap" rel="stylesheet">
+{%- endif %}
+    <link rel="stylesheet" href="/css/i18n.css">
+    <script>
+    (function () {
+        {%- if altHref and not isZh %}
+        // First visit: follow the browser language. After that, the visitor's own choice wins.
+        var pref = null;
+        try { pref = localStorage.getItem('lang'); } catch (e) {}
+        if (!pref) pref = /^zh\b/i.test(navigator.language || '') ? 'zh' : 'en';
+        if (pref === 'zh') {
+            document.documentElement.style.visibility = 'hidden';
+            location.replace('{{ altHref }}' + location.search + location.hash);
+        }
+        {%- endif %}
+        // Remember the language when the visitor uses the toggle.
+        document.addEventListener('click', function (e) {
+            var t = e.target.closest && e.target.closest('[data-lang]');
+            if (!t) return;
+            try { localStorage.setItem('lang', t.getAttribute('data-lang')); } catch (err) {}
+        }, true);
+    })();
+    </script>

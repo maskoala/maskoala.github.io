@@ -1,0 +1,50 @@
+{#- Homepage showcase: the strip of cards along the bottom.
+    Data comes from `cards` in the page's frontmatter (index.njk and zh/index.njk each carry their own copy):
+      name      label in the chip (company / project)
+      title     line under the chip
+      summary   typed out beside the card while it is open
+      tags      skill tags that swipe in after the summary
+      href      case study URL; leave out for a card with no page yet
+      img       thumbnail shown while the card is closed (the case study's hero image); leave out for a plain dark card
+      focusVideo   optional looping clip that fades in and plays while the card is open (720×1080 MP4, no sound)
+      focusPoster  first frame of that clip, shown until the clip has loaded
+      focusImg  optional still image for the open state, for a card with no clip
+    The clips are made in D:/Vault/10-projects/portfolio-hero-motion-cards (bash tools/render.sh).
+    Styles: css/home.css § Showcase · behaviour: js/home-showcase.js -#}
+<section class="showcase" aria-label="{{ showcaseLabel or 'Selected work' }}">
+{%- for c in cards %}
+    <div class="slide" style="--n: {{ loop.index0 }}">
+        {%- if c.href %}
+        <a class="card" href="{{ c.href }}">
+        {%- else %}
+        <div class="card">
+        {%- endif %}
+            {%- if c.img %}
+            <img class="card-img" src="{{ c.img }}" alt="" decoding="async">
+            {%- endif %}
+            {%- if c.focusVideo %}
+            <video class="card-img card-img--focus" muted loop playsinline preload="none"{% if c.focusPoster %} poster="{{ c.focusPoster }}"{% endif %}>
+                <source src="{{ c.focusVideo }}" type="video/mp4">
+            </video>
+            {%- elif c.focusImg %}
+            <img class="card-img card-img--focus" src="{{ c.focusImg }}" alt="" decoding="async">
+            {%- endif %}
+            <span class="card-chip">{{ c.name }}</span>
+            <span class="card-title">{{ c.title }}</span>
+        {%- if c.href %}
+        </a>
+        {%- else %}
+        </div>
+        {%- endif %}
+        <span class="progress"><span class="progress-fill"></span></span>
+        <div class="summary">
+            <p class="summary-text">{{ c.summary }}</p>
+            <ul class="skill-tags">
+                {%- for t in c.tags %}
+                <li class="skill-tag" style="--t: {{ loop.index0 }}"><span class="term-bg"></span><span class="term-text">{{ t }}</span></li>
+                {%- endfor %}
+            </ul>
+        </div>
+    </div>
+{%- endfor %}
+</section>

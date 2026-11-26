@@ -3,6 +3,7 @@ layout: base.njk
 title: Hangie
 pageCss: hangie
 permalink: /hangie/
+altHref: /zh/hangie/
 prevTitle: "Viscovery"
 prevHref: "/viscovery/"
 prevImg: "/images/viscovery/hero.webp"
@@ -32,18 +33,18 @@ nextImg: "/images/ics/hero.webp"
         </div>
         <div class="meta-block">
             <h3>Challenge</h3>
-            <p class="body-text">Built a high-complexity blockchain financial product from scratch, only to discover a hidden flaw in the core matching logic after Soft Launch — users couldn't earn returns despite active market demand.</p>
+            <p class="body-text">A blockchain financial product built from 0 to 1. After Soft Launch, a hidden flaw in the core matching logic left users unable to earn returns.</p>
         </div>
         <div class="meta-block">
             <h3>Impact</h3>
             <ul class="impact-list">
-                <li>Aligned the team through a real-time logic flowchart, fixed the matching engine</li>
-                <li>Energy API now processes 50-80 daily B2B transactions with near-100% order success rate</li>
+                <li>Aligned the team with a logic flowchart drawn live, and fixed the matching engine</li>
+                <li>The energy rental API handles 1,000–3,000 B2B transactions a day</li>
             </ul>
         </div>
     </div>
     <div class="meta-right">
-        <p>As Product Owner and Design Lead, I built a TRON-based energy rental and financial aggregation platform from zero. After Soft Launch, I uncovered a critical logic flaw in the matching engine, resolved it by self-studying blockchain mechanics, drawing decision-tree flowcharts in real-time with the engineering team, and successfully restructured the system logic for stable operation.</p>
+        <p>I built an energy rental and financial aggregation platform on TRON from zero. When a logic flaw surfaced in the matching engine after Soft Launch, I studied the blockchain mechanics myself, drew the decision tree live with the engineering team, and restructured the logic until the system ran stably.</p>
     </div>
 </div>
 
@@ -54,7 +55,7 @@ nextImg: "/images/ics/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
         <li><a href="#" class="page-nav-item" data-target="modular-arch">Modular Architecture</a></li>
         <li><a href="#" class="page-nav-item" data-target="system-at-scale">System at Scale</a></li>
-        <li><a href="#" class="page-nav-item" data-target="dual-sided">Dual-Sided Product</a></li>
+        <li><a href="#" class="page-nav-item" data-target="end-user">End-User Experience</a></li>
         <li><a href="#" class="page-nav-item" data-target="system-failure">System Failure</a></li>
         <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
         <li><a href="#" class="page-nav-item" data-target="reflection">Reflection</a></li>
@@ -65,42 +66,38 @@ nextImg: "/images/ics/hero.webp"
 <div class="section" id="context" style="margin-top: 64px;">
     <div class="text-block">
         <h2>Context</h2>
-        <p class="body-text">Hangie is an energy rental and financial aggregation platform on the TRON blockchain — helping users reduce on-chain transfer fees by up to 80% while generating yield for capital holders. The core product challenge: turning abstract concepts like "energy" and "staking" into a financial product experience users from outside crypto can understand.</p>
+        <p class="body-text">Hangie is an energy rental and financial aggregation platform on the TRON blockchain. It cuts users' on-chain transfer fees by up to 80% and generates yield for capital holders. The core product challenge was turning abstract ideas like "energy" and "staking" into a financial product that people outside crypto can understand.</p>
     </div>
     <div class="text-block">
-        <p class="body-text">This domain was entirely new to me. Rather than front-load months of reading, I ran a compressed research loop with AI as accelerator at every stage — each step feeding the next.</p>
+        <p class="body-text">This domain was new to me. I compressed the research into four steps and used AI to speed up each one, with every step feeding the next.</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/ai-workflow.webp" alt="Research workflow — Perplexity → Claude → TRON Network → Gemini + Claude" class="rounded-image">
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">1. Perplexity — Initial Market Scan</h4>
-        <p class="body-text">First pass mapping the landscape: who's competing, what the product shape looks like, where pricing conventions cluster.</p>
+        <h4 class="phase-label">1. Perplexity: Initial Market Scan</h4>
+        <p class="body-text">A first pass at the landscape: who is competing, what the products look like, and where pricing conventions sit.</p>
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">2. Claude — APR Structures and Rent-Rate Formulas</h4>
-        <p class="body-text">With the market shape clear, I used Claude to break down competitor APR structures and reverse-engineer their rent-rate formulas. This work became the foundation for Hangie's APR reverse-inference formula, which I cover in the Dual-Sided Product section.</p>
+        <h4 class="phase-label">2. Claude: APR Structures and Rent-Rate Formulas</h4>
+        <p class="body-text">With the market shape clear, I used Claude to break down competitors' APR structures and reverse-engineer their rent-rate formulas. That became the basis of Hangie's own APR formula.</p>
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">3. Hands-On Operation — UX Friction Learning</h4>
-        <p class="body-text">Documentation describes mechanics; using the thing teaches you what users actually feel. I executed real on-chain transactions on my own TRX wallet — staking, delegating, reclaiming — so the friction wasn't abstract by the time I started designing.</p>
+        <h4 class="phase-label">3. Hands-On Operation: Learning the Friction</h4>
+        <p class="body-text">I ran real on-chain transactions: staking, delegating, reclaiming. Before I started designing, I had felt for myself where users would get stuck.</p>
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">4. Gemini + Claude — Spec Planning with Cross-Validation</h4>
-        <p class="body-text">Drafting product specs against two models in parallel surfaced contradictions and stress-tested edge cases before they became production bugs.</p>
-    </div>
-
-    <div class="text-block">
-        <p class="body-text">By the time I designed Hangie's flows, I wasn't designing for someone hypothetical — I was designing the platform I'd wanted to use when I first got here.</p>
+        <h4 class="phase-label">4. Gemini + Claude: Spec Planning with Cross-Validation</h4>
+        <p class="body-text">Drafting product specs with two models in parallel exposed contradictions and stress-tested edge cases before they became production bugs.</p>
     </div>
 
     <div class="text-block">
         <h4 class="phase-label">Team & Role</h4>
-        <p class="body-text">As Product Owner and Design Lead, I owned business logic definition, product spec writing, UX design, and development process management. Team composition: 1 PM (myself), 1 Tech Lead, 2 Backend + 1 Frontend Developers, 1 Designer. I ran weekly technical deep-dives with my Tech Lead to clarify matching logic, interest accrual, and on-chain constraints — trust that proved load-bearing later when the matching engine broke. I also introduced Sprint methodology, transitioning the team from ad-hoc verbal assignments to User Story-driven iteration with a structured backlog — process infrastructure that let us absorb the failure without losing the rest of the roadmap.</p>
+        <p class="body-text">I owned business logic, product specs, UX design, and the development process. The team was 1 PM (me), 1 Tech Lead, 2 back-end and 1 front-end developers, and 1 designer. I held weekly technical deep-dives with the Tech Lead on matching logic, interest accrual, and on-chain constraints, and I moved the team from ad-hoc verbal assignments to sprints driven by user stories.</p>
     </div>
 </div>
 
@@ -108,21 +105,21 @@ nextImg: "/images/ics/hero.webp"
 <div class="section" id="modular-arch">
     <div class="text-block">
         <h2>Modular Architecture</h2>
-        <p class="body-text">To ensure system maintainability and future extensibility, I collaborated with the Tech Lead to decompose the system into a separated dual-layer architecture:</p>
+        <p class="body-text">To keep the system maintainable and easy to extend, the Tech Lead and I split it into two separate layers:</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Finance Layer</h4>
-        <p class="body-text">Handles universal interest calculation rules, product listing/delisting, and purchase flows. Keeps logic independent so adding new financial products in the future requires no changes to the underlying layer.</p>
+        <p class="body-text">Handles the shared interest rules, product listing and delisting, and purchase flows. Its logic stays independent, so new financial products can be added without touching the layer underneath.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Staking Layer</h4>
-        <p class="body-text">Handles on-chain interactions, energy conversion, and matching execution. Focuses on synchronization stability with blockchain nodes.</p>
+        <p class="body-text">Handles on-chain interactions, energy conversion, and matching execution, with a focus on staying in sync with blockchain nodes.</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/architecture.webp" alt="Dual-layer architecture: Finance Layer and Staking Layer" class="rounded-image">
     </div>
     <div class="text-block">
-        <p class="body-text">This architectural decision proved its value during the subsequent debugging process — when the matching logic broke, we could precisely locate the issue in the Staking Layer rather than the Finance Layer, significantly narrowing the investigation scope.</p>
+        <p class="body-text">This split paid off during debugging. When the matching logic broke, we could place the problem in the Staking Layer and leave the Finance Layer out of the investigation.</p>
     </div>
 </div>
 
@@ -130,108 +127,42 @@ nextImg: "/images/ics/hero.webp"
 <div class="section" id="system-at-scale">
     <div class="text-block">
         <h2>System Design at Scale</h2>
-        <p class="body-text"><em>Most of Hangie's value lived in flows users never saw — and in one decision about what belonged on-chain.</em></p>
-    </div>
-    <div class="text-block">
-        <p class="body-text">A common assumption about blockchain products is that everything happens on-chain. Hangie was deliberately not that. The vast majority of the system — deposits, interest calculation, redemptions — ran as platform-internal logic. On-chain interaction was reserved for operations that genuinely required it, because on-chain is slow, expensive, and irreversible.</p>
+        <p class="body-text">Most of Hangie's system (deposits, interest calculation, redemptions) ran as platform-internal logic. Only the operations that truly needed it went on-chain.</p>
     </div>
 
     <div class="text-block">
         <h4 class="phase-label">Redemption as Retention Design</h4>
-        <p class="body-text">The most consequential internal flow wasn't technical — it was a retention decision. Financial products came in two tiers:</p>
+        <p class="body-text">The internal flow with the biggest consequences was a retention decision. Financial products came in two tiers:</p>
     </div>
     <div class="text-block">
         <div class="body-text">
             <ul>
-                <li><strong>Fixed-Term</strong> — higher APR, committed period, 50–60% interest penalty on early redemption</li>
-                <li><strong>Flexible</strong> — lower APR, anytime redemption with a 14-day unbonding window, no penalty</li>
+                <li><strong>Fixed-Term</strong>: higher APR, committed period, 50–60% interest penalty on early redemption</li>
+                <li><strong>Flexible</strong>: lower APR, redeem anytime with a 14-day unbonding window, no penalty</li>
             </ul>
         </div>
     </div>
     <div class="text-block">
-        <p class="body-text">At maturity, fixed-term deposits don't auto-return to the user's wallet. Instead, they <strong>auto-convert into flexible products</strong> at the lower rate — capital keeps earning, user retains full control. Most financial products choose between auto-rollover (removes agency) or return-to-wallet (loses the capital that just got earned). The auto-convert design splits the difference: retention without lock-in.</p>
+        <p class="body-text">When a fixed-term product matures, we deliberately do not send the money back to the user's wallet. It <strong>converts automatically into a flexible product</strong> at the lower rate, so the capital keeps earning and the user keeps full control.</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/redemption-flow.webp" alt="Redemption flow as retention design: fixed-term staking matures into auto-conversion to flexible products; users can opt back to fixed-term, redeem via 14-day unbonding window, or accept interest penalty for early redemption. The discarded auto-redemption design is shown crossed out." class="rounded-image">
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Energy Rental Matching — On-Chain at the Edge</h4>
-        <p class="body-text">The one flow that did touch the chain: an energy rental order gets matched at the platform layer, and only the final delegation hits on-chain. This is the flow that broke at Soft Launch — more on that next.</p>
-    </div>
-
-    <div class="text-block">
-        <h4 class="phase-label">Compliance by Architecture</h4>
-        <p class="body-text">Designed a compliance-by-architecture deposit flow: isolated per-user recharge addresses validated through OKX's wallet API before aggregation — tainted funds structurally cannot reach operational capital.</p>
-    </div>
-    <div class="image-block">
-        <img src="/images/hangie/aml-deposit-flow.svg" alt="AML compliance-by-architecture: isolated per-user recharge addresses validated through wallet API before aggregation into operational capital" class="rounded-image">
+        <h4 class="phase-label">Energy Rental Matching: On-Chain at the Edge</h4>
+        <p class="body-text">The one flow that did touch the chain: an energy rental order is matched at the platform layer, and only the final delegation goes on-chain.</p>
     </div>
 </div>
 
-<!-- ═══ Dual-Sided Product ═══ -->
-<div class="section" id="dual-sided">
+<!-- ═══ End-User Experience ═══ -->
+<div class="section" id="end-user">
     <div class="text-block">
-        <h2>Designing the Dual-Sided Product</h2>
-        <p class="body-text"><em>A financial product has to work for both the person putting money in — and the person launching the product.</em></p>
-    </div>
-    <div class="text-block">
-        <p class="body-text">Hangie served two distinct audiences, and I designed for both.</p>
-    </div>
-
-    <div class="text-block">
-        <h4 class="phase-label">End-User Experience: Crypto-Familiar, Not Crypto-Complex</h4>
-        <p class="body-text">Rather than forcing users to understand on-chain staking, the product was framed in familiar financial terms — fixed-term deposits, flexible savings, term-based yields. Users saw APR, lockup periods, and redemption windows, not gas fees and wallet signing prompts. Two core consumer flows: Financial Products (the two-tier structure covered above) and Energy Rental (instant exchange, pre-paid packages, and a wallet-monitoring auto-refill mode).</p>
-    </div>
-    <div class="text-block">
-        <p class="body-text">The design principle: abstract the on-chain complexity, preserve the mental model crypto users already have. Users who understood staking intuitively grasped how the platform worked — without needing to think about the chain at all.</p>
+        <h2>End-User Experience: Crypto-Familiar, Not Crypto-Complex</h2>
+        <p class="body-text">Users did not have to understand on-chain staking. The product spoke in familiar financial terms: fixed-term deposits, flexible savings, term-based yields. Users saw APR, lockup periods, and redemption windows, and never saw gas fees or wallet signing prompts. There were two core consumer flows: Financial Products (the two tiers above) and Energy Rental (instant exchange, pre-paid packages, and an auto-refill mode that monitors the wallet).</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/hangie-app.webp" alt="Hangie end-user screens — Financial Products and Energy Rental" style="width:100%;">
-    </div>
-
-    <div class="text-block">
-        <h4 class="phase-label">Operator Tool: From Expert Mode to Guided Mode</h4>
-        <p class="body-text">The marketing team needed to launch new financial products on their own — without routing each launch through design or engineering.</p>
-    </div>
-    <div class="text-block">
-        <p class="body-text">I designed two versions of the same backend, then made a deliberate choice about which one shipped:</p>
-    </div>
-    <div class="text-block">
-        <p class="body-text"><strong>V1 — Expert Mode</strong> required operators to fill in every parameter themselves:</p>
-        <div class="body-text">
-            <ul>
-                <li>Rental pricing</li>
-                <li>Rental capacity ratio (%)</li>
-                <li>On-chain APR (%)</li>
-                <li>Yield concession ratio (%)</li>
-            </ul>
-        </div>
-        <p class="body-text">This version worked, but it assumed operators understood how these levers interact — which they didn't. Non-technical marketers shouldn't need to reason about capacity economics to publish a product.</p>
-    </div>
-    <div class="text-block">
-        <p class="body-text"><strong>V2 — Guided Mode</strong> asked only two inputs:</p>
-        <div class="body-text">
-            <ul>
-                <li>Target APR</li>
-                <li>Staking days</li>
-            </ul>
-        </div>
-        <p class="body-text">Everything else — capacity ratio, concession ratio, rental pricing — was reverse-inferred by the system from the APR formula:</p>
-    </div>
-    <div class="text-block">
-        <div style="background: #f8f8f8; padding: 20px 24px; border-left: 4px solid #666; font-family: monospace; font-size: 0.9em; line-height: 1.5;">
-            Product APR = ((energy price per 10K TRX × rental pricing × 365 × capacity ratio ÷ 10K TRX) + on-chain APR) × yield concession ratio
-        </div>
-    </div>
-    <div class="text-block">
-        <p class="body-text">This meant every product launched was automatically anchored to live market economics, and the marketing team could operate without a calculator open in another tab.</p>
-    </div>
-    <div class="image-block">
-        <img src="/images/hangie/operator-v1-v2-comparison.webp" alt="Operator backend comparison: V1 Expert Mode required operators to fill four parameters (Rental Price, Rental Capacity Ratio, On-chain APR, Yield Concession Ratio); V2 Guided Mode collapses these into a single APR input with four auto-derived reference chips (Current Energy Price, Full Rental Rate, On-chain APR, Yield Concession), reverse-inferring the rest from live market data" class="rounded-image">
-    </div>
-    <div class="text-block">
-        <p class="body-text"><strong>Why it matters:</strong> This wasn't simplification for simplification's sake. It was recognizing that the right level of exposed complexity depends on who's using the tool — and designing progressive disclosure so experts could still override when needed.</p>
     </div>
 </div>
 
@@ -239,32 +170,32 @@ nextImg: "/images/ics/hero.webp"
 <div class="section" id="system-failure">
     <div class="text-block">
         <h2>From System Failure to Logic Restructuring</h2>
-        <p class="body-text">After Soft Launch, we encountered an unexpected failure scenario: users purchased financial products (deposit orders), but even with active energy demand in the market, the system failed to execute matches — leaving users unable to earn returns.</p>
+        <p class="body-text">After Soft Launch we hit a failure we had not planned for. Users bought financial products, and even with energy demand in the market, the system did not match them, so users earned nothing.</p>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Step 1 — Root Cause Analysis</h4>
-        <p class="body-text">The supply order itself was correctly designed: User deposits first, Company funds second, External 3rd-party last — ensuring user capital actually got utilized rather than sitting idle while we subsidized from our own pool.</p>
+        <h4 class="phase-label">Step 1: Root Cause Analysis</h4>
+        <p class="body-text">The supply order itself was designed correctly: user deposits first, company funds second, external third parties last. That way user capital was actually used and did not sit idle.</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/matching-1-happy-path.webp" alt="Designed matching flow: a 12,000-unit order draws from User Deposit Pool first (consuming all 6,200), then Company Funds (consuming all 4,000), then External 3rd-party — each pool drained to its actual remainder before falling through" class="rounded-image">
     </div>
     <div class="text-block">
         <h4 class="phase-label">The Sub-Minimum Stranding Bug</h4>
-        <p class="body-text">The hidden flaw was in <strong>how the engine consumed each pool</strong>. The matching engine pulled from each pool in chunks sized to the minimum order amount (6,000 units) rather than draining the pool to its actual remainder. Whenever the User Pool held a non-multiple of 6,000 — say 6,200 — the engine pulled 6,000 and left 200 behind. That 200 fell below the minimum threshold, so the next order skipped the User Pool entirely and fell through to Company Funds. Over time, leftover crumbs accumulated as permanently stranded user capital.</p>
+        <p class="body-text">The problem was in <strong>how the engine consumed each pool</strong>. Each time, it took one minimum order (6,000 units) from a pool, when it should have used each pool up before moving to the next in line. Whenever the user pool was not a multiple of 6,000, say 6,200, the engine took 6,000 and left 200. That 200 was below the minimum, so the next order skipped it and went straight to company funds. Those user funds kept being passed over, and their owners never received the interest their product should have earned.</p>
     </div>
     <div class="image-block">
         <img src="/images/hangie/matching-2-actual.webp" alt="Actual matching behavior: a 12,000 order pulls 6,000 from a 6,200 User Pool, leaves 200 stranded below the minimum threshold, and falls through to Company Funds — repeating the pattern across orders accumulates stranded user capital" class="rounded-image">
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Step 2 — Visual Alignment with FigJam</h4>
-        <p class="body-text">Facing a cognitive gap within the development team about how each pool should be consumed during matching — drain to remainder or pull in fixed minimum chunks — verbal communication kept going back and forth without convergence. I changed tactics — during an online meeting, I opened FigJam and drew the matching engine's logic decision tree in real-time, marking each node: "Is energy sufficient?", "Pool selection," "Drain or chunk?", and so on.</p>
+        <h4 class="phase-label">Step 2: Visual Alignment with FigJam</h4>
+        <p class="body-text">The development team and I understood "how each pool should be consumed" differently: use up the pool's balance, or take a fixed unit from each pool every time. After several rounds of talking it through without converging, I opened FigJam in an online meeting and drew the matching engine's decision tree on the spot, marking each node: "Is energy sufficient?", "Which pool?", "Use it up or take it in chunks?".</p>
     </div>
     <div class="text-block">
         <div class="body-text">
-            <p>This real-time flowchart achieved two things:</p>
-            <p>1. Gave engineers and myself a shared visual reference for "how the system currently behaves" vs. "how the system should behave."</p>
-            <p>2. Became the Gold Standard for subsequent development, eliminating a significant amount of back-and-forth communication overhead.</p>
+            <p>The flowchart did two things:</p>
+            <p>1. It gave the engineers and me one visual reference for how the system behaved versus how it should behave.</p>
+            <p>2. It became the standard for the development that followed and cut the back-and-forth.</p>
         </div>
     </div>
     <div class="image-block">
@@ -272,14 +203,11 @@ nextImg: "/images/ics/hero.webp"
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Step 3 — Operational Fix: Liquidity Buffer</h4>
-        <p class="body-text">Rather than wait for the engine fix to ship, I proposed a <strong>Liquidity Buffer</strong> — a continuously-maintained reserve sized to one minimum order. When the User Pool fell short of the minimum chunk, the Buffer topped up the difference, letting the otherwise-stranded 200 finally participate in a 6,000 match. The user's full balance got utilized; Company Funds didn't have to subsidize the gap.</p>
-    </div>
-    <div class="text-block">
-        <p class="body-text">The Buffer also solved the <strong>cold-start problem</strong> — when total user volume hadn't yet reached the minimum order size, the Buffer carried the system through. One mechanism, two structural wins.</p>
+        <h4 class="phase-label">Step 3: An Operational Fix, the Liquidity Buffer</h4>
+        <p class="body-text">In the end, so that users would not stay unmatched, we worked out a <strong>Liquidity Buffer</strong>: the company covers the shortfall on a single order, so small depositors can also be matched and earn from the start. This fixed the problem of small-order users never receiving interest.</p>
     </div>
     <div class="image-block">
-        <img src="/images/hangie/matching-3-liquidity-buffer-fix.webp" alt="Liquidity Buffer fix: User Pool's 6,200 contributes 6,000 in the first chunk; the remaining 200 leftover combines with Buffer's 5,800 top-up to form a second 6,000 chunk — full user balance utilized, order completes without touching Company Funds" class="rounded-image">
+        <img src="/images/hangie/matching-3-liquidity-buffer-fix.webp" alt="Liquidity Buffer fix: User Pool's 6,200 contributes 6,000 in the first chunk; the remaining 200 combines with a 5,800 top-up from the Buffer to form a second 6,000 chunk, so the user's full balance is used and the order completes" class="rounded-image">
     </div>
 </div>
 
@@ -290,15 +218,11 @@ nextImg: "/images/ics/hero.webp"
     </div>
     <div class="text-block">
         <h4 class="phase-label">System Stability</h4>
-        <p class="body-text">The repaired matching engine operates reliably, with the energy API processing 50-80 daily B2B transactions at near-100% order success rate, with zero invalid orders.</p>
+        <p class="body-text">After the fix, the matching success rate for financial products returned to nearly 100%, and small depositors were matched and earning interest as well.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Cross-Domain Communication</h4>
-        <p class="body-text">The logic flowchart drawn live in FigJam became the team's shared language, demonstrating that visual communication is more effective than verbal or written discussion in high-complexity technical contexts.</p>
-    </div>
-    <div class="text-block">
-        <h4 class="phase-label">Process Transformation</h4>
-        <p class="body-text">Successfully transitioned the team from "ad-hoc assignments + firefighting" mode to Sprint-driven iterative development, with requirements entering the backlog as User Stories and a stabilized development cadence.</p>
+        <p class="body-text">The flowchart drawn live in FigJam became the team's shared language for the matching logic.</p>
     </div>
 </div>
 
@@ -306,7 +230,7 @@ nextImg: "/images/ics/hero.webp"
 <div class="section" id="reflection">
     <div class="text-block">
         <h2>Reflection: What I'd Do Differently</h2>
-        <p class="body-text">Build edge-case decision trees before launch. The matching failure was a leftover-balance edge case — sub-minimum amounts the engine couldn't reuse on subsequent orders, slowly stranding user capital. If I had drawn a complete decision tree for the matching logic during the design phase — including what happens to balances below the minimum threshold after each pool draw — we could have caught this stranding bug before Soft Launch. This experience deeply reinforced that as a Product Owner, design isn't just about the ideal state — it requires understanding backend constraints and proactively planning for edge cases where system resources interact with their own consumption patterns.</p>
+        <p class="body-text">List the edge cases in the test cases before launch. If we had considered more extreme and edge cases at the design stage, beyond the happy path, we might have found this problem before Soft Launch. As a Product Owner I learned that drawing the ideal state is only part of the design. The rest is working out how the product should respond in every other state.</p>
     </div>
 </div>
 

@@ -3,6 +3,7 @@ layout: base.njk
 title: ICS Design System
 pageCss: ics
 permalink: /ics/
+altHref: /zh/ics/
 prevTitle: "Hangie"
 prevHref: "/hangie/"
 prevImg: "/images/hangie/hero.webp"
@@ -28,23 +29,23 @@ nextImg: "/images/accupass/hero.webp"
     <div class="meta-left">
         <div class="meta-block">
             <h3>Role</h3>
-            <p class="body-text">Senior Product Designer</p>
+            <p class="body-text">Senior UI/UX Designer</p>
         </div>
         <div class="meta-block">
             <h3>Challenge</h3>
-            <p class="body-text">The product portfolio spanned B2C and B2B with vastly different visual identities, yet lacked any systematic design standards — every new project meant reinventing the wheel.</p>
+            <p class="body-text">Products spanned B2C and B2B with very different visual styles and no shared design standards. Every new project started from scratch.</p>
         </div>
         <div class="meta-block">
             <h3>Impact</h3>
             <ul class="impact-list">
-                <li>Established a twin-layer Design System covering multiple product lines across three platforms (PC / Mobile Web / Native App)</li>
-                <li>Eliminated 1-2 weeks of baseline styling setup for new projects</li>
-                <li>Implemented a Design Token Pipeline as a single source of truth between design and development</li>
+                <li>Built a twin-layer design system covering multiple product lines on three platforms (PC, mobile web, native app)</li>
+                <li>New projects skip 1–2 weeks of baseline styling setup</li>
+                <li>Design tokens became the single source of truth shared by design and engineering</li>
             </ul>
         </div>
     </div>
     <div class="meta-right">
-        <p>As the senior designer on the team, I self-initiated and led the company's first Design System — building a twin-layer architecture (Foundation Layer + Creative Layer) from scratch, bridging design and development through Design Tokens, and solving consistency and efficiency problems across a multi-brand, multi-platform product portfolio.</p>
+        <p>I proposed and led the company's first design system: a twin-layer architecture (Foundation Layer + Creative Layer) built from scratch, with design tokens connecting design and development.</p>
     </div>
 </div>
 
@@ -65,23 +66,23 @@ nextImg: "/images/accupass/hero.webp"
 <div class="section" id="context" style="margin-top: 64px;">
     <div class="text-block">
         <h2>Context</h2>
-        <p class="body-text">ICS had a sprawling product portfolio including a B2C gaming portal, a B2B agent dashboard, and a sports event back-office — all requiring support across PC, Mobile Web (H5), and Native App. Without systematic standards, the team faced severe Operational Debt:</p>
+        <p class="body-text">ICS's products included a B2C gaming portal, a B2B agent dashboard, and a sports event back office, all running on PC, mobile web (H5), and native app. Before there were shared standards, the team was carrying operational debt:</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Fragmented Development</h4>
-        <p class="body-text">Every time a new product line launched, the team redefined typography (H1-H6), spacing, and color palettes from scratch, burning significant time on repetitive foundational work.</p>
+        <p class="body-text">Each new product line redefined type sizes (H1–H6), spacing, and color palettes, so a lot of time went into repeating the same groundwork.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Cross-Platform Inconsistency</h4>
-        <p class="body-text">The same brand had mismatched border radii and gray scales between App and Web, undermining product professionalism.</p>
+        <p class="body-text">The same brand used different corner radii and grays on app and web, which made the product look less professional.</p>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">High Communication Overhead</h4>
-        <p class="body-text">Front-end engineers eyeballed spacing (producing arbitrary values like 9px, 13px), leading to excessive pixel-pushing during QA.</p>
+        <h4 class="phase-label">High Communication Cost</h4>
+        <p class="body-text">Front-end engineers eyeballed spacing, producing values like 9px and 13px, and QA filled up with pixel corrections.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">My Role</h4>
-        <p class="body-text">As the senior designer on the team, I proactively identified these structural problems and proposed building the company's first Design System. I led the entire effort end-to-end — from defining standards, designing the architecture, and building the Token Pipeline to driving cross-departmental adoption.</p>
+        <p class="body-text">I led the work from defining the standards and designing the architecture to building the token pipeline and driving adoption across departments.</p>
     </div>
 </div>
 
@@ -89,11 +90,14 @@ nextImg: "/images/accupass/hero.webp"
 <div class="section" id="twin-layer">
     <div class="text-block">
         <h2>The "Twin-Layer" Architecture</h2>
-        <p class="body-text">The core tension was: a Design System demands consistency, but a B2C gaming portal (high-saturation, playful) and a B2B agent dashboard (dark, premium) are worlds apart visually. A rigid one-size-fits-all system would make every product look the same; no system at all would leave the wheel-reinventing problem unsolved.</p>
+        <p class="body-text">The core tension: a design system asks for consistency, but a B2C gaming portal (saturated, playful) and a B2B agent dashboard (dark, premium) look nothing alike. One rigid set of rules would make every product look the same. No shared rules would leave the team reinventing the wheel.</p>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Foundation Layer — Write Once, Use Everywhere</h4>
-        <p class="body-text">This layer served as the "laws of physics" shared by all products, ensuring cross-platform consistency:</p>
+        <p class="body-text">My answer was to split the system into two layers: a rational foundation and an expressive creative layer.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Foundation Layer: Write Once, Use Everywhere</h4>
+        <p class="body-text">This layer is the "laws of physics" every product shares. It keeps platforms consistent:</p>
     </div>
 
     <!-- Foundation Cards Grid -->
@@ -103,15 +107,15 @@ nextImg: "/images/accupass/hero.webp"
             <div class="foundation-cards-row">
                 <div class="foundation-card-wrapper">
                     <img src="/images/ics/foundation_layer_base.webp" alt="Base-4 Size Scale" class="foundation-card-img">
-                    <p class="foundation-card-info">Defined a set of primitive size tokens built on a base-4 progression, serving as the single source of sizing truth for typography, spacing, and component dimensions.</p>
+                    <p class="foundation-card-info">A set of primitive size tokens on a base-4 scale. Type sizes, spacing, and component dimensions all draw from it.</p>
                 </div>
                 <div class="foundation-card-wrapper">
                     <img src="/images/ics/foundation_layer_typography.webp" alt="Typography" class="foundation-card-img">
-                    <p class="foundation-card-info">Unified H1-H6 hierarchy, providing a universal structural skeleton regardless of product line.</p>
+                    <p class="foundation-card-info">One H1–H6 hierarchy shared by every product line.</p>
                 </div>
                 <div class="foundation-card-wrapper">
                     <img src="/images/ics/foundation_layer_grayscale.webp" alt="Grayscale" class="foundation-card-img">
-                    <p class="foundation-card-info">Gray tones appear frequently across all UI text, borders, and backgrounds with consistent steps, so I defined a standardized grayscale as a shared foundational palette.</p>
+                    <p class="foundation-card-info">Grays show up constantly in text, borders, and backgrounds, and in fixed steps, so one gray scale is defined for all products.</p>
                 </div>
             </div>
 
@@ -119,11 +123,11 @@ nextImg: "/images/accupass/hero.webp"
             <div class="foundation-cards-row">
                 <div class="foundation-card-wrapper">
                     <img src="/images/ics/foundation_layer_spacing.webp" alt="Spacing" class="foundation-card-img">
-                    <p class="foundation-card-info">Strictly enforced 8px grid (with 4px fine-tuning allowed), eliminating arbitrary values like 13px or 7px so engineers could calculate layouts through math.</p>
+                    <p class="foundation-card-info">A strict 8px grid, with 4px allowed for fine adjustments. Values like 13px or 7px are out, and engineers can work out layouts by arithmetic.</p>
                 </div>
                 <div class="foundation-card-wrapper">
                     <img src="/images/ics/foundation_layer_branding_color.webp" alt="Branding Color" class="foundation-card-img">
-                    <p class="foundation-card-info">To ensure brand identity permeated every product line, we kept the core Branding Color series in the Foundation Layer — guaranteeing primary brand colors remained consistent regardless of which Theme was applied on top.</p>
+                    <p class="foundation-card-info">The core brand colors stay in the Foundation Layer, so the primary brand color is the same whichever theme sits on top.</p>
                 </div>
                 <!-- Empty cell keeps 3-column alignment -->
                 <div class="foundation-card-wrapper"></div>
@@ -132,8 +136,8 @@ nextImg: "/images/accupass/hero.webp"
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Creative Layer — Theming Strategy</h4>
-        <p class="body-text">On top of the shared foundation, I customized themes for different target audiences. This layering meant that when launching a new product, the team only needed to decide "which Theme to apply" — not redefine every foundational style from scratch.</p>
+        <h4 class="phase-label">Creative Layer: Theming Strategy</h4>
+        <p class="body-text">On top of the shared foundation, each audience gets its own theme. Launching a new product now starts with one decision, which theme to apply, and the foundational styles are already there.</p>
     </div>
 
     <!-- Game Portal (B2C) -->
@@ -142,7 +146,7 @@ nextImg: "/images/accupass/hero.webp"
             <div class="theme-info-panel">
                 <div class="theme-info-card theme-info-card--main">
                     <div class="theme-card-title">Game Portal (B2C)</div>
-                    <p class="theme-card-desc">Targeting general gamers with high-saturation primary colors and playful border-radius styles.</p>
+                    <p class="theme-card-desc">For general players: saturated primary colors and playful rounded corners.</p>
                 </div>
                 <div class="theme-info-card">
                     <div class="theme-card-label">Font-family</div>
@@ -170,7 +174,7 @@ nextImg: "/images/accupass/hero.webp"
             <div class="theme-info-panel">
                 <div class="theme-info-card theme-info-card--main">
                     <div class="theme-card-title">Agent App</div>
-                    <p class="theme-card-desc">Targeting agents with gold and dark color schemes symbolizing "wealth" and "prestige," emphasizing trust and asset value.</p>
+                    <p class="theme-card-desc">For agents: a gold-and-dark palette that signals wealth and prestige, emphasizing trust and asset value.</p>
                 </div>
                 <div class="theme-info-card">
                     <div class="theme-card-label">Font-family</div>
@@ -199,7 +203,7 @@ nextImg: "/images/accupass/hero.webp"
             <div class="theme-info-panel">
                 <div class="theme-info-card theme-info-card--main">
                     <div class="theme-card-title">World Cup War Room Dashboard</div>
-                    <p class="theme-card-desc">Built a real-time command-center dashboard for the internal operations team during the World Cup, using a dark red palette with high-contrast data displays — enabling operators to monitor live user counts, betting volume, and match rankings at a glance during high-pressure live events.</p>
+                    <p class="theme-card-desc">A real-time dashboard for the internal operations team during the World Cup. Dark red with high-contrast data, so operators could read live user counts, betting volume, and match rankings at a glance during live matches.</p>
                 </div>
                 <div class="theme-info-card">
                     <div class="theme-card-label">Font-family</div>
@@ -219,8 +223,8 @@ nextImg: "/images/accupass/hero.webp"
         <h2>Core Design Challenges</h2>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Bridging Design and Code — The Token Pipeline</h4>
-        <p class="body-text">The twin-layer architecture solved the design-side standards problem, but if the handoff method remained "screenshots + annotations," the execution gap on the engineering side would persist. My most critical contribution in this project was building an automated pipeline from design to code:</p>
+        <h4 class="phase-label">Bridging Design and Code: The Token Pipeline</h4>
+        <p class="body-text">The twin-layer architecture settled the standards on the design side. But as long as handoff meant screenshots and annotations, the gap on the engineering side would stay. My main contribution in this project was an automated pipeline from design to code:</p>
     </div>
     <div class="image-block">
         <div class="token-pipeline">
@@ -229,11 +233,11 @@ nextImg: "/images/accupass/hero.webp"
     </div>
     <div class="text-block">
         <h4 class="phase-label">Design Tokens Pipeline</h4>
-        <p class="body-text">I established a variable system within Figma and used plugins to directly export JSON-formatted Style Dictionary files to the front-end team. Every token had a clear naming hierarchy (e.g., color.primary.500, spacing.lg), ensuring design intent could be directly consumed by code.</p>
+        <p class="body-text">I set up a variable system in Figma and used a plugin to export Style Dictionary JSON for the front-end team. Every token had a clear naming hierarchy (for example color.primary.500, spacing.lg), so code could use the design intent directly.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Single Source of Truth</h4>
-        <p class="body-text">When a color value was adjusted on the design side, front-end only needed to update the JSON file for site-wide synchronization — no manual CSS edits required. This eliminated the classic pain point of "design changed but engineering didn't follow," achieving truly engineered collaboration.</p>
+        <p class="body-text">When a color value changed on the design side, front-end updated the JSON file and the whole site followed, with no manual CSS edits. That removed the old problem of design changing while engineering lagged behind.</p>
     </div>
 </div>
 
@@ -244,15 +248,15 @@ nextImg: "/images/accupass/hero.webp"
     </div>
     <div class="text-block">
         <h3>Zero-Setup for New Projects</h3>
-        <p class="body-text">When launching new projects, front-end and designers directly adopted the Foundation Library, skipping 1-2 weeks of baseline styling setup and jumping straight into business logic design.</p>
+        <p class="body-text">New projects started from the Foundation Library. Front-end and designers skipped the first 1–2 weeks of baseline styling and went straight to business logic.</p>
     </div>
     <div class="text-block">
         <h3>Focus on Creativity</h3>
-        <p class="body-text">Designers were freed from the tedium of repeatedly defining button styles, redirecting their energy to differentiated visual expression and user experience across B2B/B2C.</p>
+        <p class="body-text">Designers stopped redefining button styles and spent that time on what makes each B2B and B2C product look and feel different.</p>
     </div>
     <div class="text-block">
         <h3>Design-to-Code Accuracy</h3>
-        <p class="body-text">Through the Token Pipeline and 8pt Grid constraints, the accuracy between development output and design specs improved dramatically, significantly reducing pixel-correction issues during QA.</p>
+        <p class="body-text">With the token pipeline and the 8pt grid, built UI matched the design specs more closely, and QA saw fewer pixel corrections.</p>
     </div>
 </div>
 
@@ -260,6 +264,6 @@ nextImg: "/images/accupass/hero.webp"
 <div class="section" id="reflection">
     <div class="text-block">
         <h2>Reflection: What I'd Do Differently</h2>
-        <p class="body-text">Involve engineers earlier. This Design System was primarily built by me on the design side in the early stages — I defined the complete standards first, then handed them off to the front-end team. While the Token Pipeline ultimately achieved smooth integration, if I could do it over, I would bring front-end engineers into the architecture design phase to co-define token naming conventions and data structures. The benefit: engineers could surface technical constraints and implementation insights early, preventing the design side from defining standards that are "theoretically perfect but awkward to implement" — while also building engineering ownership of the system to accelerate adoption and maintenance.</p>
+        <p class="body-text">Involve engineers earlier. I built most of this system from the design side first, defined the full standards, and then handed them to front-end. If I did it again, I would bring front-end engineers in at the architecture stage to define token naming and data structure together. They could raise technical constraints early, which keeps design from writing standards that are perfect on paper and awkward to build, and it gives engineers ownership of the system.</p>
     </div>
 </div>

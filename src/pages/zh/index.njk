@@ -1,0 +1,86 @@
+---
+layout: home.njk
+permalink: /zh/
+altHref: /
+showcaseLabel: 精選作品
+# 首頁底部的作品卡片。欄位說明見 _includes/home-showcase.njk。
+cards:
+  - name: YN Tech
+    title: 打造 UX AI Agent
+    summary: 讓 AI agent 像真人一樣實際操作產品做走查，找出 UX 問題。
+    tags: [Agent, Harness, UX]
+    img: /images/yn/hero.webp
+    focusVideo: /images/showcase/yn.mp4
+    focusPoster: /images/showcase/yn-poster.webp
+  - name: Viscovery
+    title: AI 影音辨識 SaaS 平台
+    summary: 以唯一的產品設計師加入 AI 新創，把技術展示變成可營運的 B2B SaaS，並協助簽下第一個客戶。
+    tags: [從 0 到 1, B2B SaaS, Persona]
+    href: /zh/viscovery/
+    img: /images/viscovery/hero.webp
+    focusVideo: /images/showcase/viscovery.mp4
+    focusPoster: /images/showcase/viscovery-poster.webp
+  - name: Hangie
+    title: Web3 能量租賃與理財平台
+    summary: 從零打造波場鏈上的能量租賃平台，並在 Soft Launch 後修正配對引擎的隱藏缺陷。
+    tags: [Product Owner, Web3, 邏輯流程]
+    href: /zh/hangie/
+    img: /images/hangie/hero.webp
+    focusVideo: /images/showcase/hangie.mp4
+    focusPoster: /images/showcase/hangie-poster.webp
+  - name: ICS
+    title: 多品牌設計系統
+    summary: 發起並主導公司第一套 Design System：雙層架構，用 Design Token 串起設計與開發。
+    tags: [Design System, Design Token, 多品牌]
+    href: /zh/ics/
+    img: /images/ics/hero.webp
+    focusVideo: /images/showcase/ics.mp4
+    focusPoster: /images/showcase/ics-poster.webp
+  # Accupass 還沒有中文頁（中文稿未審），先連到英文頁。
+  - name: Accupass
+    title: 活動平台品牌重塑（英文）
+    summary: 帶領四位設計師為台灣最大的活動平台做品牌重塑，四週內建立品牌人格與設計規範。
+    tags: [Design Lead, Rebranding, 研究訪談]
+    href: /accupass/
+    img: /images/accupass/hero.webp
+    focusVideo: /images/showcase/accupass.mp4
+    focusPoster: /images/showcase/accupass-poster.webp
+---
+<div class="frame"></div>
+<div class="hero-text">
+    <h1>Choonie Chang</h1>
+    {# 名字下方的簡介：第一次載入時逐字出現，接著 tag 依序滑入（js/home-showcase.js）。 #}
+    <div class="hero-intro">
+        <p class="hero-intro-lead" data-type>資深產品設計師 · 打造 UX AI agent · Web3 與 B2B</p>
+        <p class="hero-intro-more" data-type>產業不同，做法相同：先搞懂領域，找出結構性的問題，再把系統建起來。</p>
+        <ul class="skill-tags">
+            <li class="skill-tag" style="--t: 0"><span class="term-bg"></span><span class="term-text">發現問題</span></li>
+            <li class="skill-tag" style="--t: 1"><span class="term-bg"></span><span class="term-text">快速學習</span></li>
+            <li class="skill-tag" style="--t: 2"><span class="term-bg"></span><span class="term-text">系統思考</span></li>
+            <li class="skill-tag" style="--t: 3"><span class="term-bg"></span><span class="term-text">視覺溝通</span></li>
+        </ul>
+    </div>
+</div>
+{% include "home-showcase.njk" %}
+<div class="link-list">
+    <ul>
+        <li class="work-item" onclick="window.open('https://www.linkedin.com/in/yuhuaichang/', '_blank')">
+            <div>
+                <div class="title">Linkedin</div>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </li>
+        <li class="work-item" onclick="window.location.href='mailto:lenezgrand@gmail.com'">
+            <div>
+                <div class="title">Say Hi</div>
+            </div>
+            <span class="arrow">&rarr;</span>
+        </li>
+    </ul>
+</div>
+<div class="lang-switch">
+    <div class="work-item" data-href="/" data-lang="en">
+        <div class="title">English</div>
+    </div>
+</div>
+<canvas id="particleCanvas"></canvas>

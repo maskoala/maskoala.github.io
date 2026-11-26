@@ -8,7 +8,7 @@
             </svg>
         </div>
         <div class="project-nav-info">
-            <div class="project-nav-label">Previous Project</div>
+            <div class="project-nav-label">{% if lang == 'zh' %}上一個專案{% else %}Previous Project{% endif %}</div>
             <div class="project-nav-thumb">
                 <img src="{{ prevImg }}" alt="{{ prevTitle }}">
             </div>
@@ -24,7 +24,7 @@
     {% if nextTitle %}
     <a class="project-nav-item project-nav-item--next" href="{{ nextHref }}">
         <div class="project-nav-info project-nav-info--right">
-            <div class="project-nav-label">Next Project</div>
+            <div class="project-nav-label">{% if lang == 'zh' %}下一個專案{% else %}Next Project{% endif %}</div>
             <div class="project-nav-thumb">
                 <img src="{{ nextImg }}" alt="{{ nextTitle }}">
             </div>

@@ -124,12 +124,17 @@ class FlyingCreature {
         const shape = this.type === 'butterfly' ? this.getButterflyPoints() : birdShape;
         const charSize = Math.max(3, this.scale * 0.8);
         for (const [dx, dy] of shape) {
+            // Sizes in 0.5px steps; sorted below so glyphs of one size are drawn together (see draw()).
+            const size = Math.round((charSize + Math.random() * charSize * 0.5) * 2) / 2;
             this.chars.push({
                 dx: dx, dy: dy,
                 char: chars[Math.floor(Math.random() * chars.length)],
-                size: charSize + Math.random() * charSize * 0.5,
+                size: size,
+                font: `${size}px Arial`,
             });
         }
+        this.chars.sort((a, b) => a.size - b.size);
+        this.fill = `rgba(20, 20, 20, ${this.opacity})`;
     }
     getButterflyPoints() {
         const pts = [];
@@ -152,6 +157,8 @@ class FlyingCreature {
 
         ctx.save();
         ctx.globalAlpha = this.opacity;
+        ctx.fillStyle = this.fill;
+        let font = '';
         for (const p of this.chars) {
             let px = p.dx * this.scale;
             let py = p.dy * this.scale;
@@ -160,8 +167,7 @@ class FlyingCreature {
                 py += flapScale * dist * this.scale * 0.8;
             }
 
-            ctx.fillStyle = `rgba(20, 20, 20, ${this.opacity})`;
-            ctx.font = `${p.size}px Arial`;
+            if (p.font !== font) ctx.font = font = p.font;
             ctx.fillText(p.char, this.x + px, this.y + py);
         }
         ctx.restore();
@@ -182,17 +188,41 @@ offCanvas.height = canvas.height;
 let useStaticCache = false;
 let allArrived = false;
 
+// Particles grouped by font size and colour. Setting ctx.font / ctx.fillStyle is the slow part of
+// drawing text on a canvas, so it is done once per group (about 20) instead of once per glyph (about 15,000).
+let particleGroups = [];
+function groupParticles() {
+    const groups = new Map();
+    for (const p of particlesArray) {
+        const key = p.size + '|' + p.color;
+        let g = groups.get(key);
+        if (!g) {
+            g = { font: `${p.size}px Arial`, color: p.color, list: [] };
+            groups.set(key, g);
+        }
+        g.list.push(p);
+    }
+    particleGroups = Array.from(groups.values());
+}
+function drawParticles(target, move) {
+    for (const g of particleGroups) {
+        target.font = g.font;
+        target.fillStyle = g.color;
+        for (const p of g.list) {
+            if (move) p.update();
+            target.fillText(p.char, p.x, p.y);
+        }
+    }
+}
+
 function buildStaticCache() {
     offCtx.clearRect(0, 0, offCanvas.width, offCanvas.height);
-    for (const p of particlesArray) {
-        offCtx.fillStyle = p.color;
-        offCtx.font = `${p.size}px Arial`;
-        offCtx.fillText(p.char, p.baseX, p.baseY);
-    }
+    drawParticles(offCtx, false);
 }
 
 function init(imgUrl) {
     particlesArray = [];
+    particleGroups = [];
     allArrived = false;
     useStaticCache = false;
     const img = new Image();
@@ -234,13 +264,15 @@ function init(imgUrl) {
                 if (a > 128 && avg < 220) {
                     const char = chars[Math.floor(Math.random() * chars.length)];
                     const darkness = (255 - avg) / 255;
-                    const fontSize = Math.max(4, Math.min(8, 4 + darkness * 6));
-                    const opacity = Math.max(0.35, Math.min(1, darkness * 2.0));
+                    // Rounded to 0.5px / 0.05 steps so particles fall into a few font+colour groups (see drawParticles).
+                    const fontSize = Math.round(Math.max(4, Math.min(8, 4 + darkness * 6)) * 2) / 2;
+                    const opacity = Math.round(Math.max(0.35, Math.min(1, darkness * 2.0)) * 20) / 20;
                     const color = `rgba(0, 0, 0, ${opacity})`;
                     particlesArray.push(new Particle(startX + x, startY + y, char, fontSize, color));
                 }
             }
         }
+        groupParticles();
     };
 }
 
@@ -250,10 +282,9 @@ function animate() {
     ctx.drawImage(noiseCanvas, 0, 0);
 
     if (!allArrived) {
+        drawParticles(ctx, true);
         let countArrived = 0;
         for (const p of particlesArray) {
-            p.update();
-            p.draw();
             if (p.arrived) countArrived++;
         }
         if (countArrived === particlesArray.length && particlesArray.length > 0) {
@@ -264,12 +295,7 @@ function animate() {
     } else {
         if (Math.floor(time * 60) % 10 === 0) {
             offCtx.clearRect(0, 0, offCanvas.width, offCanvas.height);
-            for (const p of particlesArray) {
-                p.update();
-                offCtx.fillStyle = p.color;
-                offCtx.font = `${p.size}px Arial`;
-                offCtx.fillText(p.char, p.x, p.y);
-            }
+            drawParticles(offCtx, true);
         }
         ctx.drawImage(offCanvas, 0, 0);
     }
@@ -293,73 +319,6 @@ window.addEventListener('resize', function() {
     generateNoise();
     init('/images/bw.webp');
 });
-
-// ===== 隨機浮現 UIUX 術語 =====
-const uiuxTerms = [
-    'From 0 to 1',
-    'Design as Spec',
-    'Twin-Layer Architecture',
-    'Persona-Driven Scoping',
-    'Cross-Functional Alignment',
-    'Design Token Pipeline',
-    'Single Source of Truth',
-    'Async UX',
-    'Sprint Methodology',
-    'Edge Case Decision Trees',
-    'Visual Communication',
-    'Brand Voice & Tone',
-    'B2B SaaS Mindset',
-    'Batch Operations First',
-    '8-Point Grid System',
-    'Foundation + Creative Layer',
-    'Logic Flowchart in FigJam',
-    'User Story Driven',
-    'Figma Online Collaboration',
-    'Product-Market Fit',
-    'Modular System Design',
-    'Three Personas, Two Platforms',
-    'Reducing Cognitive Load',
-    'First B2B Contract Secured',
-    'Design Lead',
-    'Stakeholder Alignment',
-    'Information Architecture',
-    'Prototype-Driven Demo',
-    'Zero-Setup for New Projects',
-    'Liquidity Buffer Mechanism',
-];
-
-function spawnOne() {
-    const term = uiuxTerms[Math.floor(Math.random() * uiuxTerms.length)];
-    const el = document.createElement('div');
-    el.className = 'term-popup';
-    el.innerHTML = `<div class="term-bg"></div><span class="term-text">${term}</span>`;
-
-    const isMobile = window.innerWidth <= 768;
-    const cx = window.innerWidth / 2;
-    const cy = isMobile ? window.innerHeight * 0.38 : window.innerHeight / 2;
-    const spreadX = isMobile ? window.innerWidth * 0.18 : window.innerWidth * 0.25;
-    const spreadY = isMobile ? window.innerHeight * 0.10 : window.innerHeight * 0.2;
-    el.style.left = (cx - spreadX + Math.random() * spreadX * 2) + 'px';
-    el.style.top = (cy - spreadY + Math.random() * spreadY * 2) + 'px';
-
-    document.body.appendChild(el);
-
-    const stayTime = 1500 + Math.random() * 1000;
-    setTimeout(() => {
-        el.classList.add('leaving');
-        setTimeout(() => el.remove(), 350);
-    }, stayTime);
-}
-
-function spawnTerm() {
-    const count = 2 + Math.floor(Math.random() * 4);
-    for (let i = 0; i < count; i++) {
-        setTimeout(spawnOne, i * 120);
-    }
-    setTimeout(spawnTerm, 3000 + Math.random() * 4000);
-}
-
-setTimeout(spawnTerm, 2000);
 
 // 入場動效已改為純 CSS stagger fade-in (見 home.css §Intro)。
 // 比 scramble 動畫快 ~2 秒、TBT 接近 0，且 skip-intro class 已由 home.njk inline script 處理 page-transition 場景。

@@ -404,6 +404,49 @@ h4.phase-label {
     color: #f04714;
 }
 
+/* ══ Print (Save as PDF) ══ */
+@media print {
+    /* Hide screen-only chrome */
+    .nav,
+    .page-nav,
+    .project-nav,
+    .footer-spacer { display: none !important; }
+
+    body { background: #fff !important; }
+
+    .page {
+        margin-left: auto !important;
+        max-width: 100% !important;
+    }
+
+    /* Hero: don't crop image inside fixed-height container */
+    .hero-image-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .hero-image-container img {
+        position: static !important;
+        transform: none !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 auto !important;
+        display: block !important;
+    }
+
+    .hero-title {
+        padding: 0 40px !important;
+        min-height: auto !important;
+    }
+    .text-block { padding: 0 40px !important; }
+    .image-block { padding: 0 20px !important; }
+    .metabar { padding: 0 40px !important; }
+
+    /* Avoid splitting key visual blocks across pages */
+    .image-block,
+    .metabar,
+    .persona-row { page-break-inside: avoid; break-inside: avoid; }
+}
+
 /* ══ Mobile ══ */
 @media (max-width: 768px) {
     .page { margin-left: auto; }

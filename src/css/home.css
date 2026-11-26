@@ -41,34 +41,47 @@ canvas {
     padding-left: 1.4vw;
     line-height: 100%;
 }
-.work-list {
-    position: fixed;
-    bottom: clamp(40px, 12vh, 156px);
-    left: clamp(40px, 8vw, 156px);
-    z-index: 10;
-    font-family: 'Old Standard TT', serif;
+/* Intro under the name: typed out on first load, then the tags swipe in (js/home-showcase.js).
+   The koala is centred and has a fixed pixel width (its dense part starts about 270px left of centre),
+   so the intro's width is whatever is left between the text's left edge and the koala. */
+.hero-intro { max-width: clamp(260px, calc(40.6vw - 270px), 27vw); }
+.hero-text .hero-intro-lead { line-height: 1.3; }
+.hero-text .hero-intro-more {
+    margin-top: 0.7vw;
+    font-size: max(12px, 1.05vw);
+    line-height: 1.45;
 }
+.hero-intro .skill-tags {
+    margin-top: 0.9vw;
+    padding: 0 0 0 1.4vw;
+}
+.hero-intro .skill-tag { font-size: clamp(11px, 0.65vw, 13px); }
+/* Smaller screens: there is no room between the name and the showcase for the second sentence. */
+@media (max-width: 1599px), (max-height: 949px) {
+    .hero-text .hero-intro-more { display: none; }
+}
+/* Linkedin / Say Hi: top-right, stacked under the language switch (the bottom now belongs to the showcase). */
 .link-list {
     position: fixed;
-    bottom: clamp(40px, 12vh, 156px);
+    top: calc(clamp(40px, 12vh, 156px) + max(40px, 3vw));
     right: clamp(40px, 8vw, 156px);
     z-index: 10;
     font-family: 'Old Standard TT', serif;
     text-align: right;
     font-weight: 800;
 }
-.work-list ul,
 .link-list ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.3vw;
+    align-items: flex-end;
+    gap: 0.2vw;
 }
-.link-list ul {
-    gap: 1.2vw;
-}
+.link-list .work-item { padding: 0.4vw 0.9vw; }
+.link-list .work-item .title { font-size: max(16px, 1.4vw); letter-spacing: 0.5px; }
+.link-list .work-item .arrow { display: none; }
 .work-item {
     display: flex;
     align-items: center;
@@ -125,55 +138,216 @@ canvas {
     transform: translateX(0);
 }
 
-/* ── Term Popups ── */
-.term-popup {
-    position: fixed;
-    z-index: 9;
-    pointer-events: none;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 12px;
-    color: #fff;
-    line-height: 1.6;
-    padding: 6px 12px;
-    background: transparent;
-    white-space: nowrap;
-    overflow: hidden;
-}
-.term-popup .term-bg {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: #1a1a1a;
-    transform: translateX(-101%);
-    animation: termSwipe 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.term-popup .term-text {
-    position: relative;
-    opacity: 0;
-    animation: termFadeIn 0.2s 0.25s forwards;
-}
-.term-popup.leaving .term-bg {
-    transform: translateX(0);
-    animation: termSwipeOut 0.3s 0.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-}
-.term-popup.leaving .term-text {
-    opacity: 1;
-    animation: termFadeOut 0.1s forwards;
-}
+/* ── Swipe-in used by the showcase skill tags ── */
 @keyframes termSwipe {
     to { transform: translateX(0); }
-}
-@keyframes termSwipeOut {
-    from { transform: translateX(0); }
-    to { transform: translateX(101%); }
 }
 @keyframes termFadeIn {
     to { opacity: 1; }
 }
-@keyframes termFadeOut {
-    to { opacity: 0; }
+
+/* ══ Showcase: bottom strip of cards, one open at a time ══
+   Markup: _includes/home-showcase.njk · behaviour: js/home-showcase.js
+   Sizes follow the 1920×1080 design (strip 520 high, closed card 240, side padding 104) and scale with the viewport.
+   Sequence for the open slide: .is-active (card grows) → .is-open (summary types, progress line runs) → .tags-in (tags swipe in). */
+.showcase {
+    --strip-x: max(40px, 5.42vw);
+    --strip-h: max(280px, 48.15vh);
+    --card-closed: max(130px, 22.2vh);
+    --line-gap: 8px;      /* space between the card and its orange line */
+    --line-h: 2px;
+    --grow: 0.6s;
+    --accent: #f04714;
+
+    position: fixed;
+    left: var(--strip-x);
+    right: var(--strip-x);
+    bottom: 40px;
+    height: var(--strip-h);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+    pointer-events: none;
+}
+.slide {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding-bottom: calc(var(--line-gap) + var(--line-h));
+}
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: flex-start;
+    gap: 8px;
+    box-sizing: border-box;
+    height: var(--card-closed);
+    padding: 8px;
+    overflow: hidden;
+    background: linear-gradient(160deg, #262626, #0b0b0b);
+    color: #fff;
+    text-decoration: none;
+    pointer-events: auto;
+    transition: height var(--grow) cubic-bezier(0.4, 0, 0.2, 1);
+}
+a.card { cursor: pointer; }
+.slide.is-active .card {
+    height: calc(var(--strip-h) - var(--line-gap) - var(--line-h));
+}
+.card-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+/* Second image for the open state (product-focused shot). Optional: set `focusImg` on the card. */
+.card-img--focus {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.slide.is-active .card-img--focus { opacity: 1; }
+/* Darkens the lower part so the white labels stay readable on light images. */
+.card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.28) 34%, rgba(0, 0, 0, 0) 60%);
+    pointer-events: none;
+}
+.card-chip,
+.card-title {
+    position: relative;
+    z-index: 1;
+}
+.card-chip {
+    padding: 4px 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.17);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.card-title {
+    font-family: 'Old Standard TT', serif;
+    font-size: clamp(15px, 1.05vw, 20px);
+    font-weight: 400;
+    line-height: 1.15;
+    transition: font-size var(--grow) cubic-bezier(0.4, 0, 0.2, 1);
+}
+.slide.is-active .card-title { font-size: clamp(20px, 1.67vw, 32px); }
+
+/* Orange line under the open card: fills left to right while the card holds (driven by home-showcase.js). */
+.progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--line-h);
+    background: rgba(240, 71, 20, 0.18);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+.slide.is-open .progress { opacity: 1; }
+.progress-fill {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+}
+
+/* Summary + skill tags: sit beside the open card, above its neighbour. */
+.summary {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 8px);
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+.slide:last-child .summary {
+    left: auto;
+    right: calc(100% + 8px);
+}
+.slide.is-open .summary { opacity: 1; }
+.summary-text {
+    position: relative;
+    margin: 0;
+    padding: 2px 8px 2px 10px;
+    background: rgba(255, 255, 255, 0.86);   /* keeps the text readable where it crosses the koala */
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 1.04vw, 20px);
+    font-weight: 400;
+    line-height: 1.3;
+    color: #000;
+}
+.summary-text::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.slide.is-open .summary-text::before { transform: scaleY(1); }
+/* The part not typed yet keeps its space, so the block never reflows while typing. */
+.untyped { color: transparent; }
+
+.skill-tags {
+    list-style: none;
+    margin: 0;
+    padding: 0 8px 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+/* Black block swipes in from the left, then the label fades in; one tag after another. */
+.skill-tag {
+    position: relative;
+    overflow: hidden;
+    padding: 4px 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(12px, 0.78vw, 15px);
+    line-height: 1.3;
+    color: #fff;
+    white-space: nowrap;
+}
+.skill-tag .term-bg {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    transform: translateX(-101%);
+}
+.skill-tag .term-text {
+    position: relative;
+    opacity: 0;
+}
+.tags-in .skill-tag .term-bg {
+    animation: termSwipe 0.35s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--t) * 120ms) forwards;
+}
+.tags-in .skill-tag .term-text {
+    animation: termFadeIn 0.2s calc(var(--t) * 120ms + 250ms) forwards;
 }
 
 /* ── Intro: stagger fade-in (CSS-only, replaces JS scramble) ── */
@@ -184,7 +358,7 @@ canvas {
 
 .hero-text h1,
 .hero-text p,
-.work-list .work-item,
+.showcase .card,
 .link-list .work-item {
     opacity: 0;
     animation: fadeIn 0.45s ease forwards;
@@ -194,19 +368,26 @@ canvas {
 .hero-text p:nth-of-type(1)          { animation-delay: 0.18s; }
 .hero-text p:nth-of-type(2)          { animation-delay: 0.26s; }
 .hero-text p:nth-of-type(3)          { animation-delay: 0.34s; }
-.work-list .work-item:nth-of-type(1) { animation-delay: 0.42s; }
-.work-list .work-item:nth-of-type(2) { animation-delay: 0.50s; }
-.work-list .work-item:nth-of-type(3) { animation-delay: 0.58s; }
-.work-list .work-item:nth-of-type(4) { animation-delay: 0.66s; }
+.showcase .card                      { animation-delay: calc(0.42s + var(--n) * 0.07s); }
 .link-list .work-item:nth-of-type(1) { animation-delay: 0.74s; }
 .link-list .work-item:nth-of-type(2) { animation-delay: 0.82s; }
 
 .skip-intro .hero-text h1,
 .skip-intro .hero-text p,
-.skip-intro .work-list .work-item,
+.skip-intro .showcase .card,
 .skip-intro .link-list .work-item {
     opacity: 1 !important;
     animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .card,
+    .card-title,
+    .card-img--focus,
+    .summary,
+    .summary-text::before { transition: none; }
+    .tags-in .skill-tag .term-bg { animation: none; transform: none; }
+    .tags-in .skill-tag .term-text { animation: none; opacity: 1; }
 }
 
 /* ══ Mobile ══ */
@@ -227,25 +408,71 @@ canvas {
         margin: 6px 0 0;
         padding-left: 4px;
     }
-
-    .work-list {
-        bottom: auto;
-        top: 50%;
-        left: 24px;
-        right: auto;
-        max-width: 66vw;
+    /* Phone: the lead line and the tags only; the longer sentence would run into the koala. */
+    .hero-intro { max-width: calc(100vw - 48px); }
+    .hero-text .hero-intro-lead { line-height: 1.35; }
+    .hero-text .hero-intro-more { display: none; }
+    .hero-intro .skill-tags {
+        margin-top: 8px;
+        padding-left: 4px;
+        gap: 6px;
     }
+
+    /* Links: one row along the bottom edge, under the showcase. */
     .link-list {
-        bottom: auto;
-        top: calc(50% + 210px);
+        top: auto;
+        bottom: 18px;
         left: 24px;
         right: auto;
         text-align: left;
-        max-width: 66vw;
     }
+    .link-list ul { flex-direction: row; align-items: center; gap: 4px; }
+    .link-list .work-item { padding: 6px 10px; }
+    .link-list .work-item .title { font-size: 15px; }
 
-    .work-list ul { gap: 4px; }
-    .link-list ul { gap: 8px; }
+    /* Showcase: the strip keeps one height; the open card widens and the others shrink to slivers.
+       The summary moves above the strip and spans its full width. */
+    .showcase {
+        --strip-h: 200px;
+        --sliver: 32px;
+        left: 24px;
+        right: 24px;
+        bottom: 62px;
+        gap: 4px;
+    }
+    .slide {
+        flex: 0 0 var(--sliver);
+        transition: flex-grow var(--grow) cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .slide.is-active { flex-grow: 1; }
+    /* Before the first card opens (the intro is still typing), share the width evenly instead of five slivers. */
+    .showcase:not(:has(.is-active)) .slide { flex: 1 1 0; }
+    .card,
+    .slide.is-active .card { height: calc(var(--strip-h) - var(--line-gap) - var(--line-h)); }
+    .card-chip,
+    .card-title {
+        opacity: 0;
+        transition: opacity 0.2s;
+    }
+    .slide.is-active .card-chip,
+    .slide.is-active .card-title {
+        opacity: 1;
+        transition: opacity 0.3s 0.35s;
+    }
+    .card-chip { font-size: 10px; }
+    .card-title,
+    .slide.is-active .card-title { font-size: 17px; }
+    .summary,
+    .slide:last-child .summary {
+        position: fixed;
+        top: auto;
+        bottom: calc(62px + var(--strip-h) + 12px);
+        left: 24px;
+        right: 24px;
+        width: auto;
+    }
+    .summary-text { font-size: 14px; }
+    .skill-tag { font-size: 11px; }
 
     .work-item {
         gap: 8px;
@@ -264,8 +491,6 @@ canvas {
     .work-item:active::before { transform: translateX(0); }
     .work-item:active .title,
     .work-item:active .subtitle { color: #fff; }
-
-    .term-popup { font-size: 10px; }
 }
 
 /* ══ Mobile landscape ══ */
@@ -275,15 +500,16 @@ canvas {
     }
     .hero-text h1 { font-size: 8vw; }
     .hero-text p { font-size: 1.6vw; }
+    .hero-intro { max-width: 60vw; }
+    .hero-intro .skill-tags { display: none; }
 
-    .work-list {
-        top: 10%;
-        left: 24px;
-        right: auto;
-        width: 50%;
+    /* Short screen: no room for the summary, keep the strip low. */
+    .showcase {
+        --strip-h: 34vh;
+        bottom: 50px;
     }
+    .summary { display: none; }
     .link-list {
-        bottom: 16px;
-        right: 24px;
+        bottom: 12px;
     }
 }

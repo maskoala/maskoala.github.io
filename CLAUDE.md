@@ -18,8 +18,8 @@ choonie/
 │   │   ├── index.njk     # Homepage (layout: home.njk)
 │   │   ├── viscovery.njk # Case study (layout: base.njk, pageCss: viscovery)
 │   │   ├── hangie.njk    # Case study (layout: base.njk, pageCss: hangie)
-│   │   ├── ics.njk       # Case study (layout: base.njk, pageCss: ics) — stub
-│   │   └── accupass.njk  # Case study (layout: base.njk, pageCss: accupass) — stub
+│   │   ├── ics.njk       # Case study (layout: base.njk, pageCss: ics)
+│   │   └── accupass.njk  # Case study (layout: base.njk, pageCss: accupass)
 │   ├── css/
 │   │   ├── shared.css    # All inner pages: layout, typography, components (metabar, persona-card, ba-slider, etc.)
 │   │   ├── home.css      # Homepage only: canvas, hero text, project grid
@@ -72,23 +72,34 @@ choonie/
 - Container: `<div class="ba-slider">` with `.ba-before` + `.ba-after` + `.ba-handle`
 - Used in Viscovery page for IA comparison
 
-## Current State (as of 2026-04)
+## Current State (as of 2026-08)
 
-### Live pages
-- `/` — Homepage with canvas animation + project grid
-- `/viscovery/` — Full case study (complete)
-- `/hangie/` — Case study (content TBD)
+### Live pages — ALL FOUR case studies are complete and deployed (choonie.me)
+- `/` — Homepage with canvas animation + text-row work list (no thumbnails yet)
+- `/viscovery/` — Full case study (personas, before/after IA slider, task-manager video)
+- `/hangie/` — Full case study (matching-engine trilogy diagrams; operator V1/V2 and AML flow removed from the page 2026-11-24, images kept in `images/hangie/` for the planned pricing-story rewrite; gallery section commented out pending screens)
+- `/ics/` — Full case study (twin-layer architecture, three theme showcases, token pipeline)
+- `/accupass/` — Full case study (rebranding process, design application, UX research)
+
+### Languages (added 2026-11-25, not deployed yet)
+- English pages stay at `/x/`. Traditional Chinese pages live in `src/pages/zh/` and publish to `/zh/x/`. `src/pages/zh/zh.json` sets `lang: zh` for the whole folder.
+- A page that exists in both languages sets `altHref` (the other language's URL) in its frontmatter. That one field turns on the nav toggle, the `hreflang` links, and the redirect below. A page without `altHref` gets none of them.
+- `_includes/lang-head.njk` (included by `base.njk` and `home.njk`): hreflang links, Chinese fonts (Noto Sans TC / Noto Serif TC), and the script that sends a first-time visitor on an English page to the Chinese one when `navigator.language` starts with `zh`. Clicking a toggle stores the choice in `localStorage.lang`, and that choice wins from then on. Chinese URLs never redirect.
+- `css/i18n.css`: the toggle styles plus all Chinese typography, scoped to `html[lang="zh-Hant"]`. Chinese sizes and leading are set here, not in `shared.css`.
+- Chinese copy comes from the `zh` column of the review pages in `../spec/case-studies/review/*.html`. Write Chinese pages from that master, not by translating the English page.
+- Chinese pages so far: home, Hangie, ICS, Viscovery. Accupass has no Chinese page yet (its Chinese draft is unreviewed), so Chinese pages link to the English `/accupass/`.
+- Text inside images is English in both languages.
 
 ### Pending Work
-- `/ics/` and `/accupass/` — Case study pages (content stubs only)
-- Upload flow loop animation for Viscovery Async UX section (`#async-ux-placeholder`)
+- Chinese page for Accupass; new YN page in both languages
 - About page
-- GitHub Pages deployment configuration
-- Old root-level `index.html` and `viscovery.html` can be deleted after final verification
+- Hangie gallery screens (placeholders preserved in commented-out block in `hangie.njk`)
+- Homepage presentation upgrade (text rows → visual cards) — under review 2026-08
+- Convert `images/viscovery/task_manager.mov` to `.mp4`/`.webm` for cross-browser autoplay reliability
 
 ## Dev Commands
 ```bash
-cd d:/portfolio/choonie
+cd d:/Vault/10-projects/portfolio/choonie
 npx @11ty/eleventy --serve   # local dev server
 npx @11ty/eleventy           # build to _site/
 ```

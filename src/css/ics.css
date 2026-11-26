@@ -301,3 +301,37 @@
     .token-pipeline { height: 260px; }
     .token-pipeline img { height: auto; width: 90%; }
 }
+
+/* ══ Print (Save as PDF) ══ */
+@media print {
+    /* Foundation cards grid — keep each row together, shrink images so 3-col fits */
+    .foundation-cards-row {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .foundation-card-wrapper {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .foundation-card-img {
+        max-height: 280px;
+        object-fit: contain;
+        object-position: top;
+    }
+    .foundation-card { height: auto; max-height: 280px; }
+
+    /* Theme showcases — keep info panel + display side-by-side together */
+    .theme-showcase {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .theme-display { height: 380px; }
+    .theme-info-panel { width: 240px; }
+
+    /* Token pipeline */
+    .token-pipeline {
+        height: 360px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+}

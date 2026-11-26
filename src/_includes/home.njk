@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="{% if lang == 'zh' %}zh-Hant{% else %}en{% endif %}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +13,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <meta property="og:title" content="Choonie Chang — Product Designer">
     <meta property="og:description" content="Product Designer. Domain Diver. System Builder.">
     <meta property="og:image" content="https://choonie.me/images/og.webp">
@@ -25,6 +25,7 @@
     <link rel="preload" as="image" href="/images/fav.webp">
     <link rel="stylesheet" href="/css/home.css">
     <link rel="stylesheet" href="/css/transition.css">
+{% include "lang-head.njk" %}
     <script>if(sessionStorage.getItem('page-transition')){document.documentElement.classList.add('transition-arriving');document.documentElement.classList.add('skip-intro')}</script>
 </head>
 <body>
@@ -39,6 +40,7 @@
 {{ content | safe }}
 
 <script src="/js/home.js"></script>
+<script src="/js/home-showcase.js"></script>
 <script src="/js/transition.js"></script>
 </body>
 </html>

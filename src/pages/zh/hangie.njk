@@ -1,0 +1,235 @@
+---
+layout: base.njk
+title: Hangie
+pageCss: hangie
+permalink: /zh/hangie/
+altHref: /hangie/
+prevTitle: "Viscovery"
+prevHref: "/zh/viscovery/"
+prevImg: "/images/viscovery/hero.webp"
+nextTitle: "ICS"
+nextHref: "/zh/ics/"
+nextImg: "/images/ics/hero.webp"
+---
+
+<!-- ═══ Hero Title ═══ -->
+<div class="hero-title">
+    <h1>當系統失效：以產品負責人身份重構 Web3 配對引擎邏輯</h1>
+</div>
+
+<!-- ═══ Hero Image ═══ -->
+<div class="hero-image-wrapper" style="margin-top: 40px;">
+    <div class="hero-image-container">
+        <img src="/images/hangie/hero.webp" alt="Hangie App：能量租賃平台">
+    </div>
+</div>
+
+<!-- ═══ Metabar ═══ -->
+<div class="metabar">
+    <div class="meta-left">
+        <div class="meta-block">
+            <h3>角色</h3>
+            <p class="body-text">Product Owner &amp; Design Lead</p>
+        </div>
+        <div class="meta-block">
+            <h3>挑戰</h3>
+            <p class="body-text">從 0 → 1 建立的區塊鏈理財產品，Soft Launch 後發現核心配對邏輯存在隱藏缺陷，導致使用者無法獲得收益。</p>
+        </div>
+        <div class="meta-block">
+            <h3>成果</h3>
+            <ul class="impact-list">
+                <li>透過邏輯流程圖對齊團隊認知，修復配對引擎</li>
+                <li>能量租賃 API 每日處理 1,000–3,000 筆 B2B 交易</li>
+            </ul>
+        </div>
+    </div>
+    <div class="meta-right">
+        <p>從零建構波場鏈 (TRON) 上的能量租賃與理財聚合平台。在 Soft Launch 後發現核心配對引擎的邏輯缺陷，透過自學區塊鏈機制、繪製決策樹流程圖與工程團隊即時對齊，重構系統邏輯並穩定上線。</p>
+    </div>
+</div>
+
+<!-- ═══ Page Nav ═══ -->
+<nav class="page-nav" id="page-nav">
+    <div class="page-nav-header">本頁內容</div>
+    <ul class="page-nav-list">
+        <li><a href="#" class="page-nav-item" data-target="context">背景</a></li>
+        <li><a href="#" class="page-nav-item" data-target="modular-arch">模組化架構</a></li>
+        <li><a href="#" class="page-nav-item" data-target="system-at-scale">系統全貌</a></li>
+        <li><a href="#" class="page-nav-item" data-target="end-user">使用者端體驗</a></li>
+        <li><a href="#" class="page-nav-item" data-target="system-failure">系統失效與邏輯重構</a></li>
+        <li><a href="#" class="page-nav-item" data-target="impact">成果與收穫</a></li>
+        <li><a href="#" class="page-nav-item" data-target="reflection">如果重來</a></li>
+    </ul>
+</nav>
+
+<!-- ═══ Context ═══ -->
+<div class="section" id="context" style="margin-top: 64px;">
+    <div class="text-block">
+        <h2>背景</h2>
+        <p class="body-text">Hangie 是一個波場鏈上的能量租賃平台，透過智能配對機制，協助使用者最多降低 80% 轉帳手續費，同時為資金持有者創造穩定的鏈上收益。產品的核心挑戰在於：需要將「能量 (Energy)」、「質押 (Staking)」等抽象的區塊鏈概念，轉化為一般使用者能理解的理財產品體驗。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">這個領域對我而言也是全新的。我將研究壓縮為四個步驟，每個步驟都以 AI 加速，前一步的產出作為下一步的輸入。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/ai-workflow.webp" alt="研究流程：Perplexity → Claude → TRON Network → Gemini + Claude" class="rounded-image">
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">1. Perplexity：初步市場掃描</h4>
+        <p class="body-text">初步掃描市場全貌：有哪些競爭者、產品的形態，以及定價的慣例。</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">2. Claude：APR 結構與租金費率公式</h4>
+        <p class="body-text">市場輪廓清楚之後，我用 Claude 拆解競品的 APR 結構，反推它們的租金費率公式。這成為 Hangie APR 反推公式的基礎。</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">3. 實際操作：親身碰到 UX 摩擦</h4>
+        <p class="body-text">實際操作鏈上交易：質押、委派、收回。開始設計之前，親身體驗使用者會卡的卡點。</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">4. Gemini + Claude：規格規劃與交叉驗證</h4>
+        <p class="body-text">同時以兩個模型撰寫產品規格並交叉比對，在問題進入正式環境之前，先找出規格中的矛盾並驗證邊緣案例。</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Team &amp; Role</h4>
+        <p class="body-text">負責商業邏輯定義、產品規格撰寫、UX 設計與開發流程管理。團隊編制為 1 PM (我)、1 Tech Lead、2 Backend &amp; 1 Frontend Developers、1 Designer。透過每週的技術深潛會議，與 Tech Lead 逐步釐清配對邏輯、生息規則與鏈上的技術限制；同時導入 Sprint 制度，將團隊從「口頭交辦」模式轉型為以 User Story 驅動的迭代開發。</p>
+    </div>
+</div>
+
+<!-- ═══ Modular Architecture ═══ -->
+<div class="section" id="modular-arch">
+    <div class="text-block">
+        <h2>模組化架構</h2>
+        <p class="body-text">為了確保系統的可維護性與未來擴充彈性，我與 Tech Lead 協作，將系統拆解為分離的雙層架構：</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">理財模組 (Finance Layer)</h4>
+        <p class="body-text">負責通用的計息規則、產品上下架與購買流程。保持邏輯獨立，未來新增不同理財商品時無需改動底層。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">質押模組 (Staking Layer)</h4>
+        <p class="body-text">負責鏈上互動、能量轉換與配對執行。專注於與區塊鏈節點的同步穩定。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/architecture.webp" alt="雙層架構：理財模組與質押模組" class="rounded-image">
+    </div>
+    <div class="text-block">
+        <p class="body-text">這個架構決策在後續的除錯過程中發揮了作用：當配對邏輯出問題時，我們能將問題定位在質押模組而非理財模組，縮小了排查範圍。</p>
+    </div>
+</div>
+
+<!-- ═══ System Design at Scale ═══ -->
+<div class="section" id="system-at-scale">
+    <div class="text-block">
+        <h2>系統全貌</h2>
+        <p class="body-text">在 Hangie 系統絕大部分（存款、計息、贖回）是平台內部邏輯，只有真的需要的操作才上鏈。</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">把贖回當成留存設計</h4>
+        <p class="body-text">影響最深遠的內部流程，其實是一項留存決策。理財商品分為兩種：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li><strong>定期</strong>：APR 較高，設有承諾期，提前贖回須扣除 50–60% 的利息</li>
+                <li><strong>活期</strong>：APR 較低，可隨時贖回，解除質押需 14 天，不扣利息</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <p class="body-text">定期型理財商品到期後，我們特別設計資金不會自動退回使用者錢包，而是<strong>自動轉成利率較低的活期商品</strong>：讓資金能夠繼續生息，同時使用者保有完全的控制權。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/redemption-flow.webp" alt="贖回流程：定期商品到期後自動轉為活期商品；使用者可以轉回定期、經 14 天解除質押後贖回，或提前贖回並扣除利息。被捨棄的「到期自動贖回」設計以刪除線標示。" class="rounded-image">
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">能量租賃配對：只有最後一步上鏈</h4>
+        <p class="body-text">唯一真的會碰到鏈的流程：能量租賃訂單先在平台層完成配對，只有最後的委派上鏈。</p>
+    </div>
+</div>
+
+<!-- ═══ End-User Experience ═══ -->
+<div class="section" id="end-user">
+    <div class="text-block">
+        <h2>使用者端：熟悉加密貨幣，但不用碰複雜的鏈</h2>
+        <p class="body-text">使用者不需要理解鏈上質押，產品以熟悉的金融語言呈現：定期存款、活期儲蓄、依期限計算的收益。使用者看到的是 APR、鎖定期與贖回期限，而不是 Gas Fee 與錢包簽署提示。使用者端有兩條核心流程：理財商品（即前述的兩種商品）與能量租賃（即時兌換、預付套餐，以及監控錢包餘額的自動補充模式）。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/hangie-app.webp" alt="Hangie 使用者端畫面：理財商品與能量租賃" style="width:100%;">
+    </div>
+</div>
+
+<!-- ═══ System Failure ═══ -->
+<div class="section" id="system-failure">
+    <div class="text-block">
+        <h2>從系統失效到邏輯重構</h2>
+        <p class="body-text">產品 Soft Launch 後，我們遇到了一個沒設想到的失效場景：使用者購買了理財商品，但即便市場上有能量需求，系統卻遲遲未進行配對，導致使用者無法獲得收益。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Step 1：根源分析</h4>
+        <p class="body-text">供給順序本身的設計是對的：先用使用者存款，再用公司資金，最後才是外部第三方，確保使用者的資金真的被用到，不會閒置。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/matching-1-happy-path.webp" alt="原本設計的配對流程：一筆 12,000 單位的訂單先用完使用者資金池的 6,200，再用完公司資金的 4,000，最後才用外部第三方；每個資金池都用到剩餘為零才換下一個。" class="rounded-image">
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">零頭被卡住的 bug</h4>
+        <p class="body-text">問題出在<strong>引擎怎麼消耗每個資金池</strong>。配對引擎每次從資金池取用一個最低訂單量（6,000 單位），而非依序把每個資金池耗盡後再去使用下個順位。只要使用者資金池不是 6,000 的整數倍，例如 6,200，引擎取走 6,000 後會留下 200。而這 200 低於最低門檻，下一筆訂單就整個跳過，直接用公司資金。導致這些使用者資金會一直被忽略而始終拿不到購買理財商品應得的利息。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/matching-2-actual.webp" alt="實際的配對行為：一筆 12,000 的訂單從 6,200 的使用者資金池取走 6,000，剩下的 200 低於最低門檻被卡住，接著直接改用公司資金；每筆訂單都重複這個狀況，被卡住的使用者資金越積越多。" class="rounded-image">
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Step 2：即時視覺化對齊</h4>
+        <p class="body-text">當時與開發團隊對「每個資金池該怎麼消耗」的認知有落差：到底是該將資金池餘額耗盡，還是鎖死一個固定單位來在每個資金池取用資金。經過幾次口頭溝通反覆來回卻無法收斂後，我在線上會議中直接開啟 FigJam，當場繪製配對引擎的邏輯決策樹，逐一標示「能量是否足夠」、「選哪個資金池」、「用完還是分塊取」等節點。</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <p>這張即時產出的流程圖達成了兩件事：</p>
+            <p>1. 讓工程師與我對「系統現在的行為」vs「系統應該的行為」有了一致的視覺參照。</p>
+            <p>2. 成為後續開發的 Gold Standard，減少了來回溝通成本。</p>
+        </div>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/figjam-flowchart.webp" alt="用 FigJam 繪製的配對引擎邏輯決策樹" style="width:100%;">
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Step 3：營運機制修正，流動性緩衝池</h4>
+        <p class="body-text">最後我們為了不讓使用者持續無法配對，討論出了<strong>「流動性緩衝池 (Liquidity Buffer)」</strong>方案：由公司端補足單筆訂單所需的差額，確保小額使用者在初期也能順利完成配對並產生收益。這個機制解決了小額訂單使用者永遠領取不到利息的問題。</p>
+    </div>
+    <div class="image-block">
+        <img src="/images/hangie/matching-3-liquidity-buffer-fix.webp" alt="流動性緩衝池的修正：使用者資金池的 6,200 先貢獻第一份 6,000；剩下的 200 加上緩衝池補上的 5,800，湊成第二份 6,000，使用者的資金全部用到，訂單也能完成。" class="rounded-image">
+    </div>
+</div>
+
+<!-- ═══ Impact & Learnings ═══ -->
+<div class="section" id="impact">
+    <div class="text-block">
+        <h2>成果與收穫</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">System Stability</h4>
+        <p class="body-text">修復後，理財商品的配對成功率恢復到接近 100%，小額使用者也能配對並領到利息。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Cross-Domain Communication</h4>
+        <p class="body-text">FigJam 即時繪製的邏輯流程圖成為團隊討論配對邏輯的共同語言。</p>
+    </div>
+</div>
+
+<!-- ═══ Reflection ═══ -->
+<div class="section" id="reflection">
+    <div class="text-block">
+        <h2>如果重來，我會怎麼做不同</h2>
+        <p class="body-text">上線前在測試案例應該盡量列出邊緣案例。如果在設計階段就能夠考慮到更多極端例子或是邊緣案例，而非只設計 Happy Path，我們有機會在 Soft Launch 前就發現這個問題。這個經驗讓我學習到身為 Product Owner，設計不只是畫出理想狀態，而是要能夠更完善的設想出產品在每個狀態的應對方案。</p>
+    </div>
+</div>
