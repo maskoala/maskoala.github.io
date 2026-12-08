@@ -1,0 +1,513 @@
+---
+layout: base.njk
+title: Building a UX AI Agent
+pageCss: yn
+permalink: /yn/
+altHref: /zh/yn/
+prevTitle: "ACCUPASS"
+prevHref: "/accupass/"
+prevImg: "/images/accupass/hero.webp"
+nextTitle: "Viscovery"
+nextHref: "/viscovery/"
+nextImg: "/images/viscovery/hero.webp"
+---
+{# English copy: the `en` column of spec/case-studies/review/yn.html (written fresh from the Chinese master, not translated line by line).
+   The diagrams are HTML (styles in css/yn.css), so their text is edited here. Product screenshots are in images/yn/. #}
+
+<!-- ═══ Hero Title ═══ -->
+<div class="hero-title">
+    <h1>Building a UX AI Agent</h1>
+</div>
+
+<!-- ═══ Hero Image ═══ -->
+<div class="hero-image-wrapper" style="margin-top: 40px;">
+    <div class="hero-image-container">
+        <img src="/images/yn/hero.webp" alt="The agent walking through a crypto deposit: the detail page only says Failed, while the back office has the reason on record">
+    </div>
+</div>
+
+<!-- ═══ Metabar ═══ -->
+<div class="metabar">
+    <div class="meta-left">
+        <div class="meta-block">
+            <h3>Role</h3>
+            <p class="body-text">Senior Product Designer</p>
+        </div>
+        <div class="meta-block">
+            <h3>Challenge</h3>
+            <p class="body-text">The company has many product lines, and every one of them needs UX walkthroughs. There aren’t enough UX designers to give each line the attention it needs.</p>
+        </div>
+        <div class="meta-block">
+            <h3>Impact</h3>
+            <ul class="impact-list">
+                <li>Found about 220 UX issues in five months across the wallet’s six main flows. 48 proposals were adopted and went into development.</li>
+                <li>Shared with PMs on other product lines for about two months. Each line found more than 50 issues, and about 60% of the proposals were adopted.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="meta-right">
+        <p>I designed and built a UX AI agent that walks through the product the way a real person would. I set its standards for judging problems, what goes into its knowledge base and which source wins, how its roles split the work, and where a human steps in. Then I shared the setup with other product lines.</p>
+    </div>
+</div>
+
+<!-- ═══ Page Nav ═══ -->
+<nav class="page-nav" id="page-nav">
+    <div class="page-nav-header">ON THIS PAGE</div>
+    <ul class="page-nav-list">
+        <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
+        <li><a href="#" class="page-nav-item" data-target="goal">Goal</a></li>
+        <li><a href="#" class="page-nav-item" data-target="brain">The Agent’s Brain</a></li>
+        <li><a href="#" class="page-nav-item" data-target="roles">Roles and Workflow</a></li>
+        <li><a href="#" class="page-nav-item" data-target="human">Where the Human Steps In</a></li>
+        <li><a href="#" class="page-nav-item" data-target="adjust">Problems and Changes</a></li>
+        <li><a href="#" class="page-nav-item" data-target="results">Workflow and Results</a></li>
+        <li><a href="#" class="page-nav-item" data-target="next">What’s Next</a></li>
+    </ul>
+</nav>
+
+<!-- ═══ Context ═══ -->
+<div class="section" id="context" style="margin-top: 64px;">
+    <div class="text-block">
+        <h2>Context</h2>
+        <p class="body-text">The company runs several product lines. I work on the wallet, and there are also teams for games, energy rental, system development, and a browser. All of them need a UX designer’s input. One recurring job is the UX walkthrough: use the product from start to finish, note where a user would get stuck, and propose fixes. The challenge was getting more walkthroughs done within the way we already work, so that every product line gets enough UX attention.</p>
+    </div>
+</div>
+
+<!-- ═══ Goal ═══ -->
+<div class="section" id="goal">
+    <div class="text-block">
+        <h2>Goal</h2>
+        <p class="body-text">I wanted an AI agent that helps with UX walkthroughs, and I set two goals:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li>It experiences our product the way a user does, and finds problems that way.</li>
+                <li>It works across product lines. A team adds its own guidelines and can run walkthroughs on its own product.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">My Role</h4>
+        <p class="body-text">I designed and built the whole system: the material the agent judges from, how it operates the product, the layout of its reports, and the human review process. I ran it on my own product line, reviewed what it produced, decided which proposals to adopt and which to send back, and kept calibrating it.</p>
+    </div>
+</div>
+
+<!-- ═══ The Agent’s Brain ═══ -->
+<div class="section" id="brain">
+    <div class="text-block">
+        <h2>The Agent’s Brain</h2>
+        <p class="body-text">With only the model’s general knowledge, the walkthroughs had no standard behind them. The agent had no basis for calling something a problem.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">It couldn’t tell what needed fixing from what didn’t, or which UX problems were real. It was guessing. So I designed its knowledge base, and that is what got its brain working.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">The knowledge base started with three kinds of material:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li><strong>Business rules:</strong> what the company does, plus the rules and security requirements for each flow, so the agent knows how the product is supposed to work.</li>
+                <li><strong>Our design guidelines:</strong> each product line’s own guidelines, so it judges by our standards.</li>
+                <li><strong>UX principles:</strong> widely used UX principles, so it has grounds for spotting a problem.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <p class="body-text">On its first walkthrough, nearly every fix it proposed was a line of small explanatory text added to the UI. So I added a fourth kind, an image library, so it could see how other products actually solve the same problem and propose something more reasonable.</p>
+    </div>
+
+    {# Figure: fixing everything with small print #}
+    <div class="image-block">
+        <div class="fig fig-smalltext">
+            <div class="st-case">
+                <p class="st-head"><span class="fig-badge">1</span>An order under dispute: both buttons get longer labels, plus a line of grey text under each</p>
+                <div class="st-pair">
+                    <figure class="st-shot">
+                        <figcaption>Before</figcaption>
+                        <img src="/images/yn/appeal-before.webp" alt="The disputed order before the change, with two short buttons" loading="lazy">
+                    </figure>
+                    <figure class="st-shot st-shot--after">
+                        <figcaption>The agent’s proposal</figcaption>
+                        <img src="/images/yn/appeal-after.webp" alt="The agent’s proposal: longer button labels with a line of grey text under each" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+            <div class="st-case">
+                <p class="st-head"><span class="fig-badge">2</span>The prize-draw and interest badges on the home screen: the full number and a label squeezed into each badge</p>
+                <div class="st-pair">
+                    <figure class="st-shot">
+                        <figcaption>Before</figcaption>
+                        <img src="/images/yn/badge-before.webp" alt="The home screen badges before the change, showing 11M and 3,506" loading="lazy">
+                    </figure>
+                    <figure class="st-shot st-shot--after">
+                        <figcaption>The agent’s proposal</figcaption>
+                        <img src="/images/yn/badge-after.webp" alt="The agent’s proposal: each badge holds the full number and a label in very small type" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </div>
+        <p class="caption">The first proposals fixed every problem with small print</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Which Source Wins</h4>
+        <p class="body-text">In testing, I found that these sources sometimes disagree about the same screen, so I set an order of priority. My past review decisions and the company’s security rules come first, then our own design guidelines, then general UX principles, and last, what other products do.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">Take a payment that asks for two verifications. At first the agent judged it against “Flexibility and efficiency of use,” one of Nielsen’s ten usability heuristics, and decided that verifying the same thing twice was one step too many. But two-step verification is the company’s security rule, and it is standard practice for financial products whenever money moves, so it doesn’t count as a problem. Another case: tapping Copy only turns the icon into a checkmark, with no message. The agent went by “Visibility of system status,” from the same set of heuristics, and called it missing feedback. Our own guidelines specify exactly that behavior, so that doesn’t count either.</p>
+    </div>
+
+    {# Figure: priority order #}
+    <div class="image-block">
+        <div class="fig fig-priority">
+            <ol class="ladder">
+                <li class="ladder-row ladder-row--top">
+                    <span class="ladder-n">1</span>
+                    <div><strong>Review decisions and company security rules</strong><span>Come first and can’t be overridden</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">2</span>
+                    <div><strong>Our design guidelines</strong><span>Decide whether the product got it wrong</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">3</span>
+                    <div><strong>General UX principles</strong><span>Decide whether it’s a problem when the guidelines are silent</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">4</span>
+                    <div><strong>What other products do</strong><span>A reference for how to solve it</span></div>
+                </li>
+            </ol>
+        </div>
+        <p class="caption">The order that decides when sources disagree</p>
+    </div>
+</div>
+
+<!-- ═══ Roles and Workflow ═══ -->
+<div class="section" id="roles">
+    <div class="text-block">
+        <h2>Roles and Workflow</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Assigning Work on a Board</h4>
+        <p class="body-text">All work is assigned through a kanban board, and the agent works by picking up cards. That lets different roles hand work to each other, and lets tasks run in parallel.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">After I hand over a task, the agent breaks it into cards, one per step. Each role starts only after it picks up its own card.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Roles</h4>
+        <p class="body-text">The agent is split into three roles by type of work:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li><strong>Planner:</strong> takes the task and breaks it into cards, researches how other products handle the same flow, maintains the knowledge base, and writes the proposals.</li>
+                <li><strong>Tester:</strong> reads the business rules for the task and the Planner’s research, then operates the product and completes the whole task, including the failure, cancel, and timeout cases. It takes a screenshot at every point where a user has to make a decision.</li>
+                <li><strong>Internal reviewer:</strong> checks that every finding has a screenshot behind it and that the numbers agree with each other. Anything that fails goes back to be fixed.</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <p class="body-text">The role that writes proposals and the role that checks them are separate because a role checking its own work tends to go easy on it.</p>
+    </div>
+
+    {# Figure: workflow #}
+    <div class="image-block">
+        <div class="fig fig-flow">
+            {# 走查和寫方案做完各過一次內部審查。沒通過不是退回某一步，而是開一張修正卡，交回做那張卡的角色。 #}
+            <div class="flow">
+                <div class="node">
+                    <span class="node-who">Planner</span>
+                    <strong>Break down</strong>
+                    <span class="node-desc">Split into cards, research other products</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node">
+                    <span class="node-who">Tester</span>
+                    <strong>Walk through</strong>
+                    <span class="node-desc">Operate the product, take screenshots</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node node--check">
+                    <span class="node-who">Internal reviewer</span>
+                    <strong>Check</strong>
+                    <span class="node-desc">Does every finding have a screenshot behind it?</span>
+                </div>
+                <div class="flow-back flow-back--1"><span>Fail: a fix card goes back to the Tester</span></div>
+                <span class="arr arr--pass"><i>Pass</i></span>
+                <div class="node">
+                    <span class="node-who">Planner</span>
+                    <strong>Propose</strong>
+                    <span class="node-desc">Organize the findings, write the fixes</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node node--check">
+                    <span class="node-who">Internal reviewer</span>
+                    <strong>Check</strong>
+                    <span class="node-desc">Do the evidence and the numbers agree?</span>
+                </div>
+                <div class="flow-back flow-back--2"><span>Fail: a fix card goes back to the Planner</span></div>
+                <span class="arr arr--pass"><i>Pass</i></span>
+                <div class="node node--done">
+                    <span class="node-who">Planner</span>
+                    <strong>Hand in the report</strong>
+                    <span class="node-desc">One interactive page</span>
+                </div>
+            </div>
+        </div>
+        <p class="caption">How the agent runs one walkthrough</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Operating the Product Like a Person</h4>
+        <p class="body-text">To stay close to how a person uses the product, the Tester doesn’t call the page’s UI directly. It reads the screen and sends HID input, meaning keyboard and mouse signals, to operate the interface. It works the way a person does with eyes and hands.</p>
+    </div>
+
+    {# Figure: eyes and hands #}
+    <div class="image-block">
+        <div class="fig fig-loop">
+            <div class="loop">
+                <div class="node node--end">
+                    <strong>Work computer</strong>
+                    <span class="node-desc">The product runs here</span>
+                </div>
+                <div class="loop-mid">
+                    <div class="lane">
+                        <span class="arr" aria-hidden="true"></span>
+                        <div class="lane-chip">
+                            <span class="lane-tag lane-tag--word">Eyes</span>
+                            <div><strong>Screen capture</strong><span>Only what is visible on the screen</span></div>
+                        </div>
+                        <span class="arr" aria-hidden="true"></span>
+                    </div>
+                    <div class="lane lane--back">
+                        <span class="arr arr--left" aria-hidden="true"></span>
+                        <div class="lane-chip">
+                            <span class="lane-tag lane-tag--word">Hands</span>
+                            <div><strong>HID input</strong><span>Simulated keystrokes, mouse movement, and clicks</span></div>
+                        </div>
+                        <span class="arr arr--left" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="node node--end node--me">
+                    <strong>Tester</strong>
+                    <span class="node-desc">Reads the screen, then decides the next action</span>
+                </div>
+            </div>
+        </div>
+        <p class="caption">How the Tester operates the product</p>
+    </div>
+</div>
+
+<!-- ═══ Where the Human Steps In ═══ -->
+<div class="section" id="human">
+    <div class="text-block">
+        <h2>Where the Human Steps In</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Kickoff</h4>
+        <p class="body-text">I open a card that tells the agent which flow to walk through. The card states the route, the preconditions, what counts as done, and the questions I want answered.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Review</h4>
+        <p class="body-text">I have the agent hand in a one-page interactive report. Every issue follows a fixed format: conclusion, severity, how often it happens, screenshot evidence, and the agent’s recommendation. Under each screenshot it has to write three lines: where this is, what the problem is, and what should change. I can comment on any part, and I decide whether to adopt each proposal based on whether it’s feasible. The fixed format gives the agent a clear structure to fill in, which keeps its output consistent and under control.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">When something is unclear, I can send back part of a report. My comment opens a new card, and the agent picks it up, makes the change, and resubmits.</p>
+    </div>
+
+    {# Figure: interactive report #}
+    <div class="image-block">
+        <div class="fig fig-review">
+            <div class="review-grid">
+                <div class="review-shot" data-zoom role="button" tabindex="0" aria-label="Enlarge the interactive report screenshot">
+                    <img src="/images/yn/review-page.webp" alt="The interactive report page the agent hands in" loading="lazy">
+                    <span class="fig-badge" style="left: 17.5%; top: 22.3%;">1</span>
+                    <span class="fig-badge" style="left: 17.5%; top: 38.5%;">2</span>
+                    <span class="fig-badge" style="left: 17.5%; top: 87.5%;">3</span>
+                    <span class="zoom-hint" aria-hidden="true">Click to enlarge</span>
+                </div>
+                <ol class="callouts">
+                    <li>
+                        <span class="fig-badge">1</span>
+                        <div><strong>Conclusion first</strong><p>Severity, how often it happens, the evidence, and the agent’s own recommendation.</p></div>
+                    </li>
+                    <li>
+                        <span class="fig-badge">2</span>
+                        <div><strong>One problem, one consequence</strong><p>Each problem sits next to what it costs the user.</p></div>
+                    </li>
+                    <li>
+                        <span class="fig-badge">3</span>
+                        <div><strong>Three lines under every screenshot</strong><p>Where this is, what the problem is, and what should change.</p></div>
+                    </li>
+                    <li class="callouts-note">
+                        <p>On the report I can adopt a proposal or send it back for changes, and each decision goes back to the agent as a new task card.</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <p class="caption">The interactive report: every issue follows the same format</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Calibration</h4>
+        <p class="body-text">Every walkthrough also calibrates how precisely the agent works. That happens in two ways:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>The agent updates its own knowledge base and business rules:</strong> when it reads material and looks up how other products work at the start of a walkthrough, it writes what it learned back into the knowledge base.</li>
+                <li><strong>I add standards for judgment:</strong> whenever I send a proposal back, I write the reason down as a rule and note when it applies. It becomes a new guideline or a new rule in the UX knowledge base. Over time, the agent’s proposals move closer to where the company’s products are headed.</li>
+            </ol>
+        </div>
+    </div>
+
+    {# Figure: how a rejection becomes a rule #}
+    <div class="image-block">
+        <div class="fig fig-rule">
+            <div class="rule-flow">
+                <div class="rule-step">
+                    <span class="rule-tab">The agent’s proposal</span>
+                    <div class="rule-body">
+                        <p class="rule-main">Merge the two verifications into one to cut steps</p>
+                    </div>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="rule-step rule-step--mod">
+                    <span class="rule-tab">Modify rules</span>
+                    <div class="rule-body">
+                        <p class="rule-main">Security steps are deliberate friction</p>
+                        <dl>
+                            <dt>Rule</dt>
+                            <dd>Don’t propose fewer verifications or a different order. A proposal may only change how they are presented.</dd>
+                            <dt>Applies when</dt>
+                            <dd>To call a security step a problem, the agent has to name what it costs the user.</dd>
+                        </dl>
+                    </div>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="rule-step rule-step--saved">
+                    <span class="rule-tab">Proposal after calibration</span>
+                    <div class="rule-body">
+                        <ol class="rule-list">
+                            <li>Reads the new rule and keeps both verifications</li>
+                            <li>Proposes turning the full-page verification into a dialog instead</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="caption">Example: how one rejection becomes a rule</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">When It Gets Stuck</h4>
+        <p class="body-text">When the agent can’t take its next step, it stops and notifies me. I defined in advance what counts as stuck, and there are two kinds:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>Problems operating the product:</strong> a step only a person can complete, like receiving a text message or a verification code, or an action that affects other people or can’t be undone once submitted. The agent doesn’t do these itself. It stops and waits for me.</li>
+                <li><strong>Machine or program errors:</strong> when the same error happens twice in a row, the screen can’t be read, or an action times out, the agent stops retrying and logs it in a daily incident report. I deliberately don’t let the agent fix program problems itself. I fix them in a separate session, where the context carries no UX instructions, so the fix gets an objective look and repair cards don’t get mixed into the board.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ Problems Along the Way ═══ -->
+<div class="section" id="adjust">
+    <div class="text-block">
+        <h2>Problems Along the Way, and What I Changed</h2>
+        <p class="body-text">Once it was running, two problems led to my biggest changes.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Problem 1: It Fixed Everything with Small Print</h4>
+        <p class="body-text">In the first set of proposals the agent handed in, almost every “after” mockup was the same thing: more explanatory text. The transfer form alone gained four pieces. I sent back nearly the whole set and told it: “Explanatory text can’t be the only fix. Use layout, interface structure, and information hierarchy to carry complex information.” After that I added the image library and required every proposal to be checked against real screens from established exchanges. About six weeks later, while preparing its next two sets, the agent checked its own work first and removed the text-only fixes before they reached me.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Problem 2: Late Screenshots Made It Think the Product Gave No Feedback</h4>
+        <p class="body-text">The first time the agent walked through the transaction flows, it pressed Confirm and waited a moment before taking a screenshot. So its notes said the product gave no feedback after a currency exchange, a transfer, or an interest claim. It wrote three proposals from those notes.</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">I ran an exchange myself. A toast appeared and was gone in about two seconds, and the record was there when I checked the statement afterward. The product did give feedback. The agent just didn’t see it. The same mistake was caught three more times over the next few days, and those three proposals were withdrawn or narrowed four times in total.</p>
+    </div>
+
+    {# Figure: burst capture #}
+    <div class="image-block">
+        <div class="fig fig-burst">
+            <div class="burst-shot" data-zoom role="button" tabindex="0" aria-label="Enlarge the six frames">
+                <img class="burst-img" src="/images/yn/burst-capture.webp" alt="Six frames captured while claiming interest: the toast appears less than half a second after the press and is gone about two seconds later" loading="lazy">
+            </div>
+            <ol class="burst-times">
+                <li><strong>0.0 s</strong><span>Pointer on the button</span></li>
+                <li><strong>+0.4 s</strong><span>Toast fading in</span></li>
+                <li><strong>+0.6 s</strong><span>Toast showing</span></li>
+                <li><strong>+1.5 s</strong><span>Toast still there</span></li>
+                <li><strong>+2.4 s</strong><span>Toast fading out</span></li>
+                <li><strong>+2.6 s</strong><span>Toast gone</span></li>
+            </ol>
+            <div class="burst-bar">
+                <span class="burst-bar-pre"></span>
+                <span class="burst-bar-on">Toast on screen for about two seconds</span>
+                <span class="burst-bar-late">Late screenshot</span>
+            </div>
+        </div>
+        <p class="caption">Six frames around one button press. A late screenshot lands after the toast is gone.</p>
+    </div>
+
+    <div class="text-block">
+        <p class="body-text">My fix was to make it take screenshots more often. At key steps, like entering a password or pressing Confirm, the agent starts capturing before it presses the button and keeps capturing until the action is finished, so the whole step is on record. I also added a rule: before it says the product lacks something, it has to check whether the action left a record, such as the user’s statement or the order record in the back office. Only when neither the screenshots nor the records show it can the report say “missing.”</p>
+    </div>
+</div>
+
+<!-- ═══ Workflow and Results ═══ -->
+<div class="section" id="results">
+    <div class="text-block">
+        <h2>Fitting Into the Workflow, and Results</h2>
+        <p class="body-text">With the agent doing the walkthroughs, my time goes to reviewing and judging. From what it finds, I pick the items worth improving and pass them to the product team. Because tasks run through the board, I also give it UX-related feedback tickets, and it does a first check and suggests a fix.</p>
+    </div>
+
+    <div class="text-block">
+        <div class="stat-row">
+            <div class="stat"><strong>6</strong><span>main flows</span></div>
+            <div class="stat"><strong>220</strong><span>UX issues (approx.)</span></div>
+            <div class="stat"><strong>4,000</strong><span>screenshots kept (approx.)</span></div>
+            <div class="stat stat--accent"><strong>48</strong><span>proposals adopted</span></div>
+        </div>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">Coverage</h4>
+        <p class="body-text">Across six main flows (deposit, withdrawal, buy, sell, crypto deposit, and crypto withdrawal), it found about 220 UX issues and kept about 4,000 screenshots as evidence.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Adoption</h4>
+        <p class="body-text">I reviewed the agent’s proposals in rounds. In total, 48 were adopted and moved into development. The ones I sent back fell into a few types: fixing things with explanatory text alone, treating an industry convention as a problem, treating a deliberate business decision as a problem, and proposing something the system can’t do.</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">Sharing It with Other Product Lines</h4>
+        <p class="body-text">Once the calibration and workflow were in place, I shared the agent and a usage guide with PMs on other product lines to try. Each team adds its own guidelines and can run walkthroughs on its own product. The games team added its UX guidelines to walk through game flows, and the browser team did the same. They used it for a shorter time, about two months. Each product line found more than 50 issues, and about 60% of the proposals were adopted.</p>
+    </div>
+</div>
+
+<!-- ═══ What’s Next ═══ -->
+<div class="section" id="next">
+    <div class="text-block">
+        <h2>What’s Next for This UX Agent</h2>
+        <p class="body-text">The agent has produced real results in walkthroughs, and there are two areas where it can keep improving:</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>Efficiency and adoption rate:</strong> how efficiently it produces proposals and how many get adopted both have room to improve. I’m still working out how to help it understand the business better, so it finds different kinds of problems.</li>
+                <li><strong>UX work beyond walkthroughs:</strong> walkthroughs are a small part of UX work. More of it is data analysis, user interviews, and so on. Those are directions it can grow into.</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+{# Screenshot light box: a block with data-zoom opens the image inside it at full size #}
+<script src="/js/lightbox.js" defer></script>

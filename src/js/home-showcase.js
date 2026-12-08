@@ -1,7 +1,7 @@
 // ── Homepage: typed intro + showcase ──
 // Markup: pages/index.njk (.hero-intro) and _includes/home-showcase.njk · styles: css/home.css
 //
-// On load the intro under the name types out once, then its tags swipe in, then the showcase starts.
+// On load the intro under the name types out once, line by line, then the showcase starts.
 //
 // Showcase: one card is open at a time. Opening a card runs this sequence:
 //   1. .is-active  the card grows (CSS transition, GROW_MS)
@@ -61,17 +61,11 @@
         var lines = Array.prototype.slice.call(intro.querySelectorAll('[data-type]'))
             .filter(function (el) { return el.getClientRects().length; })   // skip lines hidden on this screen size
             .map(typable);
-        if (instant) {
-            intro.classList.add('tags-in');
-            return done();
-        }
+        if (instant) return done();
         lines.forEach(function (line) { line.set(0); });
         var i = 0;
         function next() {
-            if (i === lines.length) {
-                setTimeout(function () { intro.classList.add('tags-in'); }, TAG_GAP_MS);
-                return done();
-            }
+            if (i === lines.length) return done();
             type(lines[i++], always, next);
         }
         setTimeout(next, INTRO_MS);
@@ -121,6 +115,8 @@
         var v = slide._video;
         if (!v || reducedMotion) return;   // reduced motion: the poster frame stays
         clearTimeout(slide._clipTimer);
+        slide._clipAsked = true;
+        if (v.error) v.load();             // an earlier fetch failed: ask again
         try { v.currentTime = 0; } catch (e) {}
         var p = v.play();
         if (p && p.catch) p.catch(function () {});
@@ -132,12 +128,14 @@
         slide._clipTimer = setTimeout(function () { v.pause(); }, 450);
     }
     // Start fetching a clip before its card opens, so it is ready to play.
+    // Only for a clip that has never been asked for: calling load() on one that is already
+    // loaded throws it away and fetches it again.
     function warmClip(slide) {
         var v = slide._video;
-        if (v && !reducedMotion && v.preload === 'none') {
-            v.preload = 'auto';
-            v.load();
-        }
+        if (!v || reducedMotion || slide._clipAsked) return;
+        slide._clipAsked = true;
+        v.preload = 'auto';
+        v.load();
     }
 
     function close(slide) {

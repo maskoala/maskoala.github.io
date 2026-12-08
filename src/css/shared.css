@@ -35,35 +35,9 @@ body {
     color: #000;
     text-decoration: none;
 }
-.nav-links {
-    display: flex;
-    align-items: center;
-    gap: 32px;
-}
-.nav-links a {
-    font-family: 'Old Standard TT', serif;
-    font-size: 14px;
-    color: #000;
-    text-decoration: none;
-    position: relative;
-    overflow: hidden;
-    padding: 6px 10px;
-    display: flex;
-    align-items: center;
-    transition: color 0.25s;
-}
-.nav-links a::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background-color: #1a1a1a;
-    transform: translateX(-101%);
-    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    z-index: -1;
-}
-.nav-links a:hover::before { transform: translateX(0); }
-.nav-links a:hover { color: #fff; }
+/* Right side of the nav: home, LinkedIn, email, language toggle.
+   Markup: _includes/site-actions.njk · look: css/actions.css */
+.nav .site-actions { --ctl: 36px; }
 
 /* ── Layout ── */
 .page {
@@ -135,9 +109,9 @@ h4.phase-label {
 }
 
 /* ── Hero Title ── */
+/* No min-height: the gap to the hero image is the same whether the title takes one line or two. */
 .hero-title {
     padding: 0 96px;
-    min-height: 192px;
     display: flex;
     align-items: flex-start;
 }
@@ -469,7 +443,7 @@ h4.phase-label {
     .project-nav-title { font-size: 13px; }
     .project-nav-arrow svg { width: 24px; height: 56px; }
 
-    .nav-links { gap: 20px; }
+    .nav .site-actions { --ctl: 32px; gap: 6px; }
     .nav-logo { font-size: 20px; }
 
     .content { padding-top: 24px; }
@@ -506,4 +480,12 @@ h4.phase-label {
     .footer-spacer { height: 60px; }
     .page-nav { display: none; }
     .two-col-images { flex-direction: column; }
+}
+
+/* Narrow phones: the name and four controls share one row. */
+@media (max-width: 400px) {
+    .nav { padding-left: 16px; padding-right: 16px; }
+    .nav .site-actions { --ctl: 30px; gap: 5px; }
+    .nav .lang-opt { padding: 0 0.5em; font-size: 12px; }
+    .nav-logo { font-size: 18px; }
 }

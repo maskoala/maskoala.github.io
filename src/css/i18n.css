@@ -1,12 +1,6 @@
-/* ── Language toggle + Traditional Chinese typography ──
+/* ── Traditional Chinese typography ──
    Loaded on every page (see _includes/lang-head.njk).
    Chinese rules are scoped to html[lang="zh-Hant"], so English pages are unaffected. */
-
-/* The 「中文」 label shown on English pages */
-.nav-links a[data-lang="zh"] {
-    font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
-    font-weight: 700;
-}
 
 /* ── Chinese pages: font stacks ──
    Latin keeps the site's own faces; Chinese glyphs fall through to Noto TC. */
@@ -14,7 +8,9 @@ html[lang="zh-Hant"] body,
 html[lang="zh-Hant"] .caption {
     font-family: 'Noto Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
-html[lang="zh-Hant"] h1,
+/* h1.site-name is the name on the homepage: Latin in both languages, so it keeps the English size and
+   tracking. :where() leaves the selector's weight as it was. */
+html[lang="zh-Hant"] h1:where(:not(.site-name)),
 html[lang="zh-Hant"] h2,
 html[lang="zh-Hant"] h3,
 html[lang="zh-Hant"] h4,
@@ -30,8 +26,7 @@ html[lang="zh-Hant"] .impact-list li,
 html[lang="zh-Hant"] .page-nav-header,
 html[lang="zh-Hant"] .page-nav-item,
 html[lang="zh-Hant"] .foundation-card-info,
-html[lang="zh-Hant"] .theme-card-desc,
-html[lang="zh-Hant"] .nav-links a {
+html[lang="zh-Hant"] .theme-card-desc {
     font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 html[lang="zh-Hant"] .persona-info,
@@ -41,7 +36,7 @@ html[lang="zh-Hant"] .persona-section {
 
 /* ── Chinese pages: sizes and leading ──
    Chinese characters fill the whole em box, so headings sized for Latin read too large and too tight. */
-html[lang="zh-Hant"] h1 { font-size: 52px; line-height: 1.3; }
+html[lang="zh-Hant"] h1:where(:not(.site-name)) { font-size: 52px; line-height: 1.3; }
 html[lang="zh-Hant"] h2 { font-size: 34px; line-height: 1.35; }
 html[lang="zh-Hant"] h3,
 html[lang="zh-Hant"] h4 { font-size: 22px; }
@@ -59,18 +54,24 @@ html[lang="zh-Hant"] h4.phase-label {
     letter-spacing: 0;
 }
 
-/* ── Chinese homepage ── */
-html[lang="zh-Hant"] .work-item .subtitle {
-    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-    font-size: max(12px, 0.85vw);
+/* Pull quote on the Accupass page: Chinese has no true italic, so set it upright in the serif face. */
+html[lang="zh-Hant"] .brand-quote {
+    font-family: 'Old Standard TT', 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
+    font-style: normal;
+    line-height: 1.8;
 }
 
-/* Homepage intro under the name */
+/* ── Chinese homepage ── */
+/* Intro under the name */
 html[lang="zh-Hant"] .hero-intro p {
     font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
 html[lang="zh-Hant"] .hero-text .hero-intro-lead { line-height: 1.5; }
 html[lang="zh-Hant"] .hero-text .hero-intro-more { line-height: 1.7; }
+/* The last sentence is one line in Chinese: it fits on shorter desktop screens than the English one (see home.css). */
+@media (min-width: 769px) and (min-height: 680px) {
+    html[lang="zh-Hant"] .hero-text .hero-intro-now { display: block; }
+}
 
 /* Showcase cards: Chinese falls through to Noto TC, with a little more leading. */
 html[lang="zh-Hant"] .card-title {
@@ -89,7 +90,7 @@ html[lang="zh-Hant"] .summary-text {
 }
 
 @media (max-width: 768px) {
-    html[lang="zh-Hant"] h1 { font-size: 32px; }
+    html[lang="zh-Hant"] h1:where(:not(.site-name)) { font-size: 32px; }
     html[lang="zh-Hant"] h2 { font-size: 26px; }
     html[lang="zh-Hant"] h3,
     html[lang="zh-Hant"] h4 { font-size: 19px; }
@@ -97,33 +98,9 @@ html[lang="zh-Hant"] .summary-text {
     html[lang="zh-Hant"] .meta-right p { font-size: 18px; }
 }
 
-/* ── Homepage language switch (top-right corner) ── */
-.lang-switch {
-    position: fixed;
-    top: clamp(40px, 12vh, 156px);
-    right: clamp(40px, 8vw, 156px);
-    z-index: 10;
-}
-.lang-switch .work-item { padding: 0.4vw 0.9vw; }
-.lang-switch .work-item .title {
-    font-size: max(16px, 1.4vw);
-    letter-spacing: 0.5px;
-}
-.lang-switch .work-item[data-lang="zh"] .title {
-    font-family: 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
-    letter-spacing: 2px;
-}
+/* The language toggle is styled in actions.css. */
 
 /* ── Inner-page nav: one more link now, keep it on one line on phones ── */
 @media (max-width: 768px) {
     .nav-logo { white-space: nowrap; }
-    .nav-links { gap: 4px; }
-    .nav-links a { white-space: nowrap; padding: 6px 8px; }
-
-    /* Same size as the English subtitle, so the list keeps its height above the links below it. */
-    html[lang="zh-Hant"] .work-item .subtitle { font-size: 11px; }
-
-    .lang-switch { top: 40px; right: 24px; }
-    .lang-switch .work-item { padding: 6px 10px; }
-    .lang-switch .work-item .title { font-size: 15px; }
 }

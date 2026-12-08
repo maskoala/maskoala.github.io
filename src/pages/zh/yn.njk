@@ -1,0 +1,513 @@
+---
+layout: base.njk
+title: 打造 UX AI Agent
+pageCss: yn
+permalink: /zh/yn/
+altHref: /yn/
+prevTitle: "ACCUPASS"
+prevHref: "/zh/accupass/"
+prevImg: "/images/accupass/hero.webp"
+nextTitle: "Viscovery"
+nextHref: "/zh/viscovery/"
+nextImg: "/images/viscovery/hero.webp"
+---
+{# 中文母稿：spec/case-studies/review/yn.html 的 zh 欄。英文頁是 pages/yn.njk，兩頁的結構和插圖標記一樣，改一邊要記得改另一邊。
+   插圖是 HTML 畫的（樣式在 css/yn.css），文字可以直接改；產品截圖在 images/yn/。 #}
+
+<!-- ═══ Hero Title ═══ -->
+<div class="hero-title">
+    <h1>打造 UX AI Agent</h1>
+</div>
+
+<!-- ═══ Hero Image ═══ -->
+<div class="hero-image-wrapper" style="margin-top: 40px;">
+    <div class="hero-image-container">
+        <img src="/images/yn/hero.webp" alt="agent 走查充幣流程的示意：詳情頁只顯示失敗，後台其實記錄了原因">
+    </div>
+</div>
+
+<!-- ═══ Metabar ═══ -->
+<div class="metabar">
+    <div class="meta-left">
+        <div class="meta-block">
+            <h3>角色</h3>
+            <p class="body-text">資深產品設計師</p>
+        </div>
+        <div class="meta-block">
+            <h3>挑戰</h3>
+            <p class="body-text">公司的產品線多，每條都需要 UX 走查，但 UX 人力不夠讓每條產品線都有足夠的介入。</p>
+        </div>
+        <div class="meta-block">
+            <h3>成果</h3>
+            <ul class="impact-list">
+                <li>五個月內找出約 220 個 UX 問題，涵蓋錢包六條主要流程，其中 48 條方案已採納進入開發</li>
+                <li>分享給其他產品線的 PM 試用約兩個月，每條產品線各找出 50 個以上的問題，採納率約六成</li>
+            </ul>
+        </div>
+    </div>
+    <div class="meta-right">
+        <p>設計並打造 UX AI agent，讓它模擬真人實際操作產品進行走查。制定判斷標準、資料庫內容、優先級與規範、角色分工流程以及人工介入的階段，並將這套做法分享給其他產品線。</p>
+    </div>
+</div>
+
+<!-- ═══ Page Nav ═══ -->
+<nav class="page-nav" id="page-nav">
+    <div class="page-nav-header">本頁內容</div>
+    <ul class="page-nav-list">
+        <li><a href="#" class="page-nav-item" data-target="context">情境</a></li>
+        <li><a href="#" class="page-nav-item" data-target="goal">目標</a></li>
+        <li><a href="#" class="page-nav-item" data-target="brain">Agent 的大腦</a></li>
+        <li><a href="#" class="page-nav-item" data-target="roles">角色分工與走查流程</a></li>
+        <li><a href="#" class="page-nav-item" data-target="human">人工介入的設計</a></li>
+        <li><a href="#" class="page-nav-item" data-target="adjust">遇到的狀況與調整</a></li>
+        <li><a href="#" class="page-nav-item" data-target="results">融入工作流程與成果</a></li>
+        <li><a href="#" class="page-nav-item" data-target="next">它的下一步</a></li>
+    </ul>
+</nav>
+
+<!-- ═══ 情境 ═══ -->
+<div class="section" id="context" style="margin-top: 64px;">
+    <div class="text-block">
+        <h2>情境</h2>
+        <p class="body-text">公司的產品線豐富，除了我所在的錢包，還有遊戲、能源租賃、系統開發與瀏覽器等團隊，都會需要 UX 設計師的介入。UX 走查是其中固定的工作，也就是把產品完整操作一遍，記下使用者會卡住的地方，再提出優化方案。而如何在現有的工作流程下提升 UX 在產品中的走查效率，讓每個產品線都能有足夠的 UX 介入來提升使用者體驗，是我們現在面臨的挑戰。</p>
+    </div>
+</div>
+
+<!-- ═══ 目標 ═══ -->
+<div class="section" id="goal">
+    <div class="text-block">
+        <h2>目標</h2>
+        <p class="body-text">我想建立一個協助 UX 走查的 AI agent，並設定兩個目標：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li>可以像一個使用者一樣體驗我們的產品來發現問題</li>
+                <li>可以應用到多條產品線：各團隊加上自己的規範，就能走查自己的產品</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">我的角色</h4>
+        <p class="body-text">我負責整套系統開發設計，包含 agent 判斷所依據的資料、操作產品的方式、報告的版面，以及人工審查的流程。並在自己負責的產品線上進行實際演練、審查，來決定 agent 提出來的方案是採納或退回，並持續校正。</p>
+    </div>
+</div>
+
+<!-- ═══ Agent 的大腦 ═══ -->
+<div class="section" id="brain">
+    <div class="text-block">
+        <h2>Agent 的大腦</h2>
+        <p class="body-text">只靠模型本身的通用知識時，它的走查沒有任何標準，沒有問題的判斷依據。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">它不知道哪些是該修正的，哪些是真實的 UX 問題，而只是猜想。所以我設計了它的知識庫，讓它的大腦開始能夠運作。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">起初知識庫分成三類資料：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li><strong>產品業務資料：</strong>公司的業務內容、各條流程的規則與安全要求，讓它了解公司的業務，知道產品原本應該怎麼運作</li>
+                <li><strong>既有產品規範：</strong>各產品線自己的設計規範，讓它照我們自己的標準判斷</li>
+                <li><strong>UX 知識庫：</strong>業界通用的 UX 原則，讓它有發現問題的依據</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <p class="body-text">在首次走查時，它提出的修改幾乎都是加小字說明來解決 UI 上的問題，所以我加入第四類：圖片資料庫，讓它參考業界實際上怎麼解決，來提出更合理的方案。</p>
+    </div>
+
+    {# 圖：agent 都用加小字解決問題 #}
+    <div class="image-block">
+        <div class="fig fig-smalltext">
+            <div class="st-case">
+                <p class="st-head"><span class="fig-badge">1</span>申訴中的訂單：兩顆按鈕換成更長的文字，下方再各加一行灰字</p>
+                <div class="st-pair">
+                    <figure class="st-shot">
+                        <figcaption>修改前</figcaption>
+                        <img src="/images/yn/appeal-before.webp" alt="申訴中訂單修改前：兩顆按鈕是「取消申訴」「處理申訴」" loading="lazy">
+                    </figure>
+                    <figure class="st-shot st-shot--after">
+                        <figcaption>agent 提的修改</figcaption>
+                        <img src="/images/yn/appeal-after.webp" alt="agent 提的修改：按鈕文字變長，下方各多一行灰字說明" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+            <div class="st-case">
+                <p class="st-head"><span class="fig-badge">2</span>首頁的抽獎與利息徽章：把完整數字和標籤文字都放進徽章</p>
+                <div class="st-pair">
+                    <figure class="st-shot">
+                        <figcaption>修改前</figcaption>
+                        <img src="/images/yn/badge-before.webp" alt="首頁徽章修改前：抽獎顯示 11M、利息顯示 3,506" loading="lazy">
+                    </figure>
+                    <figure class="st-shot st-shot--after">
+                        <figcaption>agent 提的修改</figcaption>
+                        <img src="/images/yn/badge-after.webp" alt="agent 提的修改：徽章裡寫完整數字並加上標籤，字變得很小" loading="lazy">
+                    </figure>
+                </div>
+            </div>
+        </div>
+        <p class="caption">首次走查的方案：問題都用加小字解決</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">資料優先級</h4>
+        <p class="body-text">測試時發現這些資料對同一個畫面的說法有時會互相衝突，因此我設定了資料參考的優先等級：審查過的結論和公司的安全規則最優先，再來是自家的產品規範，然後是通用的 UX 原則，最後才是同業的做法。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">例如付款要驗證兩道，一開始 agent 用尼爾森十大可用性原則的「使用的彈性與效率」來判斷，認為同一件事讓使用者驗證兩次是步驟太多，但公司的安全規定和金融商品針對金額操作的嚴謹通例，都是採用雙重驗證機制，所以就不會算成問題。又例如按下複製之後只出現打勾、沒有跳出提示，agent 照同一套原則的「系統狀態可見性」判斷是缺少回饋，但我們自己的規範就是這樣訂的，所以也不算問題。</p>
+    </div>
+
+    {# 圖：資料優先級 #}
+    <div class="image-block">
+        <div class="fig fig-priority">
+            <ol class="ladder">
+                <li class="ladder-row ladder-row--top">
+                    <span class="ladder-n">1</span>
+                    <div><strong>審查過的結論、公司的安全規則</strong><span>最優先，不能違反</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">2</span>
+                    <div><strong>自家的產品規範</strong><span>判斷產品有沒有做錯</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">3</span>
+                    <div><strong>通用的 UX 原則</strong><span>規範沒寫到時，判斷是不是問題</span></div>
+                </li>
+                <li class="ladder-row">
+                    <span class="ladder-n">4</span>
+                    <div><strong>同業的做法</strong><span>參考可以怎麼解決</span></div>
+                </li>
+            </ol>
+        </div>
+        <p class="caption">資料互相衝突時的判斷順序</p>
+    </div>
+</div>
+
+<!-- ═══ 角色分工與走查流程 ═══ -->
+<div class="section" id="roles">
+    <div class="text-block">
+        <h2>角色分工與走查流程</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">看板派工與交接</h4>
+        <p class="body-text">為了讓不同角色交接工作，而且可以平行進行任務，所有任務都用看板派工，agent 用領卡的方式工作。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">我交代任務之後，agent 會把任務拆成不同步驟的任務卡，每個角色領了自己的卡才開工。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">角色分工</h4>
+        <p class="body-text">agent 依照工作型態分成三個角色：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ul>
+                <li><strong>策畫者：</strong>負責接到任務後拆成不同步驟的卡片、同業做法研究、知識庫整理，以及撰寫優化方案。</li>
+                <li><strong>體驗者：</strong>讀懂這條任務的業務規則和策畫者整理好的同業做法，實際操作產品把整個任務走完，包含失敗、取消和逾時的情況，並在每個需要做決定的地方留下截圖。</li>
+                <li><strong>內部審查：</strong>檢查每個發現有沒有截圖佐證、數字前後是否一致，沒通過就退回修正。</li>
+            </ul>
+        </div>
+    </div>
+    <div class="text-block">
+        <p class="body-text">寫方案的角色和檢查的角色分開，是因為讓同一個角色檢查自己的產出，結果通常偏樂觀。</p>
+    </div>
+
+    {# 圖：工作流程 #}
+    <div class="image-block">
+        <div class="fig fig-flow">
+            {# 走查和寫方案做完各過一次內部審查。沒通過不是退回某一步，而是開一張修正卡，交回做那張卡的角色。 #}
+            <div class="flow">
+                <div class="node">
+                    <span class="node-who">策畫者</span>
+                    <strong>拆卡</strong>
+                    <span class="node-desc">拆成任務卡，研究同業做法</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node">
+                    <span class="node-who">體驗者</span>
+                    <strong>走查</strong>
+                    <span class="node-desc">實際操作產品，留下截圖</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node node--check">
+                    <span class="node-who">內部審查</span>
+                    <strong>檢查</strong>
+                    <span class="node-desc">每個發現有沒有截圖佐證</span>
+                </div>
+                <div class="flow-back flow-back--1"><span>沒通過：開修正卡，交回體驗者</span></div>
+                <span class="arr arr--pass"><i>通過</i></span>
+                <div class="node">
+                    <span class="node-who">策畫者</span>
+                    <strong>寫方案</strong>
+                    <span class="node-desc">整理發現，撰寫優化方案</span>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="node node--check">
+                    <span class="node-who">內部審查</span>
+                    <strong>檢查</strong>
+                    <span class="node-desc">證據和數字前後是否一致</span>
+                </div>
+                <div class="flow-back flow-back--2"><span>沒通過：開修正卡，交回策畫者</span></div>
+                <span class="arr arr--pass"><i>通過</i></span>
+                <div class="node node--done">
+                    <span class="node-who">策畫者</span>
+                    <strong>交出報告</strong>
+                    <span class="node-desc">一頁互動式報告</span>
+                </div>
+            </div>
+        </div>
+        <p class="caption">agent 一次走查的工作流程</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">模擬真人操作</h4>
+        <p class="body-text">為了更貼近真人操作，體驗者不直接呼叫頁面上的 UI，而是透過畫面判斷與發送 HID 資料（鍵盤、滑鼠的輸入）來操作介面，藉此模擬人類使用眼睛與雙手的真實動作。</p>
+    </div>
+
+    {# 圖：眼和手 #}
+    <div class="image-block">
+        <div class="fig fig-loop">
+            <div class="loop">
+                <div class="node node--end">
+                    <strong>工作電腦</strong>
+                    <span class="node-desc">產品在這裡執行</span>
+                </div>
+                <div class="loop-mid">
+                    <div class="lane">
+                        <span class="arr" aria-hidden="true"></span>
+                        <div class="lane-chip">
+                            <span class="lane-tag">眼</span>
+                            <div><strong>畫面擷取</strong><span>只拿得到畫面上看得見的東西</span></div>
+                        </div>
+                        <span class="arr" aria-hidden="true"></span>
+                    </div>
+                    <div class="lane lane--back">
+                        <span class="arr arr--left" aria-hidden="true"></span>
+                        <div class="lane-chip">
+                            <span class="lane-tag">手</span>
+                            <div><strong>HID 輸入</strong><span>模擬鍵盤按鍵與滑鼠移動、點擊</span></div>
+                        </div>
+                        <span class="arr arr--left" aria-hidden="true"></span>
+                    </div>
+                </div>
+                <div class="node node--end node--me">
+                    <strong>體驗者</strong>
+                    <span class="node-desc">看畫面判斷，再決定下一步操作</span>
+                </div>
+            </div>
+        </div>
+        <p class="caption">體驗者怎麼操作產品</p>
+    </div>
+</div>
+
+<!-- ═══ 人工介入的設計 ═══ -->
+<div class="section" id="human">
+    <div class="text-block">
+        <h2>人工介入的設計</h2>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">啟用</h4>
+        <p class="body-text">我會開出一張卡來告訴 agent 要走查哪一條流程，寫明走查的路線、前提條件和完成標準，以及我想知道的問題點。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">驗收</h4>
+        <p class="body-text">我請 agent 交出一頁互動式的報告。每個問題點以結論、嚴重度、發生頻率、截圖證據和它的建議的固定格式呈現；在每張截圖下也會要求寫著三行，這是哪裡、有什麼問題、要改成什麼。我可以針對每一段留下評論，並針對問題的可行性決定要不要採納。這固定的報告格式設計讓 agent 在填寫報告時有明確的脈絡，讓產出能夠一致可控。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">當內容不明確時，我也能退回部分的方案，用留下評論來開啟新的任務卡讓 agent 領回去照著修改重新提交。</p>
+    </div>
+
+    {# 圖：互動式報告 #}
+    <div class="image-block">
+        <div class="fig fig-review">
+            <div class="review-grid">
+                <div class="review-shot" data-zoom role="button" tabindex="0" aria-label="放大互動式報告的截圖">
+                    <img src="/images/yn/review-page.webp" alt="agent 交出的互動式報告頁面" loading="lazy">
+                    <span class="fig-badge" style="left: 17.5%; top: 22.3%;">1</span>
+                    <span class="fig-badge" style="left: 17.5%; top: 38.5%;">2</span>
+                    <span class="fig-badge" style="left: 17.5%; top: 87.5%;">3</span>
+                    <span class="zoom-hint" aria-hidden="true">點圖放大</span>
+                </div>
+                <ol class="callouts">
+                    <li>
+                        <span class="fig-badge">1</span>
+                        <div><strong>結論放在最前面</strong><p>嚴重度、發生頻率、證據，以及 agent 自己的建議。</p></div>
+                    </li>
+                    <li>
+                        <span class="fig-badge">2</span>
+                        <div><strong>問題和後果一對一</strong><p>每個問題旁邊寫它對使用者造成的後果。</p></div>
+                    </li>
+                    <li>
+                        <span class="fig-badge">3</span>
+                        <div><strong>每張截圖下面三行</strong><p>這是哪裡、有什麼問題、要改成什麼。</p></div>
+                    </li>
+                    <li class="callouts-note">
+                        <p>互動式報告讓我可以直接決定採納或是退回調整，而這些決定會以新的任務卡的方式派發回去。</p>
+                    </li>
+                </ol>
+            </div>
+        </div>
+        <p class="caption">互動式報告：每個問題點的固定格式</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">校準</h4>
+        <p class="body-text">每次進行走查都會伴隨著對 agent 執行精度的校準，校準分為兩種：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>自我更新知識庫及業務規則：</strong>每次走查開始讀取資料和搜尋做法時，會把學到的業務規則和同業做法自己寫回知識庫。</li>
+                <li><strong>人為新增判斷標準：</strong>每當我退回一個提案時，會把理由寫成一條規則，並註明什麼情況適用，而它就會成為一條新的規範或是 UX 知識庫的規則，長期下來 agent 的方案就會更貼近公司產品發展的方向。</li>
+            </ol>
+        </div>
+    </div>
+
+    {# 圖：一條規則怎麼來的 #}
+    <div class="image-block">
+        <div class="fig fig-rule">
+            <div class="rule-flow">
+                <div class="rule-step">
+                    <span class="rule-tab">agent 的提案</span>
+                    <div class="rule-body">
+                        <p class="rule-main">把兩道驗證併成一道，減少操作步驟</p>
+                    </div>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="rule-step rule-step--mod">
+                    <span class="rule-tab">校準提案</span>
+                    <div class="rule-body">
+                        <p class="rule-main">安全關卡是刻意的摩擦</p>
+                        <dl>
+                            <dt>規則</dt>
+                            <dd>驗證的道數和順序不提減少，方案只改呈現的方式。</dd>
+                            <dt>適用情況</dt>
+                            <dd>要說某一道關卡有問題，必須講得出它對使用者的後果。</dd>
+                        </dl>
+                    </div>
+                </div>
+                <span class="arr" aria-hidden="true"></span>
+                <div class="rule-step rule-step--saved">
+                    <span class="rule-tab">校準過後的提案</span>
+                    <div class="rule-body">
+                        <ol class="rule-list">
+                            <li>讀到新的規範，保留了驗證次數</li>
+                            <li>改針對整頁驗證的形式，提案做成彈窗</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <p class="caption">範例：一次退回怎麼變成一條規則</p>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">錯誤排除</h4>
+        <p class="body-text">agent 無法執行下一步時會停下來通知我。什麼情況算卡住是我事先訂好的規則，分為兩種：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>產品操作上的問題：</strong>遇到需要收簡訊或驗證碼這類只有人能完成的步驟，或是送出後會影響到別人、無法復原的操作，agent 不會自己做，會停下來等我處理。</li>
+                <li><strong>機器或程式的錯誤：</strong>同樣的錯誤連續出現兩次、畫面無法辨識或操作逾時，agent 會停止重試，把狀況記錄成每天的事故報告。這邊特別設計不讓 agent 自我修復程式相關的問題，修正由我另開修復的 session 處理，在輸入的 context 上也少了 UX 相關的提示，能夠客觀地檢視修正，也不會讓自我修復的卡片混在看板裡。</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+<!-- ═══ 遇到的狀況與調整 ═══ -->
+<div class="section" id="adjust">
+    <div class="text-block">
+        <h2>遇到的狀況與調整</h2>
+        <p class="body-text">實際運行之後，有兩個狀況讓我做了比較大的調整。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">狀況一：所有問題都用小字解決</h4>
+        <p class="body-text">agent 交出的第一份方案，「修改後」示意圖幾乎都是加說明文字，光是轉帳表單這一頁就多了四段。我幾乎把整份都退回，並要求它：「不能把文字說明當成修改的唯一解法，要用排版、介面架構、資訊層級來傳達複雜的訊息。」之後我加入圖片資料庫，也規定每個方案都要對照成熟交易所的實際畫面。大約六週後，agent 整理後面兩份方案時會先自己檢查，還沒送到我這裡，就把只靠加說明文字的修改刪掉了。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">狀況二：截圖太慢，誤判產品沒有回饋</h4>
+        <p class="body-text">agent 第一次走查交易流程時，按下確認之後等了一下才截圖，所以它的紀錄是：兌換、轉帳和領取利息之後，產品都沒有任何回饋。它根據這個紀錄寫了三個方案。</p>
+    </div>
+    <div class="text-block">
+        <p class="body-text">我自己操作了一次兌換，過程中有一條 toast 浮出來，大約兩秒後消失，事後查單據也有兌換紀錄。產品其實有回饋，只是 agent 沒看到。接下來幾天同樣的錯誤又被抓到三次，這三個方案前後被撤回或縮小範圍共四次。</p>
+    </div>
+
+    {# 圖：連拍 #}
+    <div class="image-block">
+        <div class="fig fig-burst">
+            <div class="burst-shot" data-zoom role="button" tabindex="0" aria-label="放大六格連拍">
+                <img class="burst-img" src="/images/yn/burst-capture.webp" alt="領取利息時的六格連拍：提示在按下後不到半秒出現，約兩秒後消失" loading="lazy">
+            </div>
+            <ol class="burst-times">
+                <li><strong>0.0 秒</strong><span>游標在按鈕上</span></li>
+                <li><strong>+0.4 秒</strong><span>提示淡入</span></li>
+                <li><strong>+0.6 秒</strong><span>提示出現</span></li>
+                <li><strong>+1.5 秒</strong><span>提示還在</span></li>
+                <li><strong>+2.4 秒</strong><span>提示淡出</span></li>
+                <li><strong>+2.6 秒</strong><span>提示消失</span></li>
+            </ol>
+            <div class="burst-bar">
+                <span class="burst-bar-pre"></span>
+                <span class="burst-bar-on">提示在畫面上約兩秒</span>
+                <span class="burst-bar-late">等一下才截圖</span>
+            </div>
+        </div>
+        <p class="caption">按下按鈕前後的六格連拍：等一下才截圖，拍到的是提示已經消失的畫面</p>
+    </div>
+
+    <div class="text-block">
+        <p class="body-text">我的調整是加快它截圖的頻率：在輸入密碼、按下確認這類關鍵步驟，agent 要從按下按鈕之前開始連續截圖，把這一步從按下去到操作結束的過程完整拍下來。另外我也規定，要說產品「沒有」某個東西之前，還要再去查這個操作有沒有留下紀錄，例如使用者的帳單明細或後台的訂單紀錄。連拍和紀錄裡都沒有，才能在報告裡寫「缺少」。</p>
+    </div>
+</div>
+
+<!-- ═══ 融入工作流程與成果 ═══ -->
+<div class="section" id="results">
+    <div class="text-block">
+        <h2>融入工作流程與成果</h2>
+        <p class="body-text">走查的操作交給 agent 之後，我的時間可以放在審查和判斷上，再從中挑出需要改進的項目，提供給產品團隊作為優化參考。因為任務是用看板派工，除了走查，我也把 UX 相關的反饋單交給它，先做初步的檢查和方案建議。</p>
+    </div>
+
+    <div class="text-block">
+        <div class="stat-row">
+            <div class="stat"><strong>6</strong><span>條主要流程</span></div>
+            <div class="stat"><strong>220</strong><span>個 UX 問題（約）</span></div>
+            <div class="stat"><strong>4,000</strong><span>張截圖證據（約）</span></div>
+            <div class="stat stat--accent"><strong>48</strong><span>條方案採納進開發</span></div>
+        </div>
+    </div>
+
+    <div class="text-block">
+        <h4 class="phase-label">走查範圍</h4>
+        <p class="body-text">在充值、提現、買入、賣出、充幣、提幣六條主要流程中，找出約 220 個 UX 問題，並留下約 4,000 張截圖作為證據。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">方案採納情況</h4>
+        <p class="body-text">agent 提出的方案由我分期審查，前後共有 48 條方案採納並推進開發。被我退回的方案大致有幾種：只靠加說明文字解決、把業界慣例當成問題、把業務上刻意的設計當成問題、提出系統做不到的做法。</p>
+    </div>
+    <div class="text-block">
+        <h4 class="phase-label">推廣到其他產品線</h4>
+        <p class="body-text">校準和流程都建立好之後，我把使用說明和這個 agent 分享給其他產品線的 PM 測試。各團隊加上自己的規範就能走查自己的產品，例如遊戲團隊加上自己的 UX 規範來走查遊戲流程，瀏覽器團隊也用同樣的方式走查。他們使用的時間比較短，大約兩個月，每條產品線都至少找出 50 多個問題，採納率大約六成。</p>
+    </div>
+</div>
+
+<!-- ═══ 它的下一步 ═══ -->
+<div class="section" id="next">
+    <div class="text-block">
+        <h2>它的下一步是什麼？</h2>
+        <p class="body-text">這個 UX agent 在走查上已經做出一定的成果，但它還有兩個可以繼續進步的方向：</p>
+    </div>
+    <div class="text-block">
+        <div class="body-text">
+            <ol>
+                <li><strong>方案的效率和採納率：</strong>agent 提出方案的效率和採納率都還有待提升。我還在思考有什麼方法能讓它更了解業務，進而找出不同的問題。</li>
+                <li><strong>走查以外的 UX 工作：</strong>走查只是 UX 工作的一小部分，更多的工作在數據分析、使用者訪談等等，這些都是它未來可以進化的方向。</li>
+            </ol>
+        </div>
+    </div>
+</div>
+
+{# 截圖的 light box：有 data-zoom 的區塊點了會放大裡面那張圖 #}
+<script src="/js/lightbox.js" defer></script>

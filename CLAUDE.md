@@ -12,7 +12,8 @@ choonie/
 │   ├── _includes/
 │   │   ├── base.njk      # Inner page shell: loads shared.css + transition.css + pageCss, includes nav.njk + project-nav.njk + ba-slider.js + transition.js
 │   │   ├── home.njk      # Homepage shell: canvas-based, overflow:hidden, loads home.js
-│   │   ├── nav.njk       # Shared top nav (edit once, applies everywhere)
+│   │   ├── nav.njk       # Shared top nav: name on the left, site-actions.njk on the right
+│   │   ├── site-actions.njk  # Round controls: home (inner pages only), LinkedIn, email, language toggle 中 / EN. Used by nav.njk and both homepages
 │   │   └── project-nav.njk  # Bottom prev/next case study nav
 │   ├── pages/
 │   │   ├── index.njk     # Homepage (layout: home.njk)
@@ -22,7 +23,8 @@ choonie/
 │   │   └── accupass.njk  # Case study (layout: base.njk, pageCss: accupass)
 │   ├── css/
 │   │   ├── shared.css    # All inner pages: layout, typography, components (metabar, persona-card, ba-slider, etc.)
-│   │   ├── home.css      # Homepage only: canvas, hero text, project grid
+│   │   ├── home.css      # Homepage only: canvas, hero text, showcase cards
+│   │   ├── actions.css   # Look of the controls in site-actions.njk (loaded by base.njk and home.njk); position and size are set in home.css and shared.css
 │   │   ├── transition.css # Page transition overlay (clip-path, .transition-leaving, .transition-arriving)
 │   │   ├── viscovery.css # Viscovery-specific overrides
 │   │   ├── hangie.css    # Hangie-specific overrides
@@ -72,30 +74,42 @@ choonie/
 - Container: `<div class="ba-slider">` with `.ba-before` + `.ba-after` + `.ba-handle`
 - Used in Viscovery page for IA comparison
 
-## Current State (as of 2026-08)
+## Current State (as of 2026-12)
 
-### Live pages — ALL FOUR case studies are complete and deployed (choonie.me)
-- `/` — Homepage with canvas animation + text-row work list (no thumbnails yet)
+### Live pages (choonie.me) — five case studies, each in English and Traditional Chinese, deployed 2026-12-08
+- `/` — Homepage (redesigned 2026-12): canvas animation, the name with a typed intro under it, three controls in the top-right corner (`_includes/site-actions.njk`: LinkedIn, email, language toggle), and a strip of case-study cards along the bottom (`_includes/home-showcase.njk` + `js/home-showcase.js`). One card is open at a time: it grows, plays a short clip, and its summary and skill tags appear beside it. Card data is the `cards:` list in the frontmatter of `pages/index.njk` and `pages/zh/index.njk` (keep the two in step). The clips live in `images/showcase/` and are made in `../../portfolio-hero-motion-cards/` — read its `HANDOFF.md` before changing one. After replacing a clip, raise its `?v=` number in both homepage files. The koala stands right of centre on desktop (placement is in `init()` in `js/home.js`); the intro's `max-width` in `home.css` is worked out from the same numbers, so change the two together. The last intro sentence is hidden on short screens (`home.css`; the shorter Chinese one comes back earlier, in `i18n.css`).
 - `/viscovery/` — Full case study (personas, before/after IA slider, task-manager video)
 - `/hangie/` — Full case study (matching-engine trilogy diagrams; operator V1/V2 and AML flow removed from the page 2026-11-24, images kept in `images/hangie/` for the planned pricing-story rewrite; gallery section commented out pending screens)
 - `/ics/` — Full case study (twin-layer architecture, three theme showcases, token pipeline)
 - `/accupass/` — Full case study (rebranding process, design application, UX research)
 
-### Languages (added 2026-11-25, not deployed yet)
+### Languages (added 2026-11-25, deployed 2026-12-08)
 - English pages stay at `/x/`. Traditional Chinese pages live in `src/pages/zh/` and publish to `/zh/x/`. `src/pages/zh/zh.json` sets `lang: zh` for the whole folder.
-- A page that exists in both languages sets `altHref` (the other language's URL) in its frontmatter. That one field turns on the nav toggle, the `hreflang` links, and the redirect below. A page without `altHref` gets none of them.
+- A page that exists in both languages sets `altHref` (the other language's URL) in its frontmatter. That one field turns on the language toggle (in `site-actions.njk`), the `hreflang` links, and the redirect below. A page without `altHref` gets none of them.
 - `_includes/lang-head.njk` (included by `base.njk` and `home.njk`): hreflang links, Chinese fonts (Noto Sans TC / Noto Serif TC), and the script that sends a first-time visitor on an English page to the Chinese one when `navigator.language` starts with `zh`. Clicking a toggle stores the choice in `localStorage.lang`, and that choice wins from then on. Chinese URLs never redirect.
-- `css/i18n.css`: the toggle styles plus all Chinese typography, scoped to `html[lang="zh-Hant"]`. Chinese sizes and leading are set here, not in `shared.css`.
+- `css/i18n.css`: all Chinese typography, scoped to `html[lang="zh-Hant"]`. Chinese sizes and leading are set here, not in `shared.css`. Its `h1` rules skip `h1.site-name` (the name on the homepage, Latin in both languages), which keeps the size set in `home.css`. The language toggle is styled in `actions.css`.
 - Chinese copy comes from the `zh` column of the review pages in `../spec/case-studies/review/*.html`. Write Chinese pages from that master, not by translating the English page.
-- Chinese pages so far: home, Hangie, ICS, Viscovery. Accupass has no Chinese page yet (its Chinese draft is unreviewed), so Chinese pages link to the English `/accupass/`.
+- Every case study has a Chinese page: home, YN, Viscovery, Hangie, ICS, Accupass (`/zh/accupass/`, added 2026-12-08). Both Accupass pages were rewritten from the review master that day. Cut from the old English page: My Role, Challenge A, the UX Research section, Reusable Design Asset, and Reflection. The two Challenge A photos and the journey map are still in `images/accupass/` but no longer used.
 - Text inside images is English in both languages.
+- YN (added 2026-12-07/08, both languages): `src/pages/yn.njk` (`/yn/`) and `src/pages/zh/yn.njk` (`/zh/yn/`), sharing `css/yn.css`. Its diagrams are HTML/CSS (`.fig` blocks in the page), not image files, so their text lives in the njk; the two pages have the same structure and markup, so a change to one usually needs the same change in the other. Product screenshots are in `images/yn/`. Both homepage cards link to it. English copy is the `en` column of `../spec/case-studies/review/yn.html`, written fresh from the Chinese master.
+  - Figure captions go below the figure in `<p class="caption">`, the same as the other pages. Don't put a title inside the figure panel.
+  - `js/lightbox.js` (loaded by a `<script defer>` at the end of both YN pages; styles in `css/yn.css`): any block with `data-zoom` opens the image inside it at full size. To use it on another page, load the script there and move the light box styles into `shared.css`.
+- Project nav at the bottom of each case study runs in a loop: YN → Viscovery → Hangie → ICS → Accupass → YN. It is set by `prev*`/`next*` in each page's frontmatter, so a new case study means editing its two neighbours as well.
+
+### Rules for inner-page changes (Choonie, 2026-12-08)
+- A change to an inner page is checked against every case study, not just the one being edited. If it touches layout, apply it to all of them, in the shared file (`shared.css`, `i18n.css`, a shared include) rather than a per-page override. Example: the title-to-hero gap was fixed once in `shared.css` (`.hero-title` no longer has a min-height) instead of per page.
+- Chinese pages use Chinese sub-headings. "My Role" is 「我的角色」 and "Team & Role" is 「團隊與角色」 on every Chinese page and in the `hz` column of the review masters. The result headings were translated the same day with wording Choonie approved (商業成果、營運效率、設計流程改善、系統穩定度、跨領域溝通、零設定啟用新專案、專注在創意、設計到程式的準確度). Proper terms stay in English: Foundation Layer, Creative Layer, Design Tokens Pipeline, Single Source of Truth, product names, job titles.
+- Accupass (decided 2026-12-08): the team is three designers, the "Reflection" section is not published in either language, and the three sub-headings under Design Application carry no quoted tagline. The page title is just "Leading a Rebrand at Taiwan's Largest Event Platform" / 「在台灣最大活動平台主導品牌重塑」.
+- Hangie research section (2026-12-08): it describes the research method, not the tools. The four step headings and the intro name no AI tools, and the figure is `_includes/hangie-research-fig.njk` (HTML + inline SVG, styled by `.rf` in `css/hangie.css`, labels switch on `lang`, vertical layout below 620px of figure width). It replaces `images/hangie/ai-workflow.webp`, which is no longer used. Don't bring tool names or logos back.
+- "Reflection: What I'd Do Differently" sections: YN, Accupass and ICS have none (decided 2026-12-08); Viscovery and Hangie keep theirs. The cut text stays in the review masters with status `cut`. Don't add one back without asking.
 
 ### Pending Work
-- Chinese page for Accupass; new YN page in both languages
 - About page
 - Hangie gallery screens (placeholders preserved in commented-out block in `hangie.njk`)
-- Homepage presentation upgrade (text rows → visual cards) — under review 2026-08
 - Convert `images/viscovery/task_manager.mov` to `.mp4`/`.webm` for cross-browser autoplay reliability
+
+## Local dev server: run only one
+Every `npx @11ty/eleventy --serve` watches `src/` and writes to the same `_site/`. Several running at once (for example one per Claude session) rebuild at the same moment, fail with `EPERM` on files the others hold, and leave images missing from `_site/` (404 on localhost; the source is untouched). Check for one already running before starting another. If images go missing locally, stop the extra servers and run `npx @11ty/eleventy` once.
 
 ## Dev Commands
 ```bash

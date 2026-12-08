@@ -8,6 +8,7 @@ cards:
     title: Building UX AI Agents
     summary: An AI agent that walks through the product the way a real user would, and spots the UX problems.
     tags: [Agent, Harness, UX]
+    href: /yn/
     img: /images/yn/hero.webp
     focusVideo: /images/showcase/yn.mp4
     focusPoster: /images/showcase/yn-poster.webp
@@ -17,68 +18,44 @@ cards:
     tags: [0 to 1, B2B SaaS, Personas]
     href: /viscovery/
     img: /images/viscovery/hero.webp
-    focusVideo: /images/showcase/viscovery.mp4
-    focusPoster: /images/showcase/viscovery-poster.webp
+    focusVideo: /images/showcase/viscovery.mp4?v=3
+    focusPoster: /images/showcase/viscovery-poster.webp?v=3
   - name: Hangie
     title: Web3 Energy Rental Platform
     summary: Built an energy rental platform on TRON from zero, then fixed a hidden flaw in its matching engine after soft launch.
     tags: [Product Owner, Web3, Logic Flow]
     href: /hangie/
     img: /images/hangie/hero.webp
-    focusVideo: /images/showcase/hangie.mp4
-    focusPoster: /images/showcase/hangie-poster.webp
+    focusVideo: /images/showcase/hangie.mp4?v=3
+    focusPoster: /images/showcase/hangie-poster.webp?v=3
   - name: ICS
     title: Multi-Brand Design System
     summary: "Proposed and led the company's first design system: a twin-layer architecture tied to code by design tokens."
     tags: [Design System, Design Tokens, Multi-Brand]
     href: /ics/
     img: /images/ics/hero.webp
-    focusVideo: /images/showcase/ics.mp4
-    focusPoster: /images/showcase/ics-poster.webp
+    focusVideo: /images/showcase/ics.mp4?v=4
+    focusPoster: /images/showcase/ics-poster.webp?v=4
   - name: Accupass
     title: Event Platform Redesign
-    summary: Led four designers through a rebrand of Taiwan's largest event platform, defining its brand persona in four weeks.
+    summary: Led three designers through a rebrand of Taiwan's largest event platform, defining its brand persona in four weeks.
     tags: [Design Lead, Rebranding, Research]
     href: /accupass/
     img: /images/accupass/hero.webp
-    focusVideo: /images/showcase/accupass.mp4
-    focusPoster: /images/showcase/accupass-poster.webp
+    focusVideo: /images/showcase/accupass.mp4?v=3
+    focusPoster: /images/showcase/accupass-poster.webp?v=3
 ---
 <div class="frame"></div>
 <div class="hero-text">
-    <h1>Choonie Chang</h1>
-    {# Intro under the name: typed out on first load, then the tags swipe in (js/home-showcase.js). #}
+    <h1 class="site-name">Choonie Chang</h1>
+    {# Intro under the name: role, then two sentences, typed out one after another on first load (js/home-showcase.js).
+       The last sentence is hidden on short or narrow screens (css/home.css). #}
     <div class="hero-intro">
-        <p class="hero-intro-lead" data-type>Senior Product Designer · Building UX AI agents · Web3 &amp; B2B</p>
-        <p class="hero-intro-more" data-type>Different industries, same approach: learn the domain, find the structural problem, build the system.</p>
-        <ul class="skill-tags">
-            <li class="skill-tag" style="--t: 0"><span class="term-bg"></span><span class="term-text">Problem Finder</span></li>
-            <li class="skill-tag" style="--t: 1"><span class="term-bg"></span><span class="term-text">Fast Learner</span></li>
-            <li class="skill-tag" style="--t: 2"><span class="term-bg"></span><span class="term-text">Systems Thinker</span></li>
-            <li class="skill-tag" style="--t: 3"><span class="term-bg"></span><span class="term-text">Visual Communicator</span></li>
-        </ul>
+        <p class="hero-intro-lead" data-type>Product Designer</p>
+        <p class="hero-intro-more" data-type>I untangle complex information and think in systems to solve problems.</p>
+        <p class="hero-intro-more hero-intro-now" data-type>Currently building a UX AI agent that audits products the way a real person would, and bringing AI into the design workflow.</p>
     </div>
 </div>
 {% include "home-showcase.njk" %}
-<div class="link-list">
-    <ul>
-        <li class="work-item" onclick="window.open('https://www.linkedin.com/in/yuhuaichang/', '_blank')">
-            <div>
-                <div class="title">Linkedin</div>
-            </div>
-            <span class="arrow">&rarr;</span>
-        </li>
-        <li class="work-item" onclick="window.location.href='mailto:lenezgrand@gmail.com'">
-            <div>
-                <div class="title">Say Hi</div>
-            </div>
-            <span class="arrow">&rarr;</span>
-        </li>
-    </ul>
-</div>
-<div class="lang-switch">
-    <div class="work-item" data-href="/zh/" data-lang="zh">
-        <div class="title" lang="zh-Hant">中文</div>
-    </div>
-</div>
+{% include "site-actions.njk" %}
 <canvas id="particleCanvas"></canvas>

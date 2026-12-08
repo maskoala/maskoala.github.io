@@ -229,19 +229,27 @@ function init(imgUrl) {
     img.src = imgUrl;
 
     img.onload = function() {
-        let tempWidth = img.width;
-        let tempHeight = img.height;
         const isMobile = window.innerWidth <= 768;
-        const maxDim = isMobile ? 300 : 1200;
-        if (tempWidth > maxDim || tempHeight > maxDim) {
-            const ratio = Math.min(maxDim / tempWidth, maxDim / tempHeight);
-            tempWidth = Math.floor(tempWidth * ratio);
-            tempHeight = Math.floor(tempHeight * ratio);
+        let tempWidth, tempHeight, startX, startY;
+        if (isMobile) {
+            // Phone: centred, in the gap between the intro and the cards.
+            const ratio = Math.min(1, 300 / img.width, 300 / img.height);
+            tempWidth = Math.floor(img.width * ratio);
+            tempHeight = Math.floor(img.height * ratio);
+            startX = Math.floor((canvas.width - tempWidth) / 2);
+            startY = Math.floor(canvas.height * 0.38 - tempHeight / 2);
+        } else {
+            // Desktop: the koala stands right of centre, clear of the name and intro on the left.
+            // The picture is 83% of the window height (never under 760px, so it keeps its detail on
+            // short screens, where the top of the flowers runs off the edge instead). Its bottom, where
+            // the body is cut off, sits at 85% of the height, behind the row of cards.
+            // The drawn part is centred at 54% of the picture's width; that point goes to 68% of the window.
+            // css/home.css (.hero-intro max-width) uses the same numbers to stay clear of the koala.
+            tempHeight = Math.round(Math.min(1200, Math.max(760, canvas.height * 0.83)));
+            tempWidth = Math.round(tempHeight * img.width / img.height);
+            startX = Math.round(canvas.width * 0.68 - tempWidth * 0.54);
+            startY = Math.round(canvas.height * 0.85 - tempHeight);
         }
-        const startX = Math.floor((canvas.width - tempWidth) / 2);
-        const startY = isMobile
-            ? Math.floor(canvas.height * 0.38 - tempHeight / 2)
-            : Math.floor(canvas.height - tempHeight);
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         ctx.drawImage(img, startX, startY, tempWidth, tempHeight);

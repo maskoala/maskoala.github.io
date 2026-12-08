@@ -1,0 +1,805 @@
+/* ── YN：UX AI Agent ──
+   這一頁的插圖是 HTML 畫的，不是圖片，文字可以直接在 njk 裡改。
+   風格跟首圖一致：白底、細灰線、橘色（#f04714）只用在重點。 */
+
+/* ── Hero ── */
+.hero-image-container {
+    background: #eef0f2;
+}
+.hero-image-container img {
+    width: 100%;
+    height: 100%;
+    top: 0;
+    border-radius: 0;
+    box-shadow: none;
+    object-fit: cover;
+    transform: translateX(-50%);
+}
+
+/* ── 內文裡的編號清單 ── */
+.body-text ol {
+    padding-left: 1.4em;
+}
+.body-text ol li + li,
+.body-text ul li + li {
+    margin-top: 6px;
+}
+
+/* ── 插圖共用 ── */
+.fig {
+    --ink: #111;
+    --muted: #6f6f6f;
+    --line: #dcdcdc;
+    --soft: #f4f4f4;
+    --accent: #f04714;
+    --ok: #16915a;
+    background: #fff;
+    border: 1px solid #e4e4e4;
+    border-radius: 8px;
+    padding: 40px;
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+}
+.fig p,
+.fig ol,
+.fig ul,
+.fig dl,
+.fig figure {
+    margin: 0;
+    padding: 0;
+}
+.fig ol,
+.fig ul {
+    list-style: none;
+}
+.fig strong {
+    font-weight: 700;
+}
+.fig-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+/* 箭頭：一條線加一個箭頭尖 */
+.arr {
+    position: relative;
+    flex: 0 0 28px;
+    align-self: center;
+    height: 1.5px;
+    background: #8a8a8a;
+}
+.arr::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid #8a8a8a;
+    border-right: 1.5px solid #8a8a8a;
+    transform: translate(0, -50%) rotate(45deg);
+}
+.arr--left::after {
+    right: auto;
+    left: 0;
+    transform: translate(0, -50%) rotate(-135deg);
+}
+
+/* 節點 */
+.node {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 14px 16px;
+    background: #fff;
+    border: 1.5px solid #8a8a8a;
+    border-radius: 6px;
+}
+.node strong {
+    font-size: 17px;
+    line-height: 1.4;
+}
+.node-who {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+}
+.node-desc {
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+}
+.node--me {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.node--me .node-who,
+.node--me .node-desc {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── 圖：用加小字解決問題（兩個例子，各一組前後對照）── */
+.st-case + .st-case {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+}
+.st-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 18px !important;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+.st-head .fig-badge {
+    margin-top: 1px;
+}
+.st-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: start;
+}
+.st-shot figcaption {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--muted);
+}
+.st-shot--after figcaption {
+    color: var(--accent);
+}
+.st-shot img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.st-shot--after img {
+    border-color: var(--accent);
+}
+
+/* ── 圖：資料優先級 ── */
+.ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: 680px;
+    margin: 0 auto !important;
+}
+.ladder-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+}
+.ladder-row div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.ladder-row strong {
+    font-size: 16px;
+}
+.ladder-row span:not(.ladder-n) {
+    font-size: 13px;
+    color: var(--muted);
+}
+.ladder-n {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 1.5px solid var(--ink);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    flex-shrink: 0;
+}
+.ladder-row--top {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.ladder-row--top .ladder-n {
+    border-color: #fff;
+}
+.ladder-row--top span:not(.ladder-n) {
+    color: rgba(255, 255, 255, 0.7);
+}
+.ladder-row:nth-child(2) { margin-left: 24px; }
+.ladder-row:nth-child(3) { margin-left: 48px; }
+.ladder-row:nth-child(4) { margin-left: 72px; }
+
+/* ── 圖：工作流程 ──
+   第一列是六個步驟，第二列是兩條「沒通過」的回頭線，從內部審查拉回做那張卡的角色。 */
+.flow {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 20px minmax(0, 1fr) 20px minmax(0, 1fr) 48px
+        minmax(0, 1fr) 20px minmax(0, 1fr) 48px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    column-gap: 8px;
+}
+.flow > * {
+    grid-row: 1;
+}
+.flow > .arr {
+    width: 100%;
+}
+.node--check {
+    background: var(--soft);
+    border-style: dashed;
+}
+.node--done {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
+}
+.node--done .node-who,
+.node--done .node-desc {
+    color: rgba(255, 255, 255, 0.7);
+}
+.arr--pass i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    color: var(--muted);
+    white-space: nowrap;
+}
+/* 回頭線：橫跨「做事的節點 → 箭頭 → 審查節點」三欄，兩端各落在節點的正中間 */
+.flow-back {
+    grid-row: 2;
+    position: relative;
+    margin: 0 calc((100% - 36px) / 4);
+    padding-top: 22px;
+}
+.flow-back--1 { grid-column: 3 / 6; }
+.flow-back--2 { grid-column: 7 / 10; }
+.flow-back::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 22px;
+    border: 1.5px solid var(--accent);
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+}
+.flow-back::after {
+    content: '';
+    position: absolute;
+    left: -3.5px;
+    top: 1px;
+    width: 7px;
+    height: 7px;
+    border-top: 1.5px solid var(--accent);
+    border-left: 1.5px solid var(--accent);
+    transform: rotate(45deg);
+}
+/* 說明字比回頭線寬，所以不換行，以回頭線的中點置中 */
+.flow-back span {
+    display: inline-block;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--accent);
+}
+
+/* ── 圖：眼和手 ── */
+.loop {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+.loop .node--end {
+    flex: 0 0 22%;
+    justify-content: center;
+    padding: 20px;
+}
+.loop-mid {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.lane {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.lane .arr {
+    flex: 1 1 28px;
+}
+.lane-chip {
+    flex: 0 0 62%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--line);
+    border-radius: 6px;
+    background: var(--soft);
+}
+.lane-chip div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+.lane-chip strong {
+    font-size: 16px;
+}
+.lane-chip div span {
+    font-size: 13px;
+    color: var(--muted);
+}
+.lane-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+/* 英文頁的「Eyes」「Hands」比一個中文字寬，改成膠囊形 */
+.lane-tag--word {
+    width: auto;
+    min-width: 64px;
+    padding: 0 12px;
+    border-radius: 999px;
+    font-size: 13px;
+}
+
+/* ── 圖：互動式報告 ── */
+.review-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 40px;
+    align-items: start;
+}
+.review-shot {
+    position: relative;
+}
+.review-shot img {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+}
+.review-shot .fig-badge {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 4px rgba(240, 71, 20, 0.25);
+}
+.callouts {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding-top: 8px;
+}
+.callouts li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+.callouts strong {
+    display: block;
+    font-size: 17px;
+    line-height: 1.4;
+}
+.callouts p {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--muted);
+}
+.callouts-note {
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+}
+.callouts .callouts-note p {
+    margin-top: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+/* ── 圖：一條規則怎麼來的 ──
+   三張卡各有一個頁籤：上面圓角、下面直角，貼在卡片邊框上。顏色用 --c 帶。 */
+.rule-flow {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+}
+.rule-step {
+    --c: #8a8a8a;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+.rule-step--mod {
+    --c: var(--accent);
+    flex-grow: 1.35;
+}
+.rule-step--saved {
+    --c: var(--ok);
+}
+.rule-tab {
+    padding: 5px 14px 4px;
+    border: 1.5px solid var(--c);
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    color: var(--c);
+    background: #fff;
+}
+.rule-body {
+    flex: 1 1 auto;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px 20px 20px;
+    border: 1.5px solid var(--c);
+    border-radius: 0 6px 6px 6px;
+}
+.rule-flow > .arr {
+    margin-top: 30px;
+}
+.rule-main {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+/* 第三張卡：校準過後的提案，兩點各一行，編號用卡片的顏色 */
+.rule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    counter-reset: rule;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.55;
+}
+.rule-list li {
+    display: grid;
+    grid-template-columns: 1.4em minmax(0, 1fr);
+    counter-increment: rule;
+}
+.rule-list li::before {
+    content: counter(rule) ".";
+    color: var(--c);
+}
+.rule-body dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 14px;
+    margin-top: 2px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    font-size: 14px;
+}
+.rule-body dt {
+    font-weight: 700;
+    white-space: nowrap;
+}
+.rule-body dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ── 圖：連拍 ── */
+.burst-img {
+    display: block;
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+}
+.burst-times {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    margin-top: 14px !important;
+}
+.burst-times li {
+    display: flex;
+    flex-direction: column;
+    padding-left: 2px;
+}
+.burst-times strong {
+    font-size: 15px;
+}
+.burst-times span {
+    font-size: 13px;
+    color: var(--muted);
+}
+.burst-bar {
+    display: grid;
+    grid-template-columns: 1fr 4fr 1fr;
+    margin-top: 14px;
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 30px;
+}
+.burst-bar-pre {
+    background: #e2e2e2;
+}
+.burst-bar-on {
+    background: var(--accent);
+    color: #fff;
+}
+.burst-bar-late {
+    background: var(--ink);
+    color: #fff;
+}
+
+/* ── 成果數字 ── */
+.stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-top: 1px solid #cfcfcf;
+    border-bottom: 1px solid #cfcfcf;
+}
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 20px 0 22px;
+}
+.stat + .stat {
+    padding-left: 24px;
+    border-left: 1px solid #cfcfcf;
+}
+.stat strong {
+    font-family: 'Old Standard TT', serif;
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+.stat span {
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-size: 14px;
+    color: #555;
+}
+.stat--accent strong {
+    color: #f04714;
+}
+
+/* ── 截圖 light box（js/lightbox.js）──
+   有 data-zoom 的區塊可以點開，裡面那張圖用原始大小顯示，太長就在框內捲動。 */
+[data-zoom] {
+    position: relative;
+    cursor: zoom-in;
+}
+[data-zoom]:focus-visible {
+    outline: 2px solid #f04714;
+    outline-offset: 4px;
+}
+.zoom-hint {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(17, 17, 17, 0.78);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    pointer-events: none;
+}
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    background: rgba(17, 17, 17, 0.88);
+    overflow: auto;
+    overscroll-behavior: contain;
+    cursor: zoom-out;
+}
+.lightbox.is-open {
+    display: block;
+}
+.lightbox-inner {
+    display: flex;
+    justify-content: center;
+    min-height: 100%;
+    padding: 56px 4vw;
+    box-sizing: border-box;
+}
+.lightbox-inner img {
+    display: block;
+    align-self: center;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+.lightbox-close {
+    position: fixed;
+    top: 14px;
+    right: 18px;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ── 窄螢幕 ── */
+@media (max-width: 1000px) {
+    /* 流程圖改直排：回頭線收起來，改成審查節點下面的一行字 */
+    .flow {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: none;
+        row-gap: 0;
+    }
+    .flow > * {
+        grid-row: auto;
+        grid-column: auto;
+    }
+    .flow > .arr {
+        width: 24px;
+        justify-self: center;
+        transform: rotate(90deg);
+        margin: 14px 0;
+    }
+    .arr--pass i {
+        display: none;
+    }
+    .flow-back {
+        margin: 6px 0 0;
+        padding-top: 0;
+    }
+    .flow-back::before,
+    .flow-back::after {
+        display: none;
+    }
+    .flow-back span {
+        left: 0;
+        transform: none;
+        white-space: normal;
+        margin-top: 0;
+    }
+    .flow-back span::before {
+        content: '↺';
+        margin-right: 6px;
+    }
+}
+
+@media (max-width: 768px) {
+    .fig {
+        padding: 20px 16px 24px;
+    }
+    .review-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+    .st-pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .st-head {
+        font-size: 15px;
+    }
+    .ladder-row:nth-child(n) {
+        margin-left: 0;
+    }
+    .loop,
+    .rule-flow {
+        flex-direction: column;
+    }
+    .rule-flow > .arr {
+        flex: 0 0 auto;
+        width: 24px;
+        transform: rotate(90deg);
+        margin: 8px 0;
+    }
+    .loop .node--end {
+        flex: 0 0 auto;
+    }
+    /* 直排時左右箭頭沒有意義，改成上下箭頭：畫面往下傳給體驗者，操作往上送回工作電腦 */
+    .lane {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 4px;
+    }
+    .lane .arr {
+        display: none;
+    }
+    .lane::before {
+        content: '↓';
+        text-align: center;
+        font-size: 18px;
+        line-height: 1;
+        color: #8a8a8a;
+    }
+    .lane--back::before {
+        content: '↑';
+    }
+    .lane-chip {
+        flex: 0 0 auto;
+    }
+    .burst-times {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 10px;
+    }
+    .burst-bar {
+        font-size: 11px;
+    }
+    .stat-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stat:nth-child(3) {
+        padding-left: 0;
+        border-left: 0;
+        border-top: 1px solid #cfcfcf;
+    }
+    .stat:nth-child(4) {
+        border-top: 1px solid #cfcfcf;
+    }
+    .stat strong {
+        font-size: 40px;
+    }
+    .zoom-hint {
+        right: 8px;
+        bottom: 8px;
+    }
+}

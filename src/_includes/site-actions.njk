@@ -1,0 +1,33 @@
+{#- Site actions: home, LinkedIn, email, language toggle. One row of round controls.
+    Used by index.njk and zh/index.njk (top-right corner of the homepage) and by nav.njk (right side of the inner-page nav).
+      showHome   set to true before including to add the home button (inner pages; the homepage leaves it out)
+      lang       "zh" on Chinese pages
+      altHref    the same page in the other language; without it there is no toggle (e.g. Accupass has no Chinese page)
+    The toggle shows both languages: the current one is a plain label, the other one is the link.
+    Look: css/actions.css · position: css/home.css (§ Site actions) and css/shared.css (§ Nav).
+    Clicks on [data-lang] are remembered by _includes/lang-head.njk. -#}
+<div class="site-actions">
+    {%- if showHome %}
+    <a class="icon-btn" href="{% if lang == 'zh' %}/zh/{% else %}/{% endif %}" aria-label="{% if lang == 'zh' %}首頁{% else %}Home{% endif %}">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 1.9 11.3a.85.85 0 0 0 .55 1.5H4.6V20a1.2 1.2 0 0 0 1.2 1.2h4V15h4.4v6.2h4a1.2 1.2 0 0 0 1.2-1.2v-7.2h2.15a.85.85 0 0 0 .55-1.5z"/></svg>
+    </a>
+    {%- endif %}
+    <a class="icon-btn" href="https://www.linkedin.com/in/yuhuaichang/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+    </a>
+    <a class="icon-btn" href="mailto:lenezgrand@gmail.com" aria-label="{% if lang == 'zh' %}寄信給我{% else %}Email me{% endif %}">
+        {#- same drawing as images/envelope.svg -#}
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 12" aria-hidden="true"><path d="M1.5 0H14.5C15.3438 0 16 0.6875 16 1.5C16 1.96875 15.7812 2.40625 15.4062 2.6875L8.90625 7.5625C8.375 7.96875 7.625 7.96875 7.09375 7.5625L0.59375 2.6875C0.21875 2.40625 0 1.96875 0 1.5C0 0.6875 0.6875 0 1.5 0ZM0 4.125L6.1875 8.78125C7.28125 9.5625 8.75 9.5625 9.8125 8.78125L16 4.125V10C16 11.0938 15.0938 12 14 12H2C0.90625 12 0 11.0938 0 10V4.125Z"/></svg>
+    </a>
+    {%- if altHref %}
+    <div class="lang-toggle" role="group" aria-label="{% if lang == 'zh' %}語言{% else %}Language{% endif %}">
+        {%- if lang == 'zh' %}
+        <span class="lang-opt is-on" lang="zh-Hant" aria-current="true" aria-label="中文">中</span>
+        <a class="lang-opt" href="{{ altHref }}" data-lang="en" lang="en" aria-label="English">EN</a>
+        {%- else %}
+        <a class="lang-opt" href="{{ altHref }}" data-lang="zh" lang="zh-Hant" aria-label="中文">中</a>
+        <span class="lang-opt is-on" lang="en" aria-current="true" aria-label="English">EN</span>
+        {%- endif %}
+    </div>
+    {%- endif %}
+</div>

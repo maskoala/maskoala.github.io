@@ -40,7 +40,7 @@
 
         var href = link.getAttribute('href') || link.getAttribute('data-href');
         if (!href || href === '#' || href.startsWith('http')) return;
-        if (href.startsWith('mailto:')) { window.location.href = href; return; }
+        if (href.startsWith('mailto:')) { if (!link.hasAttribute('href')) window.location.href = href; return; }   // an <a> opens it by itself
         if (href === window.location.pathname) return;
 
         e.preventDefault();

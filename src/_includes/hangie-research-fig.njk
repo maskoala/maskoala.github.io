@@ -1,0 +1,95 @@
+{#- Hangie research figure, shared by pages/hangie.njk and pages/zh/hangie.njk (styles: css/hangie.css, ".rf").
+    Redrawn 2026-12-08 from images/hangie/ai-workflow.webp: same layout, hand-drawn arrows and handwritten notes,
+    but each tile now shows what the step looks at, not which AI tool was used. The handwritten notes stay in
+    English in both languages (they are on-chain terms). Arrow coordinates are in the original's 1200 x 400 units. -#}
+{%- if lang == 'zh' -%}
+    {%- set rf = {
+        label: "研究的四個步驟：市場掃描、拆解機制、實際操作、規格規劃",
+        t1: "市場", b1: "初步市場掃描",
+        t2: "競品的公式", b2: "拆解機制",
+        t3: "波場鏈 TRON", b3: "實際操作",
+        t4: "產品規格", b4: "規格規劃"
+    } -%}
+{%- else -%}
+    {%- set rf = {
+        label: "The four research steps: market scan, mechanism deep dive, hands-on operation, spec planning",
+        t1: "The Market", b1: "Initial Market Scan",
+        t2: "Competitor Formulas", b2: "Deep dive into mechanism",
+        t3: "TRON Network", b3: "Hands-on operation",
+        t4: "Product Spec", b4: "Spec Planning"
+    } -%}
+{%- endif -%}
+{%- set star -%}<svg class="rf-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c.6 4.6 3.4 7.4 8 8-4.6.6-7.4 3.4-8 8-.6-4.6-3.4-7.4-8-8 4.6-.6 7.4-3.4 8-8z"/></svg>{%- endset -%}
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+<div class="rf" role="group" aria-label="{{ rf.label }}">
+<div class="rf-panel">
+    <div class="rf-row">
+
+        <div class="rf-node">
+            <span class="rf-top">{{ rf.t1 }}</span>
+            <div class="rf-tile rf-tile--scan">
+                <svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="48" cy="48" r="21"/><path d="M64 64l17 17M39 56v-6M48 56V40M57 56v-11"/></svg>
+            </div>
+            <span class="rf-bottom">{{ star | safe }}{{ rf.b1 }}</span>
+        </div>
+
+        <svg class="rf-arrow" viewBox="0 0 161 108" aria-hidden="true">
+            <path d="M21 54h113M122 42l13 12-13 12"/>
+        </svg>
+        <div class="rf-arrow-m" aria-hidden="true">
+            <svg viewBox="0 0 20 40"><path d="M10 2v34M3 29l7 8 7-8"/></svg>
+        </div>
+
+        <div class="rf-node">
+            <span class="rf-top">{{ rf.t2 }}</span>
+            <div class="rf-tile rf-tile--formula">
+                <svg viewBox="0 0 108 108" aria-hidden="true"><circle cx="37" cy="38" r="10"/><circle cx="71" cy="70" r="10"/><path d="M75 30L33 78"/></svg>
+            </div>
+            <span class="rf-bottom">{{ star | safe }}{{ rf.b2 }}</span>
+        </div>
+
+        <svg class="rf-arrow" viewBox="0 0 158 108" aria-hidden="true">
+            <path d="M20 54c18 4 30 26 46 25 22-1 18-50 42-51 16 0 30 14 39 24M131 50l17 3 1-17"/>
+            <text x="103" y="14" transform="rotate(-3 103 14)">rent-rate</text>
+            <text x="58" y="102" transform="rotate(-14 58 102)">APR?</text>
+        </svg>
+        <div class="rf-arrow-m" aria-hidden="true">
+            <svg viewBox="0 0 20 40"><path d="M10 2v34M3 29l7 8 7-8"/></svg>
+            <span>rent-rate, APR?</span>
+        </div>
+
+        <div class="rf-node">
+            <span class="rf-top">{{ rf.t3 }}</span>
+            <div class="rf-tile rf-tile--tron">
+                <img src="/images/hangie/tron-tile.webp" alt="TRON" width="216" height="216">
+            </div>
+            <span class="rf-bottom">{{ star | safe }}{{ rf.b3 }}</span>
+        </div>
+
+        <svg class="rf-arrow" viewBox="0 0 211 108" aria-hidden="true">
+            <path d="M24 49c6-19 20-32 33-32 27 0 23 75 65 75 36 0 38-42 71-45M180 37l14 9-11 13"/>
+            <text x="55" y="5" transform="rotate(5 55 5)">Staking</text>
+            <text x="148" y="46" transform="rotate(-24 148 46)">reclaiming</text>
+            <text x="86" y="108" transform="rotate(30 86 108)">delegating</text>
+        </svg>
+        <div class="rf-arrow-m" aria-hidden="true">
+            <svg viewBox="0 0 20 40"><path d="M10 2v34M3 29l7 8 7-8"/></svg>
+            <span>staking, delegating, reclaiming</span>
+        </div>
+
+        <div class="rf-node rf-node--pair">
+            <span class="rf-top">{{ rf.t4 }}</span>
+            <div class="rf-pair">
+                <div class="rf-tile rf-tile--draft">
+                    <svg viewBox="0 0 108 108" aria-hidden="true"><path d="M50 36h36M50 54h36M50 72h24"/></svg>
+                </div>
+                <div class="rf-tile rf-tile--checked">
+                    <svg viewBox="0 0 108 108" aria-hidden="true"><path d="M28 36h52M28 54h30M28 72h20M60 68l9 9 16-19"/></svg>
+                </div>
+            </div>
+            <span class="rf-bottom">{{ star | safe }}{{ rf.b4 }}</span>
+        </div>
+
+    </div>
+</div>
+</div>

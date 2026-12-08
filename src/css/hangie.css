@@ -127,3 +127,174 @@
         margin-bottom: 48px;
     }
 }
+
+/* ── Research figure (_includes/hangie-research-fig.njk) ──
+   Laid out on the original image's 1200 x 400 grid: --u is one unit of that grid,
+   so the whole figure scales with its own width. Below 620px it turns into a vertical list. */
+.rf {
+    container-type: inline-size;
+}
+.rf-panel {
+    --u: calc(100cqw / 1200);
+    aspect-ratio: 3 / 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(#1f1f1f, #010101);
+    color: #fff;
+    font-family: 'DM Sans', 'Noto Sans TC', sans-serif;
+    font-weight: 500;
+    overflow: hidden;
+}
+.rf-row {
+    display: grid;
+    grid-template-columns:
+        calc(108 * var(--u)) calc(161 * var(--u))
+        calc(108 * var(--u)) calc(158 * var(--u))
+        calc(108 * var(--u)) calc(211 * var(--u))
+        calc(185 * var(--u));
+    align-items: center;
+}
+.rf-node {
+    position: relative;
+    height: calc(108 * var(--u));
+}
+.rf-top,
+.rf-bottom {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    font-size: max(11px, calc(16 * var(--u)));
+    line-height: 1;
+}
+.rf-top { bottom: calc(100% + 46 * var(--u)); }
+.rf-bottom {
+    top: calc(100% + 46 * var(--u));
+    display: flex;
+    align-items: center;
+    gap: 0.6em;
+}
+.rf-star {
+    width: 0.8em;
+    height: 0.8em;
+    fill: currentColor;
+    flex: none;
+}
+.rf-tile {
+    width: calc(108 * var(--u));
+    height: calc(108 * var(--u));
+    border-radius: calc(22 * var(--u));
+    overflow: hidden;
+}
+.rf-tile svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.rf-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+.rf-tile--scan    { background: #000; }
+.rf-tile--scan svg { stroke: #2bbccb; }
+.rf-tile--formula { background: #c8f558; }
+.rf-tile--formula svg { stroke: #111; stroke-width: 7; }
+.rf-tile--draft   { background: #fff; }
+.rf-tile--draft svg { stroke: #111; }
+.rf-tile--checked { background: #2bbccb; }
+.rf-tile--checked svg { stroke: #062a2f; }
+
+/* Two overlapping tiles: two drafts of the spec, checked against each other. */
+.rf-pair {
+    position: relative;
+    height: 100%;
+}
+.rf-pair .rf-tile { position: absolute; }
+.rf-pair .rf-tile--draft   { left: calc(77 * var(--u)); top: calc(-19 * var(--u)); }
+.rf-pair .rf-tile--checked {
+    left: 0;
+    top: calc(11 * var(--u));
+    box-shadow: calc(4 * var(--u)) calc(-2 * var(--u)) calc(22 * var(--u)) rgba(0, 0, 0, 0.35);
+}
+
+.rf-arrow {
+    display: block;
+    width: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.rf-arrow text,
+.rf-arrow-m span {
+    font-family: 'Caveat', 'Segoe Print', cursive;
+    font-weight: 700;
+}
+.rf-arrow text {
+    fill: #fff;
+    stroke: none;
+    font-size: 17px;
+    text-anchor: middle;
+}
+.rf-arrow-m { display: none; }
+
+@container (max-width: 620px) {
+    .rf-panel {
+        aspect-ratio: auto;
+        display: block;
+        padding: 28px 24px;
+    }
+    .rf-row { display: block; }
+    .rf-node {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        grid-template-rows: 1fr 1fr;
+        column-gap: 18px;
+        row-gap: 8px;
+        height: 64px;
+    }
+    .rf-top,
+    .rf-bottom {
+        position: static;
+        transform: none;
+        grid-column: 2;
+        white-space: normal;
+    }
+    .rf-top { grid-row: 1; align-self: end; font-size: 16px; }
+    .rf-bottom { grid-row: 2; align-self: start; font-size: 13px; color: #b8b8b8; }
+    .rf-node > .rf-tile,
+    .rf-pair { grid-column: 1; grid-row: 1 / 3; }
+    .rf-tile { width: 64px; height: 64px; border-radius: 14px; }
+    .rf-pair { width: 64px; height: 64px; }
+    .rf-pair .rf-tile { width: 46px; height: 46px; border-radius: 11px; }
+    .rf-pair .rf-tile--draft   { left: 18px; top: 0; }
+    .rf-pair .rf-tile--checked { left: 0; top: 18px; box-shadow: 2px -2px 10px rgba(0, 0, 0, 0.35); }
+
+    .rf-arrow { display: none; }
+    .rf-arrow-m {
+        display: grid;
+        grid-template-columns: 64px 1fr;
+        column-gap: 18px;
+        align-items: center;
+        height: 60px;
+    }
+    .rf-arrow-m svg {
+        justify-self: center;
+        height: 36px;
+        fill: none;
+        stroke: #fff;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+    .rf-arrow-m span { font-size: 19px; line-height: 1; }
+}
