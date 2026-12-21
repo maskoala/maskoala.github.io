@@ -12,11 +12,11 @@ nextHref: "/ics/"
 nextImg: "/images/ics/hero.webp"
 summary:
   product: "An energy rental and yield platform on the TRON blockchain. It cuts users’ transfer fees by up to 80% and generates on-chain yield for capital holders."
-  role: "Product Owner & Design Lead. I owned business logic, product specs, UX design, and the development process."
+  role: "Product Owner & Design Lead. Business logic, product specs, UX design, development process."
   challenge: "Two systems built from 0 to 1: yield products and energy rental. After Soft Launch, a hidden flaw in the core matching logic left users unable to earn returns."
   impact:
     - "After the fix, the matching success rate returned to nearly 100%, and small depositors earned interest as well"
-    - "After launch, 4 high-volume B2B clients switched to the platform, with daily volume reaching 1,000–3,000 transactions"
+    - "After launch, 4 high-volume B2B clients switched to the platform. Together they ran 1,000–3,000 transactions a day"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -41,11 +41,11 @@ summary:
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
         <li><a href="#" class="page-nav-item" data-target="modular-arch">Modular Architecture</a></li>
-        <li><a href="#" class="page-nav-item" data-target="system-at-scale">System at Scale</a></li>
+        <li><a href="#" class="page-nav-item" data-target="system-at-scale">System Overview</a></li>
         <li><a href="#" class="page-nav-item" data-target="end-user">End-User Experience</a></li>
-        <li><a href="#" class="page-nav-item" data-target="system-failure">System Failure</a></li>
-        <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
-        <li><a href="#" class="page-nav-item" data-target="reflection">Reflection</a></li>
+        <li><a href="#" class="page-nav-item" data-target="system-failure">Matching Failure</a></li>
+        <li><a href="#" class="page-nav-item" data-target="impact">Impact</a></li>
+        <li><a href="#" class="page-nav-item" data-target="reflection">What I'd Do Differently</a></li>
     </ul>
 </nav>
 <div class="case-main">
@@ -54,7 +54,7 @@ summary:
 <div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
-        <p class="body-text">Hangie is an energy rental and financial aggregation platform on the TRON blockchain. It cuts users' on-chain transfer fees by up to 80% and generates yield for capital holders. The core product challenge was turning abstract ideas like "energy" and "staking" into a financial product that people outside crypto can understand.</p>
+        <p class="body-text">The core product challenge was turning abstract blockchain ideas like "energy" and "staking" into a financial product that people outside crypto could understand.</p>
     </div>
     <div class="text-block">
         <p class="body-text">This domain was new to me. I compressed the research into four steps, with every step feeding the next.</p>
@@ -80,7 +80,7 @@ summary:
 
     <div class="text-block">
         <h4 class="phase-label">4. Spec Planning with Cross-Validation</h4>
-        <p class="body-text">Drafting product specs with two models in parallel exposed contradictions and stress-tested edge cases before they became production bugs.</p>
+        <p class="body-text">I drafted the product specs with two models in parallel and compared the results. That exposed contradictions and tested edge cases before they became production bugs.</p>
     </div>
 
     <div class="text-block">
@@ -114,7 +114,7 @@ summary:
 <!-- ═══ System Design at Scale ═══ -->
 <div class="section" id="system-at-scale">
     <div class="text-block">
-        <h2>System Design at Scale</h2>
+        <h2>System Overview</h2>
         <p class="body-text">Most of Hangie's system (deposits, interest calculation, redemptions) ran as platform-internal logic. Only the operations that truly needed it went on-chain.</p>
     </div>
 
@@ -138,7 +138,7 @@ summary:
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Energy Rental Matching: On-Chain at the Edge</h4>
+        <h4 class="phase-label">Energy Rental Matching: Only the Last Step Goes On-Chain</h4>
         <p class="body-text">The one flow that did touch the chain: an energy rental order is matched at the platform layer, and only the final delegation goes on-chain.</p>
     </div>
 </div>
@@ -146,7 +146,7 @@ summary:
 <!-- ═══ End-User Experience ═══ -->
 <div class="section" id="end-user">
     <div class="text-block">
-        <h2>End-User Experience: Crypto-Familiar, Not Crypto-Complex</h2>
+        <h2>End-User Experience: Financial Terms, No On-Chain Steps</h2>
         <p class="body-text">Users did not have to understand on-chain staking. The product spoke in familiar financial terms: fixed-term deposits, flexible savings, term-based yields. Users saw APR, lockup periods, and redemption windows, and never saw gas fees or wallet signing prompts. There were two core consumer flows: Financial Products (the two tiers above) and Energy Rental (instant exchange, pre-paid packages, and an auto-refill mode that monitors the wallet).</p>
     </div>
     <div class="image-block">
@@ -157,7 +157,7 @@ summary:
 <!-- ═══ System Failure ═══ -->
 <div class="section" id="system-failure">
     <div class="text-block">
-        <h2>From System Failure to Logic Restructuring</h2>
+        <h2>The Matching Failure After Soft Launch</h2>
         <p class="body-text">After Soft Launch we hit a failure we had not planned for. Users bought financial products, and even with energy demand in the market, the system did not match them, so users earned nothing.</p>
     </div>
     <div class="text-block">
@@ -199,10 +199,10 @@ summary:
     </div>
 </div>
 
-<!-- ═══ Impact & Learnings ═══ -->
+<!-- ═══ Impact ═══ -->
 <div class="section" id="impact">
     <div class="text-block">
-        <h2>Impact &amp; Learnings</h2>
+        <h2>Impact</h2>
     </div>
     <div class="text-block">
         <h4 class="phase-label">System Stability</h4>
@@ -217,7 +217,7 @@ summary:
 <!-- ═══ Reflection ═══ -->
 <div class="section" id="reflection">
     <div class="text-block">
-        <h2>Reflection: What I'd Do Differently</h2>
+        <h2>What I'd Do Differently</h2>
         <p class="body-text">List the edge cases in the test cases before launch. If we had considered more extreme and edge cases at the design stage, beyond the happy path, we might have found this problem before Soft Launch. As a Product Owner I learned that drawing the ideal state is only part of the design. The rest is working out how the product should respond in every other state.</p>
     </div>
 </div>

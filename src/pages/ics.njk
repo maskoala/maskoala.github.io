@@ -12,10 +12,10 @@ nextHref: "/accupass/"
 nextImg: "/images/accupass/hero.webp"
 summary:
   product: "The company’s first design system, shared by a B2C gaming portal, a B2B agent dashboard, and a sports event back office, on PC, mobile web, and native app."
-  role: "Senior UI/UX Designer. I led the design system from defining the standards and designing the architecture to building the token pipeline and driving adoption across departments."
+  role: "Senior UI/UX Designer. Design standards, system architecture, token pipeline, front-end rollout."
   challenge: "The company had no shared design standards. Every new project meant redefining type sizes, spacing, and color palettes."
   impact:
-    - "New projects skip 1–2 weeks of baseline styling setup"
+    - "New projects skipped the first 1–2 weeks of baseline styling setup"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -40,9 +40,9 @@ summary:
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="overview">Overview</a></li>
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
-        <li><a href="#" class="page-nav-item" data-target="twin-layer">The "Twin-Layer" Architecture</a></li>
-        <li><a href="#" class="page-nav-item" data-target="core-challenges">Core Design Challenges</a></li>
-        <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
+        <li><a href="#" class="page-nav-item" data-target="twin-layer">The Twin-Layer Architecture</a></li>
+        <li><a href="#" class="page-nav-item" data-target="core-challenges">The Token Pipeline</a></li>
+        <li><a href="#" class="page-nav-item" data-target="impact">Impact</a></li>
     </ul>
 </nav>
 <div class="case-main">
@@ -51,11 +51,7 @@ summary:
 <div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
-        <p class="body-text">ICS's products included a B2C gaming portal, a B2B agent dashboard, and a sports event back office, all running on PC, mobile web (H5), and native app. Before there were shared standards, the team was carrying operational debt:</p>
-    </div>
-    <div class="text-block">
-        <h4 class="phase-label">Fragmented Development</h4>
-        <p class="body-text">Each new product line redefined type sizes (H1–H6), spacing, and color palettes, so a lot of time went into repeating the same groundwork.</p>
+        <p class="body-text">Having no shared standards cost the team more than the repeated setup work. Two other problems came with it:</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Cross-Platform Inconsistency</h4>
@@ -67,18 +63,18 @@ summary:
     </div>
     <div class="text-block">
         <h4 class="phase-label">My Role</h4>
-        <p class="body-text">I led the work from defining the standards and designing the architecture to building the token pipeline and driving adoption across departments.</p>
+        <p class="body-text">The design system was my proposal. I led the work from defining the standards and designing the architecture to building the token pipeline and rolling it out with the front-end engineers.</p>
     </div>
 </div>
 
 <!-- ═══ Twin-Layer Architecture ═══ -->
 <div class="section" id="twin-layer">
     <div class="text-block">
-        <h2>The "Twin-Layer" Architecture</h2>
-        <p class="body-text">The core tension: a design system asks for consistency, but a B2C gaming portal (saturated, playful) and a B2B agent dashboard (dark, premium) look nothing alike. One rigid set of rules would make every product look the same. No shared rules would leave the team reinventing the wheel.</p>
+        <h2>The Twin-Layer Architecture</h2>
+        <p class="body-text">A design system asks for consistency, but a B2C gaming portal (saturated, playful) and a B2B agent dashboard (dark, premium) look nothing alike. One rigid set of rules would make every product look the same. No shared rules would leave the team reinventing the wheel.</p>
     </div>
     <div class="text-block">
-        <p class="body-text">My answer was to split the system into two layers: a rational foundation and an expressive creative layer.</p>
+        <p class="body-text">I split the system into two layers: a shared foundation, and a creative layer where each product gets its own look.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Foundation Layer: Write Once, Use Everywhere</h4>
@@ -202,14 +198,13 @@ summary:
     </div>
 </div>
 
-<!-- ═══ Core Design Challenges ═══ -->
+<!-- ═══ The Token Pipeline ═══ -->
 <div class="section" id="core-challenges">
     <div class="text-block">
-        <h2>Core Design Challenges</h2>
+        <h2>The Token Pipeline: Figma to Code</h2>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Bridging Design and Code: The Token Pipeline</h4>
-        <p class="body-text">The twin-layer architecture settled the standards on the design side. But as long as handoff meant screenshots and annotations, the gap on the engineering side would stay. My main contribution in this project was an automated pipeline from design to code:</p>
+        <p class="body-text">The twin-layer architecture settled the standards on the design side. But as long as handoff meant screenshots and annotations, the gap on the engineering side would stay. So I built an automated pipeline from design to code:</p>
     </div>
     <div class="image-block">
         <div class="token-pipeline">
@@ -217,19 +212,23 @@ summary:
         </div>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Design Tokens Pipeline</h4>
-        <p class="body-text">I set up a variable system in Figma and used a plugin to export Style Dictionary JSON for the front-end team. Every token had a clear naming hierarchy (for example color.primary.500, spacing.lg), so code could use the design intent directly.</p>
+        <h4 class="phase-label">Exporting Tokens from Figma</h4>
+        <p class="body-text">I set up a variable system in Figma and used a plugin to export Style Dictionary JSON for the front-end team. Every token had a clear naming hierarchy (for example color.primary.500, spacing.lg), so the code used the same names as the design file.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Single Source of Truth</h4>
         <p class="body-text">When a color value changed on the design side, front-end updated the JSON file and the whole site followed, with no manual CSS edits. That removed the old problem of design changing while engineering lagged behind.</p>
     </div>
+    <div class="text-block">
+        <h4 class="phase-label">Rolling It Out with Front-End</h4>
+        <p class="body-text">The team was small, so I took the system straight to front-end and worked out with them how to break down the components from there. There were two front-end engineers, each on a different product line, so I set up a meeting where the PM and I walked both of them through it.</p>
+    </div>
 </div>
 
-<!-- ═══ Impact & Learnings ═══ -->
+<!-- ═══ Impact ═══ -->
 <div class="section" id="impact">
     <div class="text-block">
-        <h2>Impact &amp; Learnings</h2>
+        <h2>Impact</h2>
     </div>
     <div class="text-block">
         <h3>Zero-Setup for New Projects</h3>

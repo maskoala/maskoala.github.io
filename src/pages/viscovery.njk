@@ -12,16 +12,16 @@ nextHref: "/hangie/"
 nextImg: "/images/hangie/hero.webp"
 summary:
   product: "An AI video recognition SaaS platform where TV broadcasters and content providers manage videos and place ads."
-  role: "Product Designer. I worked with the PM, the algorithm team, and sales, and was responsible for user research, product scoping, and UI design."
-  challenge: "The AI technology was ahead of the market, but the company struggled to turn it into a product. One platform could not serve three very different user scenarios."
+  role: "Product Designer. User research, product scoping, UI design."
+  challenge: "Viscovery had market-leading AI video recognition but had trouble selling it. A single platform could not serve three very different user scenarios."
   impact:
     - "The MVP platform helped the company sign its first B2B client, a TV broadcaster"
-    - "Cut video tagging in our internal tool from 6 clicks to 4 (33% fewer)"
+    - "Moved the team from Sketch to Figma, so every team saw the same up-to-date designs during development"
 ---
 
 <!-- ═══ Hero Title ═══ -->
 <div class="hero-title">
-    <h1>From Tech Demo to First B2B Contract: Designing an AI Video SaaS Ecosystem</h1>
+    <h1>Designing the AI Video SaaS Behind Viscovery's First B2B Client</h1>
 </div>
 
 <!-- ═══ Summary ═══ -->
@@ -41,10 +41,10 @@ summary:
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="overview">Overview</a></li>
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
-        <li><a href="#" class="page-nav-item" data-target="discovery">Discovery → Strategy</a></li>
-        <li><a href="#" class="page-nav-item" data-target="core-challenges">Core Design Challenges</a></li>
-        <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
-        <li><a href="#" class="page-nav-item" data-target="reflection">Reflection</a></li>
+        <li><a href="#" class="page-nav-item" data-target="discovery">Scenarios &amp; Platforms</a></li>
+        <li><a href="#" class="page-nav-item" data-target="core-challenges">Operations Platform</a></li>
+        <li><a href="#" class="page-nav-item" data-target="impact">Impact</a></li>
+        <li><a href="#" class="page-nav-item" data-target="reflection">What I'd Do Differently</a></li>
     </ul>
 </nav>
 <div class="case-main">
@@ -55,7 +55,7 @@ summary:
         <h2>Context</h2>
     </div>
     <div class="text-block">
-        <p class="body-text">Viscovery had market-leading AI video recognition, but had trouble selling it. The team's first idea was a single YouTube-like video platform. Joining the sales team's interviews with B2B clients (TV broadcasters and content providers), I found two gaps:</p>
+        <p class="body-text">The team's first idea was a single video platform modeled on YouTube. When I joined the sales team's interviews with B2B clients (TV broadcasters and content providers), I found two gaps between that idea and what clients needed:</p>
     </div>
     <div class="image-block">
         <img src="/images/viscovery/vds.webp" alt="Video Discovery System — AI core technology" class="rounded-image">
@@ -71,24 +71,24 @@ summary:
         <h4 class="phase-label">Scenario Conflict</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">Sales needed a demo that impresses, content operations needed efficient management, and advertisers needed precise data. Putting all three in one platform made each one worse.</p>
+        <p class="body-text">Sales needed a demo that would impress clients, content operations needed to manage videos efficiently, and advertisers needed precise data. With all three in one platform, each got in the others' way.</p>
     </div>
     <div class="text-block">
         <h3>My Role</h3>
     </div>
     <div class="text-block">
-        <p class="body-text">I worked directly with the PM, the algorithm team, and sales, and owned the design process from user research and product scoping to information architecture and UI.</p>
+        <p class="body-text">As the only designer on the team, I worked directly with the PM, the algorithm team, and sales. My work ran from user research and product scoping to information architecture and UI design.</p>
     </div>
     <div class="image-block">
-        <img src="/images/viscovery/first-approach.webp" alt="Our first approach to the platform" class="rounded-image">
-        <p class="caption">Our first approach to the platform</p>
+        <img src="/images/viscovery/first-approach.webp" alt="The first version of the platform" class="rounded-image">
+        <p class="caption">The first version of the platform</p>
     </div>
 </div>
 
-<!-- ═══ Discovery → Strategy ═══ -->
+<!-- ═══ Three Scenarios, Two Platforms ═══ -->
 <div class="section" id="discovery">
     <div class="text-block">
-        <h2>Discovery → Strategy</h2>
+        <h2>Three Scenarios, Two Platforms</h2>
     </div>
     <div class="text-block">
         <p class="body-text">From those interviews I mapped out three different user scenarios:</p>
@@ -178,57 +178,42 @@ summary:
     </div>
 
     <div class="text-block">
-        <h4 class="phase-label">Dividing Functions into Platforms</h4>
+        <h4 class="phase-label">Splitting the Product into Two Platforms</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">Three scenarios did not mean three products. After looking at where the product boundaries really were, I narrowed them to two platforms:</p>
+        <p class="body-text">Three scenarios did not mean three products. The PM and I looked at where the product boundaries really were and narrowed them to two platforms:</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">Demo Site</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">Sales only needed to pull recognition results to show clients, with no need for video management or ad placement. Keeping it separate kept the demo light and focused.</p>
+        <p class="body-text">Sales only needed to pull recognition results to show clients, with no need for video management or ad placement. A separate site kept the demo light and focused.</p>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Operations Platform: VidSense + Tag2Ad (Personas B and C)</h4>
+        <h4 class="phase-label">Operations Platform: VidSense + Tag2Ad (Content Operations and Advertisers)</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">Video recognition management and ad placement look like they serve different roles, but in practice they overlap: the same content provider, a TV broadcaster for example, usually needs both. I put them in one platform with a view switch in the header, so users do not jump between two systems.</p>
+        <p class="body-text">Managing recognized videos and placing ads look like work for different roles, but in practice they overlap. Ads were placed by two kinds of users: content providers with ads of their own, a TV broadcaster for example, and outside advertisers. So we made it one platform with two entrances, and I added a view switch in the header so users do not jump between two systems.</p>
     </div>
     <div class="image-block">
         <img src="/images/viscovery/architecture.webp" alt="Platform architecture diagram" style="width:100%;">
     </div>
     <div class="text-block">
-        <h4 class="phase-label">How I Aligned the Team</h4>
-    </div>
-    <div class="text-block">
-        <p class="body-text">The decision met little resistance inside the team. The early consensus was that the direction was right: build an MVP first, then iterate on user feedback. I built that agreement in two ways:</p>
-    </div>
-    <div class="text-block">
-        <h4 class="phase-label">Persona Scenario Comparison</h4>
-    </div>
-    <div class="text-block">
-        <p class="body-text">I put the three scenarios side by side, so the team could see that a sales demo and daily operations should not share one interface.</p>
-    </div>
-    <div class="text-block">
-        <h4 class="phase-label">Prototype-Driven Demonstration</h4>
-    </div>
-    <div class="text-block">
-        <p class="body-text">I built prototypes of both the original approach (every feature in one platform) and the new one, so stakeholders could feel the difference for themselves.</p>
+        <p class="body-text">To show the team the difference, I put the three scenarios side by side, so everyone could see that a sales demo and daily operations should not share one interface. I also built prototypes of both the original approach (every feature in one platform) and the new one, so stakeholders could feel the difference for themselves. We agreed the direction was right: build an MVP first, then iterate on user feedback.</p>
     </div>
 </div>
 
-<!-- ═══ Core Design Challenges ═══ -->
+<!-- ═══ Designing the Operations Platform ═══ -->
 <div class="section" id="core-challenges">
     <div class="text-block">
-        <h2>Core Design Challenges</h2>
+        <h2>Designing the Operations Platform</h2>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Information Architecture Restructure: From YouTube Clone to Ops-First Platform</h4>
+        <h4 class="phase-label">Information Architecture: Rebuilt Around Batch Management</h4>
     </div>
     <div class="text-block">
         <div class="body-text">
-            <p>The first version followed YouTube's structure, built around a single video player page. Persona analysis showed that content operations teams came to manage videos in batches, and watching was secondary.</p>
+            <p>In the first version, we followed YouTube's structure and built everything around a single video player page. The personas showed that content operations teams came to manage videos in batches, and watching was secondary.</p>
             <br>
             <p>I took the first version's information architecture apart and rebuilt it:</p>
         </div>
@@ -260,11 +245,11 @@ summary:
             <br>
             <p>Batch Operations First: Tag editing and review of recognition results, once done one video at a time, became multi-select batch actions that fit B2B volume.</p>
             <br>
-            <p>Status Visibility: Each video's status (uploading, processing, complete, failed) shows in the list, so operators see the whole picture without opening each item.</p>
+            <p>Status Visibility: Each video's status (uploading, processing, complete, failed) showed in the list, so operators could see the whole picture without opening each item.</p>
         </div>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Asynchronous UX: Turning System Latency into User Productivity</h4>
+        <h4 class="phase-label">Asynchronous UX: Users Keep Working While the AI Runs</h4>
     </div>
     <div class="text-block">
         <p class="body-text">The biggest problem in AI video recognition was waiting. To keep users from getting stuck during bulk uploads, I made the interaction asynchronous:</p>
@@ -286,28 +271,22 @@ summary:
     </div>
 </div>
 
-<!-- ═══ Impact & Learnings ═══ -->
+<!-- ═══ Impact ═══ -->
 <div class="section" id="impact">
     <div class="text-block">
-        <h2>Impact &amp; Learnings</h2>
+        <h2>Impact</h2>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Commercial Win</h4>
+        <h4 class="phase-label">First B2B Client</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">The two-platform MVP helped the company sign its first B2B client, a TV broadcaster, which showed the AI tagging technology could be sold.</p>
+        <p class="body-text">We pitched the TV broadcaster with the Demo Site. For the operations platform, they told us what they needed, and we shaped the use cases around it. They became the company's first B2B client.</p>
     </div>
     <div class="text-block">
-        <h4 class="phase-label">Operational Efficiency</h4>
+        <h4 class="phase-label">Moving the Team from Sketch to Figma</h4>
     </div>
     <div class="text-block">
-        <p class="body-text">By redesigning the tag editing flow in our internal tagging tool, I cut the clicks needed to tag one video from 6 to 4 (33% fewer).</p>
-    </div>
-    <div class="text-block">
-        <h4 class="phase-label">Design Ops Improvement</h4>
-    </div>
-    <div class="text-block">
-        <p class="body-text">Communication across teams (PM, algorithm, sales) was slow, and Sketch files had version problems. I led the team's move from passing files around to working together in Figma, with the design file serving as the spec. I drew the state combinations of the AI recognition pipelines in the design itself (Face, Object, and Scene, each processing, complete, or failed: 9 states), so algorithm, front-end, and design worked from one spec. It shipped as the three F/O/S status circles in the AllList Status column.</p>
+        <p class="body-text">Communication across teams (PM, algorithm, sales) was slow, and Sketch files had version problems. I led the team's move from passing files around to working together in Figma, with the design file serving as the spec. I drew the states of the AI recognition pipelines in the design itself: three pipelines (Face, Object, Scene), each either processing, complete, or failed. Algorithm, front-end, and design then worked from one spec. It shipped as the three F/O/S status circles in the Status column of the video list.</p>
     </div>
     <div class="image-block">
         <div class="two-col-images">
@@ -318,10 +297,10 @@ summary:
     </div>
 </div>
 
-<!-- ═══ Reflection ═══ -->
+<!-- ═══ What I'd Do Differently ═══ -->
 <div class="section" id="reflection">
     <div class="text-block">
-        <h2>Reflection: What I'd Do Differently</h2>
+        <h2>What I'd Do Differently</h2>
     </div>
     <div class="text-block">
         <p class="body-text">Bring other teams in earlier. The first version was based mainly on what the PM and the product side had in mind, without input from sales or other departments. It was through sales that we later saw how a TV broadcaster actually worked, and how far our direction was from what clients needed. The whole interface had to be redone. If I did it again, I would bring sales and the other departments in while the product direction was still being set. Using the design file as a spec shared across departments came out of this experience.</p>
