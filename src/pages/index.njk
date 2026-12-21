@@ -1,62 +1,48 @@
 ---
-layout: home.njk
+layout: home-v2.njk
 permalink: /
 altHref: /zh/
-# Showcase cards along the bottom of the page. Fields are described in _includes/home-showcase.njk.
+# Homepage. Fields are described in _includes/home-v2-body.njk.
+whoRole: Senior Product Designer
+about:
+  - Experience across B2B SaaS, AI, and Web3 products.
+  - "Different industries, same approach: learn the domain, find the structural problem, build the system."
+  - Currently building a UX AI agent that audits products the way a real person would, and bringing AI into the design workflow.
 cards:
   - name: YN Tech
     title: Building UX AI Agents
     summary: An AI agent that walks through the product the way a real user would, and spots the UX problems.
-    tags: [Agent, Harness, UX]
+    note: "Audited the wallet's six main flows: about 220 UX issues found, 48 proposals into development."
     href: /yn/
-    img: /images/yn/hero.webp
-    focusVideo: /images/showcase/yn.mp4
-    focusPoster: /images/showcase/yn-poster.webp
+    focusVideo: /images/showcase/yn-v9.mp4
+    focusPoster: /images/showcase/yn-v9-poster.webp
   - name: Viscovery
     title: AI Video SaaS
     summary: Sole product designer at an AI startup. Turned a tech demo into a working B2B SaaS and helped sign the first client.
-    tags: [0 to 1, B2B SaaS, Personas]
+    note: "Sorted three user scenarios into two platforms, and moved the team from Sketch to Figma."
     href: /viscovery/
-    img: /images/viscovery/hero.webp
-    focusVideo: /images/showcase/viscovery.mp4?v=3
-    focusPoster: /images/showcase/viscovery-poster.webp?v=3
+    focusVideo: /images/showcase/viscovery-v5.mp4
+    focusPoster: /images/showcase/viscovery-v5-poster.webp
   - name: Hangie
     title: Web3 Energy Rental Platform
     summary: Built an energy rental platform on TRON from zero, then fixed a hidden flaw in its matching engine after soft launch.
-    tags: [Product Owner, Web3, Logic Flow]
+    note: "Designed a dynamic pricing engine. 4 B2B clients switched, 1,000–3,000 transactions a day."
     href: /hangie/
-    img: /images/hangie/hero.webp
-    focusVideo: /images/showcase/hangie.mp4?v=3
-    focusPoster: /images/showcase/hangie-poster.webp?v=3
+    focusVideo: /images/showcase/hangie-v7.mp4
+    focusPoster: /images/showcase/hangie-v7-poster.webp
   - name: ICS
     title: Multi-Brand Design System
     summary: "Proposed and led the company's first design system: a twin-layer architecture tied to code by design tokens."
-    tags: [Design System, Design Tokens, Multi-Brand]
+    note: "Three themes on one foundation. New projects skip 1–2 weeks of styling setup."
     href: /ics/
-    img: /images/ics/hero.webp
-    focusVideo: /images/showcase/ics.mp4?v=4
-    focusPoster: /images/showcase/ics-poster.webp?v=4
+    focusVideo: /images/showcase/ics-v4.mp4
+    focusPoster: /images/showcase/ics-v4-poster.webp
   - name: Accupass
     title: Event Platform Rebrand
     summary: Led three designers through a rebrand of Taiwan's largest event platform, defining its brand persona in four weeks.
-    tags: [Design Lead, Rebranding, Research]
+    note: "Interviewed the whole company for brand keywords, then turned the brand into a persona."
     href: /accupass/
-    img: /images/accupass/hero.webp
-    focusVideo: /images/showcase/accupass.mp4?v=3
-    focusPoster: /images/showcase/accupass-poster.webp?v=3
+    focusVideo: /images/showcase/accupass-v1.mp4
+    focusPoster: /images/showcase/accupass-v1-poster.webp
 ---
-<div class="frame"></div>
-<div class="hero-text">
-    <h1 class="site-name">Choonie Chang</h1>
-    {# Intro under the name: role, then three sentences, typed out one after another on first load (js/home-showcase.js).
-       The last sentence is hidden on short or narrow screens (css/home.css). #}
-    <div class="hero-intro">
-        <p class="hero-intro-lead" data-type>Product Designer</p>
-        <p class="hero-intro-more hero-intro-exp" data-type>Experience across B2B SaaS, AI, and Web3 products.</p>
-        <p class="hero-intro-more" data-type>I untangle complex information and think in systems to solve problems.</p>
-        <p class="hero-intro-more hero-intro-now" data-type>Currently building a UX AI agent that audits products the way a real person would, and bringing AI into the design workflow.</p>
-    </div>
-</div>
-{% include "home-showcase.njk" %}
-{% include "site-actions.njk" %}
-<canvas id="particleCanvas"></canvas>
+{% include "home-v2-body.njk" %}

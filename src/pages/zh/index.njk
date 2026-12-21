@@ -1,63 +1,48 @@
 ---
-layout: home.njk
+layout: home-v2.njk
 permalink: /zh/
 altHref: /
-showcaseLabel: 精選作品
-# 首頁底部的作品卡片。欄位說明見 _includes/home-showcase.njk。
+# 首頁。欄位說明見 _includes/home-v2-body.njk。
+whoRole: 資深產品設計師
+about:
+  - 經歷涵蓋 B2B SaaS、AI 產品與 Web3 平台。
+  - 每到一個新領域，我都先把領域弄懂，找出結構上的問題，再建立一套系統來解決。
+  - 正在打造一個 UX AI agent，同時把 AI 帶進設計流程。
 cards:
   - name: YN Tech
     title: 打造 UX AI Agent
     summary: 讓 AI agent 像真人一樣實際操作產品做走查，找出 UX 問題。
-    tags: [Agent, Harness, UX]
+    note: "走查錢包六條主要流程，找出約 220 個 UX 問題，48 條方案進入開發。"
     href: /zh/yn/
-    img: /images/yn/hero.webp
-    focusVideo: /images/showcase/yn.mp4
-    focusPoster: /images/showcase/yn-poster.webp
+    focusVideo: /images/showcase/yn-v9.mp4
+    focusPoster: /images/showcase/yn-v9-poster.webp
   - name: Viscovery
     title: AI 影音辨識 SaaS 平台
     summary: 以唯一的產品設計師加入 AI 新創，把技術展示變成可營運的 B2B SaaS，並協助簽下第一個客戶。
-    tags: [從 0 到 1, B2B SaaS, Persona]
+    note: "把三種使用情境整理成兩個平台，並帶團隊從 Sketch 轉到 Figma。"
     href: /zh/viscovery/
-    img: /images/viscovery/hero.webp
-    focusVideo: /images/showcase/viscovery.mp4?v=3
-    focusPoster: /images/showcase/viscovery-poster.webp?v=3
+    focusVideo: /images/showcase/viscovery-v5.mp4
+    focusPoster: /images/showcase/viscovery-v5-poster.webp
   - name: Hangie
     title: Web3 能量租賃與理財平台
     summary: 從零打造波場鏈上的能量租賃平台，並在 Soft Launch 後修正配對引擎的隱藏缺陷。
-    tags: [Product Owner, Web3, 邏輯流程]
+    note: "設計動態定價引擎，讓 4 家 B2B 客戶轉用，每日 1,000–3,000 筆交易。"
     href: /zh/hangie/
-    img: /images/hangie/hero.webp
-    focusVideo: /images/showcase/hangie.mp4?v=3
-    focusPoster: /images/showcase/hangie-poster.webp?v=3
+    focusVideo: /images/showcase/hangie-v7.mp4
+    focusPoster: /images/showcase/hangie-v7-poster.webp
   - name: ICS
     title: 多品牌設計系統
     summary: 發起並主導公司第一套 Design System：雙層架構，用 Design Token 串起設計與開發。
-    tags: [Design System, Design Token, 多品牌]
+    note: "三套主題共用同一套基礎規範，新專案省下 1–2 週的樣式設定。"
     href: /zh/ics/
-    img: /images/ics/hero.webp
-    focusVideo: /images/showcase/ics.mp4?v=4
-    focusPoster: /images/showcase/ics-poster.webp?v=4
+    focusVideo: /images/showcase/ics-v4.mp4
+    focusPoster: /images/showcase/ics-v4-poster.webp
   - name: Accupass
     title: 活動平台品牌重塑
-    summary: 帶領三位設計師為台灣最大的活動平台做品牌重塑，四週內建立品牌人格與設計規範。
-    tags: [Design Lead, Rebranding, 研究訪談]
+    summary: 帶領三位設計師為台灣最大的活動平台做品牌重塑，四週內建立品牌人格。
+    note: "訪談全公司找出品牌關鍵字，再把品牌擬人化成一個角色。"
     href: /zh/accupass/
-    img: /images/accupass/hero.webp
-    focusVideo: /images/showcase/accupass.mp4?v=3
-    focusPoster: /images/showcase/accupass-poster.webp?v=3
+    focusVideo: /images/showcase/accupass-v1.mp4
+    focusPoster: /images/showcase/accupass-v1-poster.webp
 ---
-<div class="frame"></div>
-<div class="hero-text">
-    <h1 class="site-name">Choonie Chang</h1>
-    {# 名字下方的簡介：職稱加三句話，第一次載入時依序逐字出現（js/home-showcase.js）。
-       最後一句在較矮或較窄的螢幕上不顯示（css/home.css）。 #}
-    <div class="hero-intro">
-        <p class="hero-intro-lead" data-type>產品設計師</p>
-        <p class="hero-intro-more hero-intro-exp" data-type>經歷涵蓋 B2B SaaS、AI 產品與 Web3 平台。</p>
-        <p class="hero-intro-more" data-type>擅長梳理複雜的資訊結構，用系統性的方式解決問題。</p>
-        <p class="hero-intro-more hero-intro-now" data-type>正在打造一個 UX AI agent，同時把 AI 帶進設計流程。</p>
-    </div>
-</div>
-{% include "home-showcase.njk" %}
-{% include "site-actions.njk" %}
-<canvas id="particleCanvas"></canvas>
+{% include "home-v2-body.njk" %}
