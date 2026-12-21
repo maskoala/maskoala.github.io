@@ -1,0 +1,15 @@
+{#- Microsoft Clarity (heatmaps and session recordings). Included in the <head> of every shell:
+    base.njk, home.njk and home-v2.njk.
+    The project ID is `clarityId` in src/_data/site.json; while it is empty nothing is output.
+    The tag only loads on the live site, so local previews are not recorded. -#}
+{%- if site.clarityId %}
+    <script>
+    if (/(^|\.)choonie\.me$/.test(location.hostname)) {
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+            t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', '{{ site.clarityId }}');
+    }
+    </script>
+{%- endif %}

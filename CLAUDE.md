@@ -83,6 +83,10 @@ All of this is in `shared.css`; don't override the widths per page.
 - Nav: the name is set in Lobster Two (`.nav-logo`), as on the next homepage. Inside `.nav` the three icon links (home, LinkedIn, email) are bare icons with no box, and the language toggle is a square outlined box (rules at the end of `actions.css`); the current homepage keeps the round ones.
 - Headings and other display text (`h1`–`h4`, `.phase-label`, `.project-nav-*`, `.stat strong`, the ICS card titles) read `--font-head` / `--fw-head` (set on `html` in `shared.css`): bold DM Sans on English pages; on Chinese pages `Case Heading TC` (`i18n.css`), with Noto Sans TC 700 behind it. `Case Heading TC` is `src/fonts/case-heading-tc-{bold,medium}.woff`: subsets of GenSenRounded2 TW (SIL OFL 1.1, licence beside them), saved under their own family name. They hold only the characters found in `pages/zh/*.njk` and `_includes/*.njk`; run `python tools/subset-heading-font.py <source font> <weight>` again when Chinese headings gain new characters (the source fonts are not in the repo). `src/fonts` is copied by `.eleventy.js`. English sizes: title 48, section 32, sub-heading 20.
 
+### Analytics
+- Google Analytics: the gtag block at the top of each shell (`base.njk`, `home.njk`, `home-v2.njk`).
+- Microsoft Clarity: `_includes/clarity.njk`, included right after it in the same three shells. The project ID is `clarityId` in `src/_data/site.json`; empty means no tag. The tag only loads on `choonie.me`, not on local previews.
+
 ### Template Composition
 `base.njk` loads: `shared.css` → `transition.css` → `{pageCss}.css` → inline script (transition flash prevention) → `nav.njk` → page content → `project-nav.njk` → `ba-slider.js` → `transition.js`
 
