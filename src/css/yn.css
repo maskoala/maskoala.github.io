@@ -518,22 +518,26 @@
     content: counter(rule) ".";
     color: var(--c);
 }
+/* 標籤在上、內容在下：卡片窄，左右並排會把內容擠成一條 */
 .rule-body dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 6px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
     margin-top: 2px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
     font-size: 14px;
+    line-height: 1.6;
 }
 .rule-body dt {
     font-weight: 700;
-    white-space: nowrap;
 }
 .rule-body dd {
     margin: 0;
     color: var(--muted);
+}
+.rule-body dd + dt {
+    margin-top: 10px;
 }
 
 /* ── 圖：連拍 ── */

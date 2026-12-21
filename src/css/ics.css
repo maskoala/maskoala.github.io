@@ -22,10 +22,11 @@
 }
 
 /* ── Foundation Cards ── */
+/* The card's outline and rounded corners are part of the picture (transparent outside them), so the image is
+   not clipped here: a CSS radius that differs from the drawn one cuts into the outline. */
 .foundation-card-img {
     width: 100%;
     height: auto;
-    border-radius: 22px;
     display: block;
 }
 .foundation-cards-grid {
@@ -288,7 +289,6 @@
 
 /* ══ Mobile ══ */
 @media (max-width: 768px) {
-    .ics-hero { border-radius: 4px; }
 
     .foundation-cards-row { flex-direction: column; }
     .foundation-card { height: auto; min-height: 200px; }

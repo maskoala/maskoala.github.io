@@ -150,12 +150,13 @@ h4.phase-label {
     padding: 0 calc((100% - min(1080px, 100% - 40px)) / 2);
     margin-top: 32px;
 }
-/* 2 : 1, so 1080 × 540 at full width. */
+/* 2 : 1, so 1080 × 540 at full width. Corners: 8px, the same as the summary card above and the contents list. */
 .hero-image-container {
     width: 100%;
     aspect-ratio: 2 / 1;
     overflow: hidden;
     position: relative;
+    border-radius: 8px;
 }
 .hero-image-container img {
     position: absolute;
@@ -201,7 +202,7 @@ h4.phase-label {
 }
 .summary-card {
     background: #e5eaf0;
-    border-radius: 16px;
+    border-radius: 8px;
     padding: 16px;
     display: flex;
     flex-direction: column;
