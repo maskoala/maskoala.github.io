@@ -191,9 +191,27 @@
     // ── List fit ──
     // The list is the tallest column. If long copy pushes it past the bottom of the window, its type steps down
     // two pixels at a time (never below 12) until it fits. Runs after fonts load and on resize.
+    // In a window taller than 16:9 the list then moves down to the bottom-right corner (see placeList).
     var worksEl = document.querySelector('.works');
+    var LIST_BOTTOM = 74;       // gap under the list in a tall window, in design pixels (the same as its right margin)
+    var LIST_RAMP = 120;        // spare height, in design pixels, over which the list reaches that corner
+    function placeList() {
+        var u = parseFloat(getComputedStyle(root).getPropertyValue('--u')) || 1;
+        var extra = Math.max(0, window.innerHeight - 1080 * u);
+        if (!extra) return;
+        var bottom = worksEl.getBoundingClientRect().bottom;      // where the list ends before it is moved
+        // slack: room under the list in the 16:9 design. It is taken up gradually, so the list does not jump
+        // when the window passes 16:9.
+        var slack = Math.max(0, (1080 - LIST_BOTTOM) * u - bottom);
+        var shift = extra + slack * Math.min(1, extra / (LIST_RAMP * u));
+        // A long list (English) already reaches past that line in the design: it moves less, and stops
+        // LIST_BOTTOM above the bottom of the window like a short one.
+        shift = Math.min(shift, Math.max(0, window.innerHeight - LIST_BOTTOM * u - bottom));
+        worksEl.style.setProperty('--works-shift', Math.round(shift) + 'px');
+    }
     function fitList() {
         if (!worksEl) return;
+        worksEl.style.removeProperty('--works-shift');
         worksEl.style.removeProperty('--fs-h');
         worksEl.style.removeProperty('--fs-hz');
         worksEl.style.removeProperty('--fs-body');
@@ -207,6 +225,7 @@
             worksEl.style.setProperty('--fs-h', h + 'px');
             worksEl.style.setProperty('--fs-hz', hz + 'px');
         }
+        placeList();
     }
 
     // ── First load ──
