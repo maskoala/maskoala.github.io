@@ -51,7 +51,7 @@
     box-sizing: border-box;
     padding: 0 0.75em;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 500;
     letter-spacing: 0.02em;
     line-height: 1;
@@ -68,4 +68,52 @@ a.lang-opt:hover,
 a.lang-opt:focus-visible {
     background: rgba(0, 0, 0, 0.07);
     color: #111;
+}
+
+/* ── Inner-page nav: bare icons and a square language toggle ──
+   The current homepage keeps the round ones above. */
+.nav .icon-btn,
+.nav .lang-toggle {
+    border-radius: 0;
+    box-shadow: none;
+}
+/* Home, LinkedIn, email: the icon alone, no box, so the row stays quiet next to the page. The square still
+   takes clicks; it gets a light tint on hover. The icons sit closer together than boxed controls would. */
+.nav .site-actions { gap: 2px; }
+.nav .icon-btn {
+    background: transparent;
+    color: #000;
+    transition: background-color 0.3s ease;
+}
+.nav .icon-btn svg {
+    width: 50%;
+    height: 50%;
+}
+.nav .icon-btn:hover,
+.nav .icon-btn:focus-visible {
+    background: rgba(0, 0, 0, 0.08);
+    color: #000;
+}
+.nav .lang-toggle { margin-left: 10px; }
+/* Outlined box, one square cell per language; the current one is filled. */
+.nav .lang-toggle {
+    gap: 0;
+    padding: 0;
+    background: #fff;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+.nav .lang-opt {
+    min-width: calc(var(--ctl) - 2px);
+    padding: 0;
+    border-radius: 0;
+    font-size: 14px;
+    letter-spacing: 0;
+    color: #000;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+.nav .lang-opt.is-on,
+.nav a.lang-opt:hover,
+.nav a.lang-opt:focus-visible {
+    background: #000;
+    color: #fff;
 }

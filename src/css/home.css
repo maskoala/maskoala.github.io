@@ -41,22 +41,25 @@ canvas {
     padding-left: 1.4vw;
     line-height: 100%;
 }
-/* Intro under the name: the role, then two sentences, typed out on first load (js/home-showcase.js).
-   The two sentences read as one block: the second follows the first with no extra space.
+/* Intro under the name: the role, then three sentences, typed out on first load (js/home-showcase.js).
+   The sentences read as one block: each follows the one before with no extra space.
    The koala stands right of centre (see init() in js/home.js): its left edge is at
    68vw - clamp(211px, 23.1vh, 334px). The intro may run up to there, but no wider than 30vw. */
 .hero-intro { max-width: clamp(260px, calc(57.6vw - clamp(211px, 23.1vh, 334px)), 30vw); }
-.hero-text .hero-intro-lead { line-height: 1.3; }
+.hero-text .hero-intro-lead { line-height: 1.3; margin-bottom: 0.7vw; }
 .hero-text .hero-intro-more {
-    margin-top: 0.7vw;
+    margin-top: 0;
     font-size: max(12px, 1.05vw);
     line-height: 1.45;
 }
-.hero-text .hero-intro-now { margin-top: 0; }
-/* Short screens: no room between the name and the showcase for the last sentence.
+/* Short or wide screens: no room between the name and the showcase for the last sentence.
    (The Chinese sentence is one line, so i18n.css brings it back down to 680px.) */
-@media (max-height: 819px) {
+@media (max-height: 819px), (min-aspect-ratio: 17/10) {
     .hero-text .hero-intro-now { display: none; }
+}
+/* Very wide, short windows: the experience line goes as well. */
+@media (min-aspect-ratio: 21/10) {
+    .hero-text .hero-intro-exp { display: none; }
 }
 
 /* ══ Site actions: LinkedIn, email, language toggle (top-right corner) ══
@@ -172,7 +175,7 @@ a.card { cursor: pointer; }
 }
 .card-title {
     font-family: 'Old Standard TT', serif;
-    font-size: clamp(15px, 1.05vw, 20px);
+    font-size: clamp(14px, 1.05vw, 20px);
     font-weight: 400;
     line-height: 1.15;
     transition: font-size var(--grow) cubic-bezier(0.4, 0, 0.2, 1);
@@ -260,7 +263,7 @@ a.card { cursor: pointer; }
     overflow: hidden;
     padding: 4px 8px;
     font-family: 'DM Sans', sans-serif;
-    font-size: clamp(12px, 0.78vw, 15px);
+    font-size: clamp(12px, 0.78vw, 16px);
     line-height: 1.3;
     color: #fff;
     white-space: nowrap;
@@ -300,6 +303,7 @@ a.card { cursor: pointer; }
 .hero-text p:nth-of-type(1)          { animation-delay: 0.18s; }
 .hero-text p:nth-of-type(2)          { animation-delay: 0.26s; }
 .hero-text p:nth-of-type(3)          { animation-delay: 0.34s; }
+.hero-text p:nth-of-type(4)          { animation-delay: 0.42s; }
 .showcase .card                      { animation-delay: calc(0.42s + var(--n) * 0.07s); }
 .site-actions > :nth-child(1)         { animation-delay: 0.74s; }
 .site-actions > :nth-child(2)         { animation-delay: 0.80s; }
@@ -350,8 +354,8 @@ a.card { cursor: pointer; }
     }
     /* Phone: the role and the first sentence; the last sentence would run into the koala. */
     .hero-intro { max-width: calc(100vw - 48px); }
-    .hero-text .hero-intro-lead { line-height: 1.35; }
-    .hero-text .hero-intro-more { margin-top: 8px; font-size: 13px; }
+    .hero-text .hero-intro-lead { line-height: 1.35; margin-bottom: 8px; }
+    .hero-text .hero-intro-more { font-size: 14px; }
     .hero-text .hero-intro-now { display: none; }
 
     /* Showcase: the strip keeps one height; the open card widens and the others shrink to slivers.
@@ -385,7 +389,7 @@ a.card { cursor: pointer; }
     }
     .card-chip { font-size: 10px; }
     .card-title,
-    .slide.is-active .card-title { font-size: 17px; }
+    .slide.is-active .card-title { font-size: 16px; }
     .summary,
     .slide:last-child .summary {
         position: fixed;
@@ -396,7 +400,7 @@ a.card { cursor: pointer; }
         width: auto;
     }
     .summary-text { font-size: 14px; }
-    .skill-tag { font-size: 11px; }
+    .skill-tag { font-size: 12px; }
 }
 
 /* ══ Mobile landscape ══ */

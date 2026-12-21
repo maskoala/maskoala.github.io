@@ -39,7 +39,7 @@
     padding: 40px;
     color: var(--ink);
     font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.6;
 }
 .fig p,
@@ -67,7 +67,7 @@
     background: var(--accent);
     color: #fff;
     font-family: 'DM Sans', sans-serif;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1;
     flex-shrink: 0;
@@ -111,7 +111,7 @@
     border-radius: 6px;
 }
 .node strong {
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.4;
 }
 .node-who {
@@ -121,7 +121,7 @@
     letter-spacing: 0.04em;
 }
 .node-desc {
-    font-size: 13px;
+    font-size: 12px;
     line-height: 1.55;
     color: var(--muted);
 }
@@ -146,7 +146,7 @@
     align-items: flex-start;
     gap: 12px;
     margin-bottom: 18px !important;
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.5;
 }
@@ -161,7 +161,7 @@
 }
 .st-shot figcaption {
     margin-bottom: 8px;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--muted);
 }
@@ -203,7 +203,7 @@
     font-size: 16px;
 }
 .ladder-row span:not(.ladder-n) {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
 }
 .ladder-n {
@@ -366,7 +366,7 @@
     font-size: 16px;
 }
 .lane-chip div span {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
 }
 .lane-tag {
@@ -389,7 +389,7 @@
     min-width: 64px;
     padding: 0 12px;
     border-radius: 999px;
-    font-size: 13px;
+    font-size: 12px;
 }
 
 /* ── 圖：互動式報告 ── */
@@ -411,7 +411,7 @@
     position: absolute;
     width: 30px;
     height: 30px;
-    font-size: 15px;
+    font-size: 14px;
     transform: translate(-50%, -50%);
     box-shadow: 0 0 0 4px rgba(240, 71, 20, 0.25);
 }
@@ -428,7 +428,7 @@
 }
 .callouts strong {
     display: block;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.4;
 }
 .callouts p {
@@ -442,7 +442,7 @@
 }
 .callouts .callouts-note p {
     margin-top: 0;
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.7;
     color: var(--ink);
 }
@@ -474,7 +474,7 @@
     border: 1.5px solid var(--c);
     border-bottom: 0;
     border-radius: 6px 6px 0 0;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     line-height: 1.5;
     letter-spacing: 0.04em;
@@ -495,7 +495,7 @@
     margin-top: 30px;
 }
 .rule-main {
-    font-size: 17px;
+    font-size: 16px;
     font-weight: 700;
     line-height: 1.5;
 }
@@ -554,10 +554,10 @@
     padding-left: 2px;
 }
 .burst-times strong {
-    font-size: 15px;
+    font-size: 14px;
 }
 .burst-times span {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
 }
 .burst-bar {
@@ -566,7 +566,7 @@
     margin-top: 14px;
     border-radius: 4px;
     overflow: hidden;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     text-align: center;
     line-height: 30px;
@@ -601,9 +601,9 @@
     border-left: 1px solid #cfcfcf;
 }
 .stat strong {
-    font-family: 'Old Standard TT', serif;
+    font-family: var(--font-head);
     font-size: 52px;
-    font-weight: 700;
+    font-weight: var(--fw-head);
     line-height: 1.1;
 }
 .stat span {
@@ -737,7 +737,7 @@
         gap: 16px;
     }
     .st-head {
-        font-size: 15px;
+        font-size: 14px;
     }
     .ladder-row:nth-child(n) {
         margin-left: 0;
@@ -782,7 +782,7 @@
         row-gap: 10px;
     }
     .burst-bar {
-        font-size: 11px;
+        font-size: 12px;
     }
     .stat-row {
         grid-template-columns: repeat(2, minmax(0, 1fr));

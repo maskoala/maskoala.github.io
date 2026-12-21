@@ -10,6 +10,13 @@ prevImg: "/images/viscovery/hero.webp"
 nextTitle: "ICS"
 nextHref: "/ics/"
 nextImg: "/images/ics/hero.webp"
+summary:
+  product: "An energy rental and yield platform on the TRON blockchain. It cuts users’ transfer fees by up to 80% and generates on-chain yield for capital holders."
+  role: "Product Owner & Design Lead. I owned business logic, product specs, UX design, and the development process."
+  challenge: "Two systems built from 0 to 1: yield products and energy rental. After Soft Launch, a hidden flaw in the core matching logic left users unable to earn returns."
+  impact:
+    - "After the fix, the matching success rate returned to nearly 100%, and small depositors earned interest as well"
+    - "After launch, 4 high-volume B2B clients switched to the platform, with daily volume reaching 1,000–3,000 transactions"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -17,40 +24,20 @@ nextImg: "/images/ics/hero.webp"
     <h1>Designing a Web3 Matching Engine as a Product Owner</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container">
         <img src="/images/hangie/hero.webp" alt="Hangie App — Energy Rental Platform">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>Role</h3>
-            <p class="body-text">Product Owner & Design Lead</p>
-        </div>
-        <div class="meta-block">
-            <h3>Challenge</h3>
-            <p class="body-text">A blockchain financial product built from 0 to 1. After Soft Launch, a hidden flaw in the core matching logic left users unable to earn returns.</p>
-        </div>
-        <div class="meta-block">
-            <h3>Impact</h3>
-            <ul class="impact-list">
-                <li>Aligned the team with a logic flowchart drawn live, and fixed the matching engine</li>
-                <li>The energy rental API handles 1,000–3,000 B2B transactions a day</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>I built an energy rental and financial aggregation platform on TRON from zero. When a logic flaw surfaced in the matching engine after Soft Launch, I studied the blockchain mechanics myself, drew the decision tree live with the engineering team, and restructured the logic until the system ran stably.</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
-    <div class="page-nav-header">ON THIS PAGE</div>
+    <div class="page-nav-header">On this page</div>
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
         <li><a href="#" class="page-nav-item" data-target="modular-arch">Modular Architecture</a></li>
@@ -61,9 +48,10 @@ nextImg: "/images/ics/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="reflection">Reflection</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 64px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
         <p class="body-text">Hangie is an energy rental and financial aggregation platform on the TRON blockchain. It cuts users' on-chain transfer fees by up to 80% and generates yield for capital holders. The core product challenge was turning abstract ideas like "energy" and "staking" into a financial product that people outside crypto can understand.</p>
@@ -323,3 +311,6 @@ nextImg: "/images/ics/hero.webp"
     </div>
 </div>
 #}
+
+</div>{# .case-main #}
+</div>{# .case-body #}

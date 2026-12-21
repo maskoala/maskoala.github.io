@@ -10,6 +10,12 @@ prevImg: "/images/hangie/hero.webp"
 nextTitle: "ACCUPASS"
 nextHref: "/zh/accupass/"
 nextImg: "/images/accupass/hero.webp"
+summary:
+  product: "公司第一套 Design System，供 B2C 遊戲入口、B2B 代理商後台與體育賽事後台共用，支援 PC、Mobile Web 與 Native App 三端。"
+  role: "身為資深 UI/UX 設計師，主導 Design System 建立，從規範定義、架構設計和 Token Pipeline 建置，到推動跨部門採用。"
+  challenge: "公司缺乏任何系統化的設計規範，每啟動一個新專案，團隊就要重新定義一次字級、間距與色票。"
+  impact:
+    - "新專案啟動時省略 1–2 週基礎樣式設定"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -17,39 +23,18 @@ nextImg: "/images/accupass/hero.webp"
     <h1>打造可擴充的多品牌設計系統</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="ics-hero">
         <img src="/images/ics/hero.webp" alt="ICS Design System" class="ics-hero-img">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>角色</h3>
-            <p class="body-text">資深 UI/UX 設計師</p>
-        </div>
-        <div class="meta-block">
-            <h3>挑戰</h3>
-            <p class="body-text">產品線橫跨 B2C 與 B2B，視覺風格差異極大，卻缺乏任何系統化規範，每啟動一個新專案，團隊就重新造一次輪子。</p>
-        </div>
-        <div class="meta-block">
-            <h3>成果</h3>
-            <ul class="impact-list">
-                <li>建立雙層架構 Design System，涵蓋多條產品線與三端平台（PC / Mobile Web / Native App）</li>
-                <li>新專案啟動時省略 1–2 週基礎樣式設定</li>
-                <li>透過 Design Token Pipeline 實現設計與開發的單一真實來源</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>主動發起並主導了公司第一套 Design System：從零建立雙層架構（Foundation Layer + Creative Layer），透過 Design Token 打通設計與開發語言。</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
     <div class="page-nav-header">本頁內容</div>
     <ul class="page-nav-list">
@@ -60,9 +45,10 @@ nextImg: "/images/accupass/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="impact">成果與效益</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 64px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>背景</h2>
         <p class="body-text">ICS 的產品包含 B2C 遊戲入口、B2B 代理商後台、體育賽事後台，且必須同時支援 PC、Mobile Web (H5) 與 Native App 三端。在缺乏系統化規範前，團隊面臨「營運債 (Operational Debt)」：</p>
@@ -77,7 +63,7 @@ nextImg: "/images/accupass/hero.webp"
     </div>
     <div class="text-block">
         <h4 class="phase-label">溝通高成本</h4>
-        <p class="body-text">前端工程師憑感覺「目測」間距（出現 9px, 13px 等奇數），導致 QA 階段充滿了不必要的像素修正（Pixel-pushing）。</p>
+        <p class="body-text">交付方式是「截圖 + 標注」，工程師做出來的畫面和設計稿之間有落差。</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">我的角色</h4>
@@ -258,3 +244,6 @@ nextImg: "/images/accupass/hero.webp"
         <p class="body-text">透過 Token Pipeline 與 8pt Grid 的約束，開發產出的 UI 更貼近設計稿，QA 階段的像素修正（Design Bug）變少。</p>
     </div>
 </div>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

@@ -10,6 +10,13 @@ prevImg: "/images/accupass/hero.webp"
 nextTitle: "Viscovery"
 nextHref: "/zh/viscovery/"
 nextImg: "/images/viscovery/hero.webp"
+summary:
+  product: "協助 UX 走查的 AI agent，模擬真人實際操作產品、體驗所有流程，整理出問題與優化方案。"
+  role: "資深產品設計師，負責整套系統的開發設計：制定 agent 的判斷標準、資料庫內容與優先級，設計它操作產品的方式、角色分工流程、人工介入的階段，以及報告的版面。"
+  challenge: "公司的產品線多，每條都需要 UX 走查，但 UX 人力不夠讓每條產品線都有足夠的介入。"
+  impact:
+    - "五個月內找出約 220 個 UX 問題，涵蓋錢包六條主要流程，其中 48 條方案已採納進入開發"
+    - "分享給其他產品線的 PM 試用約兩個月，每條產品線各找出 50 個以上的問題，採納率約六成"
 ---
 {# 中文母稿：spec/case-studies/review/yn.html 的 zh 欄。英文頁是 pages/yn.njk，兩頁的結構和插圖標記一樣，改一邊要記得改另一邊。
    插圖是 HTML 畫的（樣式在 css/yn.css），文字可以直接改；產品截圖在 images/yn/。 #}
@@ -19,38 +26,18 @@ nextImg: "/images/viscovery/hero.webp"
     <h1>打造 UX AI Agent</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container">
         <img src="/images/yn/hero.webp" alt="agent 走查充幣流程的示意：詳情頁只顯示失敗，後台其實記錄了原因">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>角色</h3>
-            <p class="body-text">資深產品設計師</p>
-        </div>
-        <div class="meta-block">
-            <h3>挑戰</h3>
-            <p class="body-text">公司的產品線多，每條都需要 UX 走查，但 UX 人力不夠讓每條產品線都有足夠的介入。</p>
-        </div>
-        <div class="meta-block">
-            <h3>成果</h3>
-            <ul class="impact-list">
-                <li>五個月內找出約 220 個 UX 問題，涵蓋錢包六條主要流程，其中 48 條方案已採納進入開發</li>
-                <li>分享給其他產品線的 PM 試用約兩個月，每條產品線各找出 50 個以上的問題，採納率約六成</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>設計並打造 UX AI agent，讓它模擬真人實際操作產品進行走查。制定判斷標準、資料庫內容、優先級與規範、角色分工流程以及人工介入的階段，並將這套做法分享給其他產品線。</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
     <div class="page-nav-header">本頁內容</div>
     <ul class="page-nav-list">
@@ -64,9 +51,10 @@ nextImg: "/images/viscovery/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="next">它的下一步</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ 情境 ═══ -->
-<div class="section" id="context" style="margin-top: 64px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>情境</h2>
         <p class="body-text">公司的產品線豐富，除了我所在的錢包，還有遊戲、能源租賃、系統開發與瀏覽器等團隊，都會需要 UX 設計師的介入。UX 走查是其中固定的工作，也就是把產品完整操作一遍，記下使用者會卡住的地方，再提出優化方案。而如何在現有的工作流程下提升 UX 在產品中的走查效率，讓每個產品線都能有足夠的 UX 介入來提升使用者體驗，是我們現在面臨的挑戰。</p>
@@ -511,3 +499,6 @@ nextImg: "/images/viscovery/hero.webp"
 
 {# 截圖的 light box：有 data-zoom 的區塊點了會放大裡面那張圖 #}
 <script src="/js/lightbox.js" defer></script>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

@@ -10,6 +10,12 @@ prevImg: "/images/hangie/hero.webp"
 nextTitle: "ACCUPASS"
 nextHref: "/accupass/"
 nextImg: "/images/accupass/hero.webp"
+summary:
+  product: "The company’s first design system, shared by a B2C gaming portal, a B2B agent dashboard, and a sports event back office, on PC, mobile web, and native app."
+  role: "Senior UI/UX Designer. I led the design system from defining the standards and designing the architecture to building the token pipeline and driving adoption across departments."
+  challenge: "The company had no shared design standards. Every new project meant redefining type sizes, spacing, and color palettes."
+  impact:
+    - "New projects skip 1–2 weeks of baseline styling setup"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -17,41 +23,20 @@ nextImg: "/images/accupass/hero.webp"
     <h1>Building a Scalable Multi-Brand Design System</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="ics-hero">
         <img src="/images/ics/hero.webp" alt="ICS Design System" class="ics-hero-img">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>Role</h3>
-            <p class="body-text">Senior UI/UX Designer</p>
-        </div>
-        <div class="meta-block">
-            <h3>Challenge</h3>
-            <p class="body-text">Products spanned B2C and B2B with very different visual styles and no shared design standards. Every new project started from scratch.</p>
-        </div>
-        <div class="meta-block">
-            <h3>Impact</h3>
-            <ul class="impact-list">
-                <li>Built a twin-layer design system covering multiple product lines on three platforms (PC, mobile web, native app)</li>
-                <li>New projects skip 1–2 weeks of baseline styling setup</li>
-                <li>Design tokens became the single source of truth shared by design and engineering</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>I proposed and led the company's first design system: a twin-layer architecture (Foundation Layer + Creative Layer) built from scratch, with design tokens connecting design and development.</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
-    <div class="page-nav-header">ON THIS PAGE</div>
+    <div class="page-nav-header">On this page</div>
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="overview">Overview</a></li>
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
@@ -60,9 +45,10 @@ nextImg: "/images/accupass/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 64px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
         <p class="body-text">ICS's products included a B2C gaming portal, a B2B agent dashboard, and a sports event back office, all running on PC, mobile web (H5), and native app. Before there were shared standards, the team was carrying operational debt:</p>
@@ -77,7 +63,7 @@ nextImg: "/images/accupass/hero.webp"
     </div>
     <div class="text-block">
         <h4 class="phase-label">High Communication Cost</h4>
-        <p class="body-text">Front-end engineers eyeballed spacing, producing values like 9px and 13px, and QA filled up with pixel corrections.</p>
+        <p class="body-text">Handoff meant screenshots and annotations, which left a gap between the designs and what got built.</p>
     </div>
     <div class="text-block">
         <h4 class="phase-label">My Role</h4>
@@ -258,3 +244,6 @@ nextImg: "/images/accupass/hero.webp"
         <p class="body-text">With the token pipeline and the 8pt grid, built UI matched the design specs more closely, and QA saw fewer pixel corrections.</p>
     </div>
 </div>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

@@ -1,0 +1,121 @@
+{#- Homepage, second version (preview at /v2/ and /zh/v2/).
+    Left: name, koala, role, about, two links (LinkedIn, email). Centre: the stack of project clips. Right: every project with one line.
+    Data from the page's frontmatter:
+      whoRole   job title under the name
+      about     list of sentences under the title
+      cards     one per project: name, title, summary, note (the highlight in the koala's bubble), href,
+                focusVideo + focusPoster (720 × 1080 clip and its first frame)
+    Styles: css/home-v2.css · behaviour: js/home-v2.js -#}
+<main class="stage" id="stage">
+    {#- Background lines. Inside .stage so the difference-blended text has the white page and the clips behind it. #}
+    <canvas class="bg" id="bg" aria-hidden="true"></canvas>
+
+    {#- Project clips. js/home-v2.js places them along a J: the one in front faces the viewer, the rest trail down and
+        hook to the left, each a little smaller. Drag to move through them. This block comes before the text in the
+        markup so the text paints over the clips (see the note on difference mode in css/home-v2.css). #}
+    <div class="stack-wrap">
+        <div class="stack" id="stack">
+            {%- for c in cards %}
+            <a class="pcard" href="{{ c.href }}" data-i="{{ loop.index0 }}" data-note="{{ c.note }}" draggable="false" aria-label="{{ c.title }}">
+                {%- if c.focusPoster %}
+                <img class="pcard-media" src="{{ c.focusPoster }}" alt="" decoding="async" draggable="false">
+                {%- endif %}
+                {%- if c.focusVideo %}
+                <video class="pcard-media" muted loop playsinline preload="none"{% if c.focusPoster %} poster="{{ c.focusPoster }}"{% endif %}>
+                    <source src="{{ c.focusVideo }}" type="video/mp4">
+                </video>
+                {%- endif %}
+            </a>
+            {%- endfor %}
+        </div>
+    </div>
+
+
+    <header class="who">
+        <div class="who-top">
+            <h1 class="who-name site-name">Choonie Chang</h1>
+            {#- Koala behind the first "o". The arm (.koala-arm, two groups) waves around the shoulder. The head
+                (.koala-head, three groups so the paint order stays as drawn) sways around the neck. Each eye is drawn
+                twice: an arc (.koala-eye-arc, the resting look) and a dot (.koala-eye-dot, looking at the visitor). #}
+            <span class="koala" id="koala" aria-hidden="true">
+                <svg viewBox="0 0 56 45" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g class="koala-head">
+                        <rect x="36" y="5.85547" width="12.9688" height="14.8487" rx="6.48442" transform="rotate(-6.98316 36 5.85547)" fill="#D9D9D9"/>
+                        <ellipse cx="42.5524" cy="12.1549" rx="3.5" ry="4" transform="rotate(-17.7415 42.5524 12.1549)" fill="#EEEEEE"/>
+                    </g>
+                    <rect x="10" y="26.2886" width="32" height="10" rx="5" fill="#F04714"/>
+                    <g class="koala-arm"><rect x="34" y="31.6807" width="14.6902" height="10" rx="5" transform="rotate(-45.0786 34 31.6807)" fill="#F04714"/></g>
+                    <rect x="8.41016" y="32.2788" width="14.6902" height="10" rx="5" transform="rotate(2.34986 8.41016 32.2788)" fill="#F04714"/>
+                    <path d="M11.7772 31.1182C12.3602 28.34 14.8105 26.3506 17.6492 26.3506H34.3508C37.1895 26.3506 39.6397 28.34 40.2228 31.1182L41.4821 37.1182C42.2646 40.8465 39.4195 44.3506 35.61 44.3506H16.39C12.5805 44.3506 9.73543 40.8465 10.5179 37.1182L11.7772 31.1182Z" fill="#F04714"/>
+                    <g class="koala-head">
+                        <path d="M8.55957 14.1609C8.55957 8.54034 12.7968 3.82382 18.3853 3.22379L28.1933 2.1707C33.1033 1.64351 37.7629 4.45303 39.5884 9.04144L41.5581 13.9921C44.2234 20.6913 39.8311 28.1004 32.6746 28.9769L20.8969 30.4195C14.3404 31.2226 8.55957 26.1067 8.55957 19.5011L8.55957 14.1609Z" fill="#D9D9D9"/>
+                        <rect y="12.1401" width="15.31" height="16.007" rx="7.655" transform="rotate(-6.98316 0 12.1401)" fill="#D9D9D9"/>
+                    </g>
+                    <g class="koala-arm">
+                        <rect x="42.0059" y="25.5527" width="9.82993" height="8.65603" rx="4.32801" transform="rotate(-40.3468 42.0059 25.5527)" fill="#D9D9D9"/>
+                        <rect x="42.7363" y="20.9097" width="5.37264" height="5.88919" rx="2.68632" transform="rotate(-11.4496 42.7363 20.9097)" fill="#D9D9D9"/>
+                        <rect x="46" y="19.3452" width="5.37264" height="5.88919" rx="2.68632" transform="rotate(-11.4496 46 19.3452)" fill="#D9D9D9"/>
+                        <rect x="49" y="21.3452" width="5.37264" height="5.88919" rx="2.68632" transform="rotate(-11.4496 49 21.3452)" fill="#D9D9D9"/>
+                    </g>
+                    <rect x="20.3965" y="33.2788" width="9.82993" height="8.65603" rx="4.32801" transform="rotate(2.62368 20.3965 33.2788)" fill="#D9D9D9"/>
+                    <rect x="23" y="32.3452" width="5.37264" height="5.88919" rx="2.68632" transform="rotate(-11.4496 23 32.3452)" fill="#D9D9D9"/>
+                    <path d="M32 28.2788H27L31.3333 32.2788L32 28.2788Z" fill="#D9D9D9"/>
+                    <g class="koala-head">
+                        <path class="koala-eye-arc" d="M19.5 15.2788C20 14.2788 21 13.7788 22 14.2788" stroke-width="2" stroke-linecap="round" stroke="black"/>
+                        <path class="koala-eye-arc" d="M35.5 11.7786C35.9997 11.2786 37 11.2788 37.4994 11.7786" stroke-width="2" stroke-linecap="round" stroke="black"/>
+                        <circle class="koala-eye-dot" cx="20.75" cy="15" r="1.9" fill="#070707"/>
+                        <circle class="koala-eye-dot" cx="36.5" cy="12.1" r="1.9" fill="#070707"/>
+                        <ellipse cx="30" cy="22.2788" rx="7" ry="6" fill="#EEEEEE"/>
+                        <ellipse cx="10.5" cy="19.2788" rx="3.5" ry="4" fill="#EEEEEE"/>
+                        <rect x="25.0889" y="10.8091" width="7.80058" height="12.3901" rx="3.90029" transform="rotate(-6.98316 25.0889 10.8091)" fill="#070707"/>
+                    </g>
+                </svg>
+            </span>
+            {#- What the koala says: one highlight of the project in front. Filled by js/home-v2.js from data-note. #}
+            <span class="bubble-anchor"><span class="bubble" id="bubble" aria-live="polite"><span class="bubble-text"></span></span></span>
+        </div>
+        <p class="who-role">{{ whoRole }}</p>
+        <div class="who-about">
+            {%- for line in about %}
+            <p>{{ line }}</p>
+            {%- endfor %}
+        </div>
+        <div class="who-links">
+            <a class="sq" href="https://www.linkedin.com/in/yuhuaichang/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M38.2857 16C39.25 16 40 16.8036 40 17.7143V38.2857C40 39.25 39.25 40 38.2857 40H17.7143C16.75 40 16 39.25 16 38.2857V17.7143C16 16.8036 16.75 16 17.7143 16H38.2857ZM23.2321 36.5714H23.2857V25.1071H19.6964V36.5714H23.2321ZM21.4643 19.4286C20.3393 19.4286 19.4286 20.3393 19.4286 21.5179C19.4286 22.6429 20.3393 23.5536 21.4643 23.5536C22.5893 23.5536 23.5536 22.6429 23.5536 21.5179C23.5536 20.3393 22.5893 19.4286 21.4643 19.4286ZM36.5714 36.5714V30.3036C36.5714 27.1964 35.9286 24.8393 32.3393 24.8393C30.5714 24.8393 29.4464 25.8036 28.9643 26.6607H28.9107V25.1071H25.4821V36.5714H29.0714V30.8929C29.0714 29.3929 29.3393 27.9464 31.1607 27.9464C32.9821 27.9464 33.0357 29.6607 33.0357 31V36.5714H36.5714Z"/></svg>
+                <span class="sq-label">LinkedIn</span>
+            </a>
+            <a class="sq" href="mailto:lenezgrand@gmail.com" aria-label="{% if lang == 'zh' %}寄信給我{% else %}Email me{% endif %}">
+                <svg viewBox="0 0 56 56" aria-hidden="true"><path d="M18.25 19H37.75C39.0156 19 40 20.0312 40 21.25C40 21.9531 39.6719 22.6094 39.1094 23.0312L29.3594 30.3438C28.5625 30.9531 27.4375 30.9531 26.6406 30.3438L16.8906 23.0312C16.3281 22.6094 16 21.9531 16 21.25C16 20.0312 17.0312 19 18.25 19ZM16 25.1875L25.2812 32.1719C26.9219 33.3438 29.125 33.3438 30.7188 32.1719L40 25.1875V34C40 35.6406 38.6406 37 37 37H19C17.3594 37 16 35.6406 16 34V25.1875Z"/></svg>
+                <span class="sq-label">Say hi</span>
+            </a>
+        </div>
+    </header>
+
+    <ol class="works" aria-label="{% if lang == 'zh' %}精選作品{% else %}Selected work{% endif %}">
+        {%- for c in cards %}
+        <li class="work" data-i="{{ loop.index0 }}" style="--n: {{ loop.index0 }}">
+            <a class="work-link" href="{{ c.href }}">
+                <span class="work-text">
+                    <span class="work-title">{{ c.title }}</span>
+                    <span class="work-sum">{{ c.summary }}</span>
+                </span>
+                <svg class="work-arrow" viewBox="0 0 54 54" fill="none" aria-hidden="true"><path d="M52.707 1L0.707031 53M26.707 1H52.707V27" stroke="currentColor" stroke-width="2"/></svg>
+            </a>
+            <span class="work-line"><span class="work-fill"></span></span>
+        </li>
+        {%- endfor %}
+    </ol>
+
+    {%- if altHref %}
+    <div class="lang" role="group" aria-label="{% if lang == 'zh' %}語言{% else %}Language{% endif %}">
+        {%- if lang == 'zh' %}
+        <span class="lang-cell is-on" lang="zh-Hant" aria-current="true" aria-label="中文">中</span>
+        <a class="lang-cell" href="{{ altHref }}" data-lang="en" lang="en" aria-label="English">EN</a>
+        {%- else %}
+        <a class="lang-cell" href="{{ altHref }}" data-lang="zh" lang="zh-Hant" aria-label="中文">中</a>
+        <span class="lang-cell is-on" lang="en" aria-current="true" aria-label="English">EN</span>
+        {%- endif %}
+    </div>
+    {%- endif %}
+</main>

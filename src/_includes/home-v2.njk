@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="{% if lang == 'zh' %}zh-Hant{% else %}en{% endif %}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choonie Chang — {% if lang == 'zh' %}資深產品設計師{% else %}Senior Product Designer{% endif %}</title>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-YTJ73KPBRG"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-YTJ73KPBRG');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster+Two:wght@700&family=League+Gothic&family=Old+Standard+TT:wght@700&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <meta property="og:title" content="Choonie Chang — Senior Product Designer">
+    <meta property="og:image" content="https://choonie.me/images/og.webp">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/webp" href="/images/fav.webp">
+    <link rel="stylesheet" href="/css/home-v2.css">
+    <link rel="stylesheet" href="/css/transition.css">
+{% include "lang-head.njk" %}
+    {#- Size the page before the first paint. The layout is drawn for 1920 × 1080 and scaled by --u
+        (one design pixel); type sizes are rounded down to even pixels. Narrow, tall or very short windows get the
+        stacked layout instead (html.is-compact, see css/home-v2.css). #}
+    <script>
+    (function () {
+        var d = document.documentElement;
+        function even(v, min) { return Math.max(min, 2 * Math.floor(v / 2)) + 'px'; }      // never larger than the scaled design
+        function size() {
+            var w = window.innerWidth, h = window.innerHeight;
+            var compact = w <= 900 || w / h < 1.1 || h < 560;
+            d.classList.toggle('is-compact', compact);
+            ['--u', '--fs-name', '--fs-h', '--fs-hz', '--fs-body', '--fs-btn', '--fs-sm'].forEach(function (p) { d.style.removeProperty(p); });
+            if (compact) return;
+            var s = Math.max(0.5, Math.min(w / 1920, h / 1080, 1.25));
+            d.style.setProperty('--u', s + 'px');
+            d.style.setProperty('--fs-name', even(128 * s, 48));
+            d.style.setProperty('--fs-h', even(48 * s, 20));
+            d.style.setProperty('--fs-hz', even(36 * s, 18));
+            d.style.setProperty('--fs-body', even(24 * s, 12));
+            d.style.setProperty('--fs-btn', even(18 * s, 14));
+            d.style.setProperty('--fs-sm', even(16 * s, 12));
+        }
+        size();
+        window.addEventListener('resize', size);
+        if (sessionStorage.getItem('page-transition')) { d.classList.add('transition-arriving'); d.classList.add('skip-intro'); }
+    })();
+    </script>
+</head>
+<body>
+
+<div class="page-transition">
+    <div class="overlay">
+        <img class="overlay-icon" src="/images/fav.webp" alt="">
+        <span class="overlay-text">Choonie Chang</span>
+    </div>
+</div>
+
+{{ content | safe }}
+
+<script src="/js/home-v2.js"></script>
+<script src="/js/transition.js"></script>
+</body>
+</html>

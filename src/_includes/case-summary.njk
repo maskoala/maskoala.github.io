@@ -1,0 +1,41 @@
+{#- Case summary under the page title: product, role, challenge, impact (2 × 2).
+    Data: `summary` in the page's frontmatter. product, role and challenge are one string each;
+    impact is a list of one or two results. Styles: .case-summary in css/shared.css. -#}
+{%- if lang == 'zh' -%}
+    {%- set L = { product: '產品', role: '角色', challenge: '挑戰', impact: '成果' } -%}
+{%- else -%}
+    {%- set L = { product: 'Product', role: 'Role', challenge: 'Challenge', impact: 'Impact' } -%}
+{%- endif -%}
+<div class="case-summary">
+    <div class="summary-card">
+        <div class="summary-row">
+            <div class="summary-block">
+                <h3>{{ L.product }}</h3>
+                <p class="body-text">{{ summary.product }}</p>
+            </div>
+            <div class="summary-block">
+                <h3>{{ L.role }}</h3>
+                <p class="body-text">{{ summary.role }}</p>
+            </div>
+        </div>
+        <div class="summary-divider" aria-hidden="true"><img src="/images/ui/summary-star.svg" alt="" width="16" height="16"></div>
+        <div class="summary-row">
+            <div class="summary-block">
+                <h3>{{ L.challenge }}</h3>
+                <p class="body-text">{{ summary.challenge }}</p>
+            </div>
+            <div class="summary-block">
+                <h3>{{ L.impact }}</h3>
+                {%- if summary.impact | length > 1 %}
+                <ul class="impact-list">
+                    {%- for item in summary.impact %}
+                    <li>{{ item }}</li>
+                    {%- endfor %}
+                </ul>
+                {%- else %}
+                <p class="body-text">{{ summary.impact | first }}</p>
+                {%- endif %}
+            </div>
+        </div>
+    </div>
+</div>

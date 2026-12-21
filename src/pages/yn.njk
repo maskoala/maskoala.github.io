@@ -10,6 +10,13 @@ prevImg: "/images/accupass/hero.webp"
 nextTitle: "Viscovery"
 nextHref: "/viscovery/"
 nextImg: "/images/viscovery/hero.webp"
+summary:
+  product: "An AI agent for UX walkthroughs. It uses the product the way a real person would, goes through every flow, and reports the problems it finds with proposed fixes."
+  role: "Senior Product Designer. I designed and built the whole system: its standards for judging problems, what goes into its knowledge base and which source wins, how it operates the product, how its roles split the work, where a human steps in, and the layout of its reports."
+  challenge: "The company has many product lines, and every one of them needs UX walkthroughs. There aren’t enough UX designers to give each line the attention it needs."
+  impact:
+    - "Found about 220 UX issues in five months across the wallet’s six main flows. 48 proposals were adopted and went into development."
+    - "Shared with PMs on other product lines for about two months. Each line found more than 50 issues, and about 60% of the proposals were adopted."
 ---
 {# English copy: the `en` column of spec/case-studies/review/yn.html (written fresh from the Chinese master, not translated line by line).
    The diagrams are HTML (styles in css/yn.css), so their text is edited here. Product screenshots are in images/yn/. #}
@@ -19,40 +26,20 @@ nextImg: "/images/viscovery/hero.webp"
     <h1>Building a UX AI Agent</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container">
         <img src="/images/yn/hero.webp" alt="The agent walking through a crypto deposit: the detail page only says Failed, while the back office has the reason on record">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>Role</h3>
-            <p class="body-text">Senior Product Designer</p>
-        </div>
-        <div class="meta-block">
-            <h3>Challenge</h3>
-            <p class="body-text">The company has many product lines, and every one of them needs UX walkthroughs. There aren’t enough UX designers to give each line the attention it needs.</p>
-        </div>
-        <div class="meta-block">
-            <h3>Impact</h3>
-            <ul class="impact-list">
-                <li>Found about 220 UX issues in five months across the wallet’s six main flows. 48 proposals were adopted and went into development.</li>
-                <li>Shared with PMs on other product lines for about two months. Each line found more than 50 issues, and about 60% of the proposals were adopted.</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>I designed and built a UX AI agent that walks through the product the way a real person would. I set its standards for judging problems, what goes into its knowledge base and which source wins, how its roles split the work, and where a human steps in. Then I shared the setup with other product lines.</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
-    <div class="page-nav-header">ON THIS PAGE</div>
+    <div class="page-nav-header">On this page</div>
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
         <li><a href="#" class="page-nav-item" data-target="goal">Goal</a></li>
@@ -64,9 +51,10 @@ nextImg: "/images/viscovery/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="next">What’s Next</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 64px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
         <p class="body-text">The company runs several product lines. I work on the wallet, and there are also teams for games, energy rental, system development, and a browser. All of them need a UX designer’s input. One recurring job is the UX walkthrough: use the product from start to finish, note where a user would get stuck, and propose fixes. The challenge was getting more walkthroughs done within the way we already work, so that every product line gets enough UX attention.</p>
@@ -511,3 +499,6 @@ nextImg: "/images/viscovery/hero.webp"
 
 {# Screenshot light box: a block with data-zoom opens the image inside it at full size #}
 <script src="/js/lightbox.js" defer></script>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

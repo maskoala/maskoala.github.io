@@ -10,6 +10,13 @@ prevImg: "/images/yn/hero.webp"
 nextTitle: "Hangie"
 nextHref: "/zh/hangie/"
 nextImg: "/images/hangie/hero.webp"
+summary:
+  product: "AI 影音辨識 SaaS 平台，讓電視台與內容商管理影片、投放廣告。"
+  role: "身為產品設計師，與 PM、演算法團隊和業務協作，負責使用者研究、產品範疇和 UI 設計。"
+  challenge: "AI 技術領先但商業落地困難，單一平台無法滿足三種截然不同的使用者場景。"
+  impact:
+    - "這套 MVP 平台架構協助公司簽下首個 B2B 客戶（電視台）"
+    - "內部標籤工具的影片標籤操作步驟減少 33%（6→4 clicks）"
 ---
 
 <!-- ═══ Hero Title ═══ -->
@@ -17,38 +24,18 @@ nextImg: "/images/hangie/hero.webp"
     <h1>從技術展示到首張 B2B 合約：打造 AI 影音識別 SaaS 生態系</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container">
         <img src="/images/viscovery/hero.webp" alt="Viscovery CMS 平台">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left">
-        <div class="meta-block">
-            <h3>角色</h3>
-            <p class="body-text">產品設計師</p>
-        </div>
-        <div class="meta-block">
-            <h3>挑戰</h3>
-            <p class="body-text">AI 技術領先但商業落地困難，單一平台無法滿足三種截然不同的使用者場景。</p>
-        </div>
-        <div class="meta-block">
-            <h3>成果</h3>
-            <ul class="impact-list">
-                <li>協助公司簽下首個 B2B 客戶（電視台）</li>
-                <li>內部標籤工具的影片標籤操作步驟減少 33%（6→4 clicks）</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>以唯一的產品設計師身分加入 AI 新創團隊，協助產品從技術展示轉型為可營運的 B2B SaaS 平台，並將產品重新規劃為兩個平台。</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
     <div class="page-nav-header">本頁內容</div>
     <ul class="page-nav-list">
@@ -60,9 +47,10 @@ nextImg: "/images/hangie/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="reflection">如果重來</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 40px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>背景</h2>
     </div>
@@ -339,3 +327,6 @@ nextImg: "/images/hangie/hero.webp"
         <p class="body-text">更早納入其他部門的意見。這個專案初期，第一版產品主要參考 PM 與產品端的想法，沒有納入業務與其他部門的意見。後來透過業務端接觸到電視台的實際使用情境，才發現原本的方向與客戶需求有根本性落差，最終導致整個系統介面的重做。如果重來，我會在定義產品方向的階段，就把業務與其他部門的意見帶進來。之後將設計稿作為跨部門共用的 spec，也是從這次經驗來的。</p>
     </div>
 </div>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

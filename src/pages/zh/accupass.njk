@@ -10,6 +10,12 @@ prevImg: "/images/ics/hero.webp"
 nextTitle: "UX AI Agent"
 nextHref: "/zh/yn/"
 nextImg: "/images/yn/hero.webp"
+summary:
+  product: "ACCUPASS 是台灣領先的活動平台，主辦單位用它建立活動頁面、管理報名與票務，參加者用它探索活動。"
+  role: "Design Lead，帶領三位設計師，從零發起並推動品牌重塑專案。"
+  challenge: "公司沒有明確的品牌策略，行銷、設計與業務各自詮釋品牌，每一檔活動的素材看起來都像不同的品牌。"
+  impact:
+    - "產出一份完整的品牌準則，讓非設計人員也能依循品牌精神製作素材，不必每次都諮詢設計團隊。"
 ---
 {# 中文母稿：spec/case-studies/review/accupass.html 的 zh 欄。英文頁是 pages/accupass.njk，兩頁結構相同，改一邊要記得改另一邊。 #}
 
@@ -18,38 +24,18 @@ nextImg: "/images/yn/hero.webp"
     <h1>在台灣最大活動平台主導品牌重塑</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container accupass-hero">
         <img src="/images/accupass/hero.webp" alt="ACCUPASS 品牌重塑">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left accupass-meta-left">
-        <div class="meta-block">
-            <h3>角色</h3>
-            <p class="body-text">Design Lead</p>
-        </div>
-        <div class="meta-block">
-            <h3>挑戰</h3>
-            <p class="body-text">公司沒有品牌策略，每位成員各自詮釋品牌，導致對外溝通不一致。</p>
-        </div>
-        <div class="meta-block">
-            <h3>成果</h3>
-            <ul class="impact-list">
-                <li>四週內從零建立品牌人格定義與設計準則</li>
-                <li>讓設計團隊與行銷部門擁有共同的品牌語言</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>帶領三位設計師，從零發起並推動品牌重塑專案，透過全公司的關鍵字訪談與品牌擬人化流程，建立 ACCUPASS 的品牌人格與設計準則。</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
     <div class="page-nav-header">本頁內容</div>
     <ul class="page-nav-list">
@@ -62,9 +48,10 @@ nextImg: "/images/yn/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="impact">成果與收穫</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 40px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>背景</h2>
     </div>
@@ -304,3 +291,6 @@ nextImg: "/images/yn/hero.webp"
         <p class="body-text">由於全公司都參與了關鍵字訪談，品牌不再像是設計團隊單方面制定的規範。行銷、業務與工程都參與了品牌的形成，後續的推行因此順利許多。</p>
     </div>
 </div>
+
+</div>{# .case-main #}
+</div>{# .case-body #}

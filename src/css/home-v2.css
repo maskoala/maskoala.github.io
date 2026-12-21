@@ -1,0 +1,501 @@
+/* ── Homepage, second version (preview at /v2/ and /zh/v2/) ──
+   Markup: _includes/home-v2-body.njk · behaviour: js/home-v2.js
+
+   The page is drawn for 1920 × 1080. The inline script in _includes/home-v2.njk sets:
+     --u         one design pixel, so a length is calc(N * var(--u))
+     --fs-*      type sizes, rounded down to even pixels
+   The left block hangs from the left edge, the list from the right edge and the stack from the centre,
+   so a window wider or taller than 16:9 only gains empty space.
+   html.is-compact (narrow, tall or very short windows) is the stacked, scrolling layout at the end of this file.
+
+   Text that may be crossed by a clip is white in difference mode: black on the page, inverted over a clip.
+   It blends with what .stage painted before it, so (1) it comes after the stack in the markup and
+   (2) nothing between it and .stage may create a stacking context: no z-index, transform, translate
+   or opacity on .who, .works or .work. */
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --orange: #f04714;
+    --ink: #000;
+    /* defaults, used until the inline script has run */
+    --u: 1px;
+    --fs-name: 128px;
+    --fs-h: 48px;
+    --fs-hz: 36px;
+    --fs-body: 24px;
+    --fs-btn: 18px;
+    --fs-sm: 16px;
+}
+
+html, body { height: 100%; }
+body {
+    background: #fff;
+    color: var(--ink);
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+
+/* One stacking context for the whole page (see the note on difference mode above). */
+.stage {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* ── Background: rows of lines in a shallow valley, tangled on the left and combed straight on the right ── */
+.bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+/* ══ Centre: project clips ══ */
+/* js/home-v2.js places every clip each frame (position along the J, scale, the lean while moving).
+   isolation keeps the clips' z-index inside this box, so the text after it in the markup paints over them. */
+.stack-wrap {
+    position: absolute;
+    left: calc(50% - 317 * var(--u));
+    top: calc(265 * var(--u));
+    width: calc(480 * var(--u));
+    height: calc(613 * var(--u));
+    isolation: isolate;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+.is-dragging .stack-wrap,
+.is-dragging .pcard { cursor: grabbing; }
+.stack { position: absolute; inset: 0; }
+.pcard {
+    position: absolute;
+    inset: 0;
+    display: block;
+    overflow: hidden;
+    background: #111;
+    cursor: grab;
+    box-shadow: 0 calc(24 * var(--u)) calc(56 * var(--u)) rgba(0, 0, 0, 0.26);
+    will-change: transform, opacity;
+    -webkit-user-drag: none;
+}
+/* The picture is a little larger than its frame, so it can slide inside it while the clip moves. */
+.pcard-media {
+    position: absolute;
+    left: 0;
+    top: -6%;
+    width: 100%;
+    height: 112%;
+    object-fit: cover;
+    pointer-events: none;
+    will-change: transform;
+}
+/* Clips further back are darker. --dim is set by the script. */
+.pcard::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: #000;
+    opacity: var(--dim, 0);
+    pointer-events: none;
+}
+
+/* ══ Left: name, koala, title, about, links ══ */
+.who {
+    position: absolute;
+    left: calc(47 * var(--u));
+    top: calc(101 * var(--u));
+    width: calc(600 * var(--u));
+}
+/* 1em here is the size of the name, so the koala and its bubble stay on the "o" at every scale. */
+.who-top {
+    position: relative;
+    font-size: var(--fs-name);
+    line-height: 1;
+}
+.who-name {
+    position: relative;
+    z-index: 2;
+    font-family: 'Lobster Two', cursive;
+    font-weight: 700;
+    font-size: 1em;
+    line-height: 1;
+    white-space: nowrap;
+}
+.who-role,
+.who-about {
+    color: #fff;
+    mix-blend-mode: difference;
+}
+.who-role {
+    margin-top: calc(16 * var(--u));
+    margin-left: calc(19 * var(--u));
+    font-family: 'League Gothic', 'Noto Sans TC', sans-serif;
+    font-weight: 400;
+    font-size: var(--fs-h);
+    line-height: 1;
+}
+.who-about {
+    /* body copy is lighter than the titles: 60%, light weight */
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 300;
+    margin-top: calc(10 * var(--u));
+    margin-left: calc(22 * var(--u));
+    width: calc(570 * var(--u));
+    font-size: var(--fs-body);
+    line-height: 1.3;
+}
+.who-about p + p { margin-top: 0.3em; }
+.who-links {
+    display: flex;
+    gap: calc(13 * var(--u));
+    margin-top: calc(32 * var(--u));
+    margin-left: calc(19 * var(--u));
+}
+/* Icon and label on a black bar, square-cornered like the language toggle. Hover: the colours swap.
+   The icon's drawing has its own margin (the glyph fills 24 of its 56 units), so the label is pulled toward it. */
+.sq {
+    --sq: max(calc(44 * var(--u)), 34px);
+    height: var(--sq);
+    display: inline-flex;
+    align-items: center;
+    padding-right: calc(16 * var(--u));
+    background: #000;
+    border: 1px solid #000;
+    color: #fff;
+    font-size: var(--fs-btn);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.sq svg { flex: none; width: var(--sq); height: var(--sq); fill: currentColor; }
+.sq-label { margin-left: calc(-4 * var(--u)); }
+a.sq:hover,
+a.sq:focus-visible { background: #fff; color: #000; }
+
+/* ── Koala ── */
+/* Behind the name, on the first "o". The box is as wide as that letter. The clip follows the top of the letter
+   (measured from the font: Lobster Two Bold), so the koala never shows inside the "o" or below it, and it is open
+   upward, so the head is not cut when the koala jumps. If the name's font changes, measure again. */
+.koala {
+    position: absolute;
+    left: 1.055em;
+    top: 0.151em;
+    width: 0.36em;
+    height: 0.289em;
+    z-index: 1;
+    clip-path: polygon(-20% -100%, 120% -100%, 120% 105%, 91.7% 105%, 81.9% 92.4%, 72.2% 86.2%, 62.5% 83.4%, 52.8% 82.7%, 43.1% 84.4%, 33.3% 87.2%, 23.6% 94.1%, 13.9% 105%, -20% 105%);
+}
+.koala svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    transform: translateY(110%);
+}
+.koala.is-up svg { animation: koala-pop 0.75s cubic-bezier(0.2, 0.9, 0.3, 1) forwards; }
+.koala.is-hop svg { animation: koala-hop 0.45s ease-out; transform: none; }
+@keyframes koala-pop {
+    0%   { transform: translateY(110%); }
+    55%  { transform: translateY(-10%); }
+    75%  { transform: translateY(4%); }
+    100% { transform: translateY(0); }
+}
+@keyframes koala-hop {
+    0%, 100% { transform: translateY(0); }
+    40%      { transform: translateY(-10%); }
+}
+/* Now and then the koala looks at the visitor (js/home-v2.js adds .is-look and .is-sway): the eyes turn from
+   arcs into round dots, the head sways around the neck, and the arm waves. Lengths are SVG units. */
+.koala-head {
+    transform-box: view-box;
+    transform-origin: 26px 30px;
+}
+.koala.is-sway .koala-head { animation: koala-sway 1.9s ease-in-out; }
+@keyframes koala-sway {
+    0%, 100% { transform: rotate(0); }
+    18%      { transform: rotate(-7deg); }
+    44%      { transform: rotate(6deg); }
+    68%      { transform: rotate(-4deg); }
+    86%      { transform: rotate(2deg); }
+}
+.koala-eye-arc { transition: opacity 0.15s ease; }
+.koala-eye-dot {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0.3);
+    transition: opacity 0.15s ease, transform 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.5);
+}
+.koala.is-look .koala-eye-arc { opacity: 0; }
+.koala.is-look .koala-eye-dot { opacity: 1; transform: none; }
+/* The arm turns around the shoulder (SVG units). */
+.koala-arm {
+    transform-box: view-box;
+    transform-origin: 36px 34px;
+}
+.koala.is-waving .koala-arm { animation: koala-wave 1.1s ease-in-out; }
+@keyframes koala-wave {
+    0%, 100% { transform: rotate(0); }
+    20%, 60% { transform: rotate(-16deg); }
+    40%, 80% { transform: rotate(12deg); }
+}
+
+/* ── Bubble: one highlight of the project in front ── */
+/* The anchor is placed in ems of the name; the bubble inside sets its own type size.
+   Its bottom edge is 0.04em below the top of the name's box. The tallest letters start at 0.12em (the two "C"),
+   so the bubble clears them. If the name's font changes, measure again. */
+.bubble-anchor {
+    position: absolute;
+    left: 1.47em;
+    bottom: calc(100% - 0.04em);
+    z-index: 3;
+}
+.bubble {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: max-content;
+    max-width: max(calc(430 * var(--u)), 300px);
+    --tail: calc(14 * var(--u));   /* width of the pointer; its height is 1.4 × that */
+    padding: calc(8 * var(--u)) calc(12 * var(--u));
+    /* White with a grey outline. #ccc is 20% black on the white page; a solid colour, so the outline of the
+       box and of the pointer do not add up where they meet. */
+    background: #fff;
+    color: #000;
+    border: 1px solid #ccc;
+    /* round on three corners; the fourth carries the pointer */
+    border-radius: calc(14 * var(--u)) calc(14 * var(--u)) calc(14 * var(--u)) 0;
+    font-family: 'DM Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-size: var(--fs-sm);
+    line-height: 1.35;
+    opacity: 0;
+    transform: translateY(6px) scale(0.94);
+    transform-origin: 0 100%;
+    transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+    pointer-events: none;
+}
+/* The corner that points at the koala: a grey triangle with a white one inside it, one pixel smaller on the
+   two outer sides. The white one starts 2px inside the box, so it covers the box's bottom outline whatever
+   fraction of a pixel the box ends on, and the two shapes read as one. */
+.bubble::before,
+.bubble::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.bubble::before {
+    left: -1px;
+    width: calc(var(--tail) + 1px);
+    height: calc((var(--tail) + 1px) * 1.4);
+    background: #ccc;
+}
+.bubble::after {
+    left: 0;
+    top: calc(100% - 2px);
+    width: calc(var(--tail) - 1.25px);
+    height: calc((var(--tail) - 1.25px) * 1.4 + 2px);
+    background: #fff;
+    clip-path: polygon(0 0, 100% 0, 100% 2px, 0 100%);
+}
+.bubble.is-on { opacity: 1; transform: none; }
+
+/* ══ Right: every project, one line each ══ */
+.works {
+    position: absolute;
+    right: calc(74 * var(--u));
+    top: calc(157 * var(--u));
+    width: calc(620 * var(--u));
+    list-style: none;
+}
+/* The whole row is the target: rows touch each other, the space between them is padding. */
+.work { position: relative; }
+.work-link {
+    display: flex;
+    align-items: center;
+    gap: calc(8 * var(--u));
+    padding: calc(16 * var(--u)) 0 calc(24 * var(--u));
+    color: #fff;
+    mix-blend-mode: difference;
+}
+/* Every row is at full strength. The project in front, or the one pointed at, is marked by the shift below
+   and by the orange line, not by fading the others. */
+.work-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: calc(8 * var(--u));
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.work.is-active .work-text,
+.work.is-hover .work-text { transform: translateX(calc(8 * var(--u))); }
+.work-title {
+    font-family: 'League Gothic', 'Noto Sans TC', sans-serif;
+    font-size: var(--fs-h);
+    line-height: 1;
+}
+.work-sum {
+    font-size: var(--fs-body);
+    line-height: 1.3;
+    opacity: 0.6;
+    font-weight: 300;
+}
+.work-arrow {
+    flex-shrink: 0;
+    width: calc(52 * var(--u));
+    height: calc(52 * var(--u));
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.work.is-active .work-arrow,
+.work.is-hover .work-arrow { transform: translate(calc(5 * var(--u)), calc(-5 * var(--u))); }
+/* Orange line under the project in front only. It grows from left to right: --p is how far (0 … 1, set by the
+   script). Faint at the start, full orange at the head. */
+.work-line {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: calc(8 * var(--u));
+    height: 2px;
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+}
+.work.is-active .work-line { opacity: 1; }
+.work-fill {
+    position: relative;
+    display: block;
+    width: calc(var(--p, 0) * 100%);
+    height: 100%;
+    background: linear-gradient(90deg, rgba(240, 71, 20, 0.12) 0%, rgba(240, 71, 20, 0.6) 55%, #f04714 100%);
+}
+
+/* ══ Language toggle ══ */
+.lang {
+    position: absolute;
+    top: calc(46 * var(--u));
+    right: calc(60 * var(--u));
+    display: flex;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    background: #fff;
+}
+.lang-cell {
+    width: calc(32 * var(--u));
+    height: calc(32 * var(--u));
+    min-width: 28px;
+    min-height: 28px;
+    display: grid;
+    place-items: center;
+    font-size: var(--fs-sm);
+    line-height: 1;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+.lang-cell.is-on { background: #000; color: #fff; }
+a.lang-cell:hover { background: #000; color: #fff; }
+
+/* The name on the page-transition overlay (css/transition.css), in the same face as the name above. */
+.page-transition .overlay-text {
+    font-family: 'Lobster Two', 'Old Standard TT', serif;
+    font-size: 28px;
+    letter-spacing: 0;
+}
+
+/* ══ First load: things arrive in order ══ */
+.who-name, .who-role, .who-about, .who-links, .stack-wrap, .work-link, .lang {
+    opacity: 0;
+    translate: 0 12px;
+    transition: opacity 0.6s ease, translate 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.is-ready .who-name, .is-ready .who-role, .is-ready .who-about, .is-ready .who-links,
+.is-ready .stack-wrap, .is-ready .lang {
+    opacity: 1;
+    translate: 0 0;
+}
+.is-ready .work-link { opacity: 1; translate: 0 0; }
+.is-ready .who-role   { transition-delay: 0.10s; }
+.is-ready .who-about  { transition-delay: 0.18s; }
+.is-ready .who-links  { transition-delay: 0.26s; }
+.is-ready .stack-wrap { transition-delay: 0.30s; }
+.skip-intro .who-name, .skip-intro .who-role, .skip-intro .who-about, .skip-intro .who-links,
+.skip-intro .stack-wrap, .skip-intro .work-link, .skip-intro .lang { transition: none; }
+
+/* ══ Chinese ══ */
+/* League Gothic has no Chinese glyphs and is far narrower than a Chinese face, so titles switch face and size. */
+html[lang="zh-Hant"] .who-role,
+html[lang="zh-Hant"] .work-title {
+    /* 'Case Heading TC' is declared in css/i18n.css */
+    font-family: 'Case Heading TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    font-weight: 700;
+    font-size: var(--fs-hz);
+    line-height: 1.2;
+}
+html[lang="zh-Hant"] .who-about,
+html[lang="zh-Hant"] .work-sum { line-height: 1.5; }
+
+@media (prefers-reduced-motion: reduce) {
+    .bubble, .who-name, .who-role, .who-about, .who-links, .stack-wrap, .work-link, .work-text, .work-arrow, .lang { transition: none; }
+    .koala svg { transform: none; }
+    .koala.is-up svg, .koala.is-hop svg, .koala.is-waving .koala-arm, .koala.is-sway .koala-head { animation: none; }
+}
+
+/* ══ Stacked layout: phones, tablets held upright, narrow or very short windows ══ */
+.is-compact {
+    --u: 0.6px;
+    --fs-name: 56px;
+    --fs-h: 28px;
+    --fs-hz: 24px;
+    --fs-body: 16px;
+    --fs-btn: 14px;
+    --fs-sm: 14px;
+}
+.is-compact body { overflow: auto; height: auto; }
+/* The page scrolls here; the lines stay with the window. */
+.is-compact .bg { position: fixed; height: 100vh; }
+.is-compact .stage {
+    position: relative;
+    inset: auto;
+    overflow: hidden;
+    min-height: 100%;
+    padding: 132px 20px 56px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+.is-compact .who,
+.is-compact .works,
+.is-compact .stack-wrap { position: relative; left: auto; right: auto; top: auto; width: auto; }
+/* Markup order is stack, then name; on a phone the name comes first. */
+.is-compact .who { order: 1; }
+.is-compact .stack-wrap { order: 2; }
+.is-compact .works { order: 3; }
+.is-compact .who-role,
+.is-compact .who-about,
+.is-compact .who-links { margin-left: 0; }
+.is-compact .who-role,
+.is-compact .who-about { mix-blend-mode: normal; color: #000; }
+.is-compact .who-about { color: rgba(0, 0, 0, 0.6); }
+.is-compact .who-role { margin-top: 12px; }
+.is-compact .who-about { width: auto; margin-top: 8px; }
+.is-compact .who-links { margin-top: 20px; gap: 12px; }
+.is-compact .sq { --sq: 40px; padding-right: 14px; }
+.is-compact .sq-label { margin-left: -4px; }
+.is-compact .bubble { max-width: min(64vw, 300px); padding: 8px 12px; }
+.is-compact .bubble { --tail: 10px; border-radius: 10px 10px 10px 0; }
+.is-compact .stack-wrap {
+    width: min(58vw, 280px);
+    height: auto;
+    aspect-ratio: 480 / 613;
+    margin: 8px 0 calc(min(58vw, 280px) * 0.64) 12px;
+}
+.is-compact .work-link { mix-blend-mode: normal; color: #000; padding: 14px 0 20px; gap: 12px; }
+.is-compact .work-line { bottom: 6px; }
+.is-compact .work-arrow { width: 28px; height: 28px; }
+.is-compact .lang { top: 16px; right: 20px; }
+.is-compact .lang-cell { width: 32px; height: 32px; }

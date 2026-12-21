@@ -14,6 +14,7 @@ choonie/
 │   │   ├── home.njk      # Homepage shell: canvas-based, overflow:hidden, loads home.js
 │   │   ├── nav.njk       # Shared top nav: name on the left, site-actions.njk on the right
 │   │   ├── site-actions.njk  # Round controls: home (inner pages only), LinkedIn, email, language toggle 中 / EN. Used by nav.njk and both homepages
+│   │   ├── case-summary.njk # Summary card under a case-study title (product, role, challenge, impact), filled from the page's `summary` frontmatter
 │   │   └── project-nav.njk  # Bottom prev/next case study nav
 │   ├── pages/
 │   │   ├── index.njk     # Homepage (layout: home.njk)
@@ -22,7 +23,7 @@ choonie/
 │   │   ├── ics.njk       # Case study (layout: base.njk, pageCss: ics)
 │   │   └── accupass.njk  # Case study (layout: base.njk, pageCss: accupass)
 │   ├── css/
-│   │   ├── shared.css    # All inner pages: layout, typography, components (metabar, persona-card, ba-slider, etc.)
+│   │   ├── shared.css    # All inner pages: layout, typography, components (case summary, contents list, ba-slider, etc.)
 │   │   ├── home.css      # Homepage only: canvas, hero text, showcase cards
 │   │   ├── actions.css   # Look of the controls in site-actions.njk (loaded by base.njk and home.njk); position and size are set in home.css and shared.css
 │   │   ├── transition.css # Page transition overlay (clip-path, .transition-leaving, .transition-arriving)
@@ -57,13 +58,39 @@ choonie/
 3. Add images to `src/images/{name}/`
 4. Update `project-nav.njk` if nav order changes
 
+### Next Homepage (preview, 2026-12)
+A second homepage is being built beside the current one. It is not linked from anywhere.
+- URLs: `/v2/` and `/zh/v2/` (`pages/v2.njk`, `pages/zh/v2.njk`). Each page holds data (`whoRole`, `about`, and `cards` with `note`, the highlight in the koala's bubble) and one include.
+- `_includes/home-v2.njk` is the shell (fonts: Lobster Two for the name, League Gothic for titles; an inline script sizes the page before first paint). `_includes/home-v2-body.njk` is the markup. `css/home-v2.css`, `js/home-v2.js`.
+- The layout is drawn for 1920 × 1080 and scaled by `--u` (one design pixel). Type sizes are separate variables, rounded down to even pixels. Windows that are narrow, taller than wide, or under 560px high get the stacked layout (`html.is-compact`).
+- Centre: five project clips along a J (`PATH` in `home-v2.js`): the front one faces the viewer, the others trail down and hook left, smaller each time. One number, `pos`, drives everything; the timer, dragging the stack, pointing at a list entry or clicking a clip behind all just change `target`. While `pos` moves the clips lean and stretch with the speed.
+- Text that a clip may cross (title, about, the list) is white with `mix-blend-mode: difference`. It must come after the stack in the markup, and nothing between it and `.stage` may create a stacking context (no `z-index`, `transform`, `translate` or `opacity` on `.who`, `.works` or `.work`).
+- Koala: sits behind the first "o" of the name. Its box and `clip-path` were measured from Lobster Two Bold; if the name's font changes, measure again.
+- Background: canvas rows of lines in a shallow valley, tangled on the left and smooth on the right; the pointer smooths the rows near it. `?bg=dots` draws dots instead.
+- Two links under the about text, icon plus label: LinkedIn, and email ("Say hi").
+- Eleventy's dev server does not pick up a newly added page until it is restarted.
+
+### Case Study Page Layout (2026-12)
+Top to bottom, the same on every case study in both languages:
+1. `.hero-title`: the title, on the same 1080px column as everything below it (40px in Chinese; the English size depends on the heading face, see below).
+2. `{% include "case-summary.njk" %}`: a 1080px card with four fields in a 2 × 2 grid. The text comes from `summary:` in the page's frontmatter: `product`, `role`, `challenge` (one string each) and `impact` (a list of one or two results). Labels switch on `lang`.
+3. `.hero-image-wrapper`: one hero image for now, 1080 × 540 (`aspect-ratio: 2 / 1`); a gallery is planned for this slot.
+4. `.case-body`: a 1080px grid. Left, `nav.page-nav` (188px, sticky under the top nav, `js/page-nav.js` marks the current section with a small black dot). Right, after a 32px gap, `.case-main` (860px) holding the `.section`s. Inside it `.text-block` and `.image-block` both use the full 860px, so figures are drawn for an 860px column.
+
+All of this is in `shared.css`; don't override the widths per page.
+
+### Inner-page Header and Heading Faces (2026-12)
+- Nav: the name is set in Lobster Two (`.nav-logo`), as on the next homepage. Inside `.nav` the three icon links (home, LinkedIn, email) are bare icons with no box, and the language toggle is a square outlined box (rules at the end of `actions.css`); the current homepage keeps the round ones.
+- Headings and other display text (`h1`–`h4`, `.phase-label`, `.project-nav-*`, `.stat strong`, the ICS card titles) read `--font-head` / `--fw-head` (set on `html` in `shared.css`): bold DM Sans on English pages; on Chinese pages `Case Heading TC` (`i18n.css`), with Noto Sans TC 700 behind it. `Case Heading TC` is `src/fonts/case-heading-tc-{bold,medium}.woff`: subsets of GenSenRounded2 TW (SIL OFL 1.1, licence beside them), saved under their own family name. They hold only the characters found in `pages/zh/*.njk` and `_includes/*.njk`; run `python tools/subset-heading-font.py <source font> <weight>` again when Chinese headings gain new characters (the source fonts are not in the repo). `src/fonts` is copied by `.eleventy.js`. English sizes: title 48, section 32, sub-heading 20.
+
 ### Template Composition
 `base.njk` loads: `shared.css` → `transition.css` → `{pageCss}.css` → inline script (transition flash prevention) → `nav.njk` → page content → `project-nav.njk` → `ba-slider.js` → `transition.js`
 
 ### CSS Architecture
+- Font sizes are even pixel values (12, 14, 16, 18, 20 …). No 11, 13, 15, 17. Two kinds of text are exempt because they scale with the window or the figure: the homepage's `vw`-based sizes, and the Hangie research figure (`calc(… * var(--u))`); their `clamp()` / `max()` bounds are still even.
 - `shared.css` = all structural components used across inner pages
 - Per-page CSS = visual overrides only (colors, spacing tweaks, page-specific sections)
-- Breakpoint: **768px** — inner pages stack metabar/personas vertically, reduce padding 96px→20px
+- Breakpoints: **1140px**, below which the contents list is hidden and the body is one column; **768px**, where the summary and personas stack and side padding drops to 20px
 - Homepage uses `vw` units at desktop, switches to `px` at mobile
 
 ### Page Transition

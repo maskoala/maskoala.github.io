@@ -8,17 +8,38 @@ html[lang="zh-Hant"] body,
 html[lang="zh-Hant"] .caption {
     font-family: 'Noto Sans', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
 }
-/* h1.site-name is the name on the homepage: Latin in both languages, so it keeps the English size and
-   tracking. :where() leaves the selector's weight as it was. */
+/* Heading face for Chinese: a rounded gothic drawn to Taiwan's character forms.
+   The files are subsets of GenSenRounded2 TW (SIL OFL 1.1, licence in fonts/OFL-GenSenRounded.txt) holding the
+   characters used on the Chinese pages, saved under their own family name. A character that is not in the file
+   falls through to Noto Sans TC: run tools/subset-heading-font.py again when headings change. */
+@font-face {
+    font-family: 'Case Heading TC';
+    src: url('/fonts/case-heading-tc-bold.woff') format('woff');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'Case Heading TC';
+    src: url('/fonts/case-heading-tc-medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+/* --font-head / --fw-head are read by h1 … h4 and the other display text (css/shared.css). */
+html[lang="zh-Hant"] {
+    --font-head: 'Case Heading TC', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    --fw-head: 700;
+}
+/* h1.site-name is the name on the current homepage (css/home.css): Latin in both languages, so it keeps its
+   own face, size and tracking. :where() leaves the selector's weight as it was. */
 html[lang="zh-Hant"] h1:where(:not(.site-name)),
 html[lang="zh-Hant"] h2,
 html[lang="zh-Hant"] h3,
 html[lang="zh-Hant"] h4,
-html[lang="zh-Hant"] .meta-right p,
 html[lang="zh-Hant"] .project-nav-label,
 html[lang="zh-Hant"] .project-nav-title,
 html[lang="zh-Hant"] .theme-card-title {
-    font-family: 'Old Standard TT', 'Noto Serif TC', 'PingFang TC', 'Microsoft JhengHei', serif;
     letter-spacing: 0;
 }
 html[lang="zh-Hant"] .body-text,
@@ -41,15 +62,17 @@ html[lang="zh-Hant"] h2 { font-size: 34px; line-height: 1.35; }
 html[lang="zh-Hant"] h3,
 html[lang="zh-Hant"] h4 { font-size: 22px; }
 html[lang="zh-Hant"] .body-text { line-height: 1.9; }
-html[lang="zh-Hant"] .meta-right p { font-size: 22px; line-height: 1.7; }
+/* Page title of a case study: smaller than a plain h1, in step with the English 48px. */
+html[lang="zh-Hant"] .hero-title h1 { font-size: 40px; }
+html[lang="zh-Hant"] .summary-block .body-text { line-height: 1.7; }
 html[lang="zh-Hant"] .impact-list li { line-height: 1.6; }
 html[lang="zh-Hant"] .persona-section ul { line-height: 1.7; }
 
-/* Teko has no Chinese glyphs and is much narrower than a Chinese face, so the sub-heading switches face entirely. */
+/* Sub-section heading */
 html[lang="zh-Hant"] h4.phase-label {
-    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
-    font-weight: 700;
-    font-size: 21px;
+    font-family: var(--font-head);
+    font-weight: var(--fw-head);
+    font-size: 20px;
     line-height: 1.5;
     letter-spacing: 0;
 }
@@ -93,9 +116,9 @@ html[lang="zh-Hant"] .summary-text {
     html[lang="zh-Hant"] h1:where(:not(.site-name)) { font-size: 32px; }
     html[lang="zh-Hant"] h2 { font-size: 26px; }
     html[lang="zh-Hant"] h3,
-    html[lang="zh-Hant"] h4 { font-size: 19px; }
+    html[lang="zh-Hant"] h4 { font-size: 20px; }
     html[lang="zh-Hant"] h4.phase-label { font-size: 18px; }
-    html[lang="zh-Hant"] .meta-right p { font-size: 18px; }
+    html[lang="zh-Hant"] .hero-title h1 { font-size: 32px; }
 }
 
 /* The language toggle is styled in actions.css. */

@@ -10,6 +10,12 @@ prevImg: "/images/ics/hero.webp"
 nextTitle: "UX AI Agent"
 nextHref: "/yn/"
 nextImg: "/images/yn/hero.webp"
+summary:
+  product: "ACCUPASS is Taiwan’s leading event platform. It helps organizers create event pages and manage registration and ticketing, and it is where attendees discover events."
+  role: "Design Lead. I led a team of three designers in starting a rebranding project from zero."
+  challenge: "ACCUPASS had no clear brand strategy. Marketing, design, and sales each read the brand their own way, and each campaign looked like a different brand."
+  impact:
+    - "We produced a full brand guideline, so non-designers could create on-brand work without checking with the design team each time."
 ---
 {# English copy: the `en` column of spec/case-studies/review/accupass.html. The Chinese page is pages/zh/accupass.njk;
    the two share the same structure, so a change to one usually needs the same change in the other. #}
@@ -19,40 +25,20 @@ nextImg: "/images/yn/hero.webp"
     <h1>Leading a Rebrand at Taiwan’s Largest Event Platform</h1>
 </div>
 
+<!-- ═══ Summary ═══ -->
+{% include "case-summary.njk" %}
+
 <!-- ═══ Hero Image ═══ -->
-<div class="hero-image-wrapper" style="margin-top: 40px;">
+<div class="hero-image-wrapper">
     <div class="hero-image-container accupass-hero">
         <img src="/images/accupass/hero.webp" alt="ACCUPASS Rebranding">
     </div>
 </div>
 
-<!-- ═══ Metabar ═══ -->
-<div class="metabar">
-    <div class="meta-left accupass-meta-left">
-        <div class="meta-block">
-            <h3>Role</h3>
-            <p class="body-text">Design Lead</p>
-        </div>
-        <div class="meta-block">
-            <h3>Challenge</h3>
-            <p class="body-text">There was no brand strategy. Everyone read the brand their own way, and external communication was inconsistent.</p>
-        </div>
-        <div class="meta-block">
-            <h3>Impact</h3>
-            <ul class="impact-list">
-                <li>Built a brand persona definition and design guidelines from scratch in four weeks</li>
-                <li>Gave the design team and the marketing department a shared brand language</li>
-            </ul>
-        </div>
-    </div>
-    <div class="meta-right">
-        <p>I led a team of three designers in starting a rebranding project from zero. Through company-wide keyword interviews and a brand personification process, we defined ACCUPASS’s brand persona and design guidelines.</p>
-    </div>
-</div>
-
-<!-- ═══ Page Nav ═══ -->
+<!-- ═══ Body: contents list + sections ═══ -->
+<div class="case-body">
 <nav class="page-nav" id="page-nav">
-    <div class="page-nav-header">ON THIS PAGE</div>
+    <div class="page-nav-header">On this page</div>
     <ul class="page-nav-list">
         <li><a href="#" class="page-nav-item" data-target="overview">Overview</a></li>
         <li><a href="#" class="page-nav-item" data-target="context">Context</a></li>
@@ -63,9 +49,10 @@ nextImg: "/images/yn/hero.webp"
         <li><a href="#" class="page-nav-item" data-target="impact">Impact &amp; Learnings</a></li>
     </ul>
 </nav>
+<div class="case-main">
 
 <!-- ═══ Context ═══ -->
-<div class="section" id="context" style="margin-top: 40px;">
+<div class="section" id="context">
     <div class="text-block">
         <h2>Context</h2>
     </div>
@@ -305,3 +292,6 @@ nextImg: "/images/yn/hero.webp"
         <p class="body-text">Because the whole company took part in the keyword interviews, the brand did not feel imposed by the design team. Marketing, sales, and engineering all had a hand in it, which made adoption easier.</p>
     </div>
 </div>
+
+</div>{# .case-main #}
+</div>{# .case-body #}
